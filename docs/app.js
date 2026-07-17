@@ -17,21 +17,26 @@ const seasonStandings = document.querySelector('#season-standings');
 const championGrid = document.querySelector('#champion-grid');
 const managerGrid = document.querySelector('#manager-grid');
 const finishChart = document.querySelector('#finish-chart');
+const managerChartTitle = document.querySelector('#manager-chart-title');
+const managerChartButtons = document.querySelectorAll('[data-manager-chart]');
 const profileOwnerName = document.querySelector('#profile-owner-name');
 const profileSummary = document.querySelector('#profile-summary');
 const profileSeasons = document.querySelector('#profile-seasons');
 const compareA = document.querySelector('#compare-a');
 const compareB = document.querySelector('#compare-b');
 const comparisonSummary = document.querySelector('#comparison-summary');
+const comparisonHeadToHead = document.querySelector('#comparison-head-to-head');
 const comparisonOverlap = document.querySelector('#comparison-overlap');
 const refreshButton = document.querySelector('#refresh-button');
 const apiBases = [
   'http://127.0.0.1:8002',
   'http://127.0.0.1:8001',
 ];
+const routeParams = new URLSearchParams(window.location.search);
 let currentData = null;
-let selectedOwner = null;
-let selectedYear = null;
+let selectedOwner = routeParams.get('owner');
+let selectedYear = routeParams.get('year');
+let managerChartMode = 'averageFinish';
 
 async function loadData() {
   let data;
@@ -45,10 +50,10 @@ async function loadData() {
   selectedOwner = selectedOwner || data.champions?.[0]?.owner || data.ownerProfiles?.[0]?.owner || null;
   selectedYear = selectedYear || data.seasons?.[0]?.year || null;
 
-  summaryNodes.years.textContent = `${data.summary.seasons} seasons`;
-  summaryNodes.summary.textContent = data.summary.tagline;
-  summaryNodes.championCount.textContent = `${data.summary.championCount} different champions`;
-  summaryNodes.mostDecorated.textContent = data.summary.mostDecorated;
+  if (summaryNodes.years) summaryNodes.years.textContent = `${data.summary.seasons} seasons`;
+  if (summaryNodes.summary) summaryNodes.summary.textContent = data.summary.tagline;
+  if (summaryNodes.championCount) summaryNodes.championCount.textContent = `${data.summary.championCount} different champions`;
+  if (summaryNodes.mostDecorated) summaryNodes.mostDecorated.textContent = data.summary.mostDecorated;
 
   renderRecords(data.leagueRecords || []);
   renderChampionshipHistory(data.championshipHistory);
@@ -57,7 +62,7 @@ async function loadData() {
   renderSeasonDetail(data.seasonDetails || [], selectedYear);
   renderChampions(data.champions || getChampionTotals(data.seasons));
   renderManagers(data.ownerProfiles || []);
-  renderFinishChart(data.ownerProfiles || []);
+  renderManagerChart(data.ownerProfiles || [], data.playoffVictories || []);
   renderOwnerProfile(data.ownerProfiles || [], selectedOwner);
   renderComparison(data.ownerProfiles || []);
 }
@@ -93,6 +98,10 @@ async function fetchLeagueHistory() {
 
 async function refreshHistoryCache() {
   let lastError;
+
+  if (!refreshButton) {
+    return null;
+  }
 
   refreshButton.disabled = true;
   refreshButton.textContent = 'Refreshing cache...';
@@ -133,12 +142,23 @@ function selectOwner(ownerName) {
   selectedOwner = ownerName;
   renderChampions(currentData.champions || getChampionTotals(currentData.seasons));
   renderManagers(currentData.ownerProfiles || []);
-  renderFinishChart(currentData.ownerProfiles || []);
+  renderManagerChart(currentData.ownerProfiles || [], currentData.playoffVictories || []);
   renderOwnerProfile(currentData.ownerProfiles || [], selectedOwner);
-  document.querySelector('#owner-profile').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const ownerProfile = document.querySelector('#owner-profile');
+  if (ownerProfile) {
+    ownerProfile.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
+  window.location.href = `managers.html?owner=${encodeURIComponent(ownerName)}`;
 }
 
 function renderChampionshipHistory(history) {
+  if (!championshipSummary || !championshipList) {
+    return;
+  }
+
   if (!history?.matchups?.length) {
     championshipSummary.innerHTML = '<p class="empty-state">Championship history will appear after the ESPN cache is populated.</p>';
     championshipList.innerHTML = '';
@@ -167,6 +187,10 @@ function renderChampionshipHistory(history) {
 }
 
 function renderSackoHistory(history) {
+  if (!sackoSummary || !sackoList) {
+    return;
+  }
+
   if (!history?.entries?.length) {
     sackoSummary.innerHTML = '<p class="empty-state">Sacko history will appear after the ESPN cache is populated.</p>';
     sackoList.innerHTML = '';
@@ -222,6 +246,10 @@ function renderChampionshipTeam(label, team) {
 }
 
 function renderRecords(records) {
+  if (!recordGrid) {
+    return;
+  }
+
   recordGrid.innerHTML = records.length
     ? records
         .map(
@@ -240,6 +268,10 @@ function renderRecords(records) {
 }
 
 function renderSeasons(seasons) {
+  if (!seasonGrid) {
+    return;
+  }
+
   seasonGrid.innerHTML = seasons
     .map(
       (season) => {
@@ -263,6 +295,10 @@ function renderSeasons(seasons) {
 }
 
 function renderSeasonDetail(details, year) {
+  if (!seasonDetailTitle || !seasonStatGrid || !seasonStandings) {
+    return;
+  }
+
   const detail = details.find((item) => String(item.year) === String(year)) || details[0];
 
   if (!detail) {
@@ -329,6 +365,10 @@ function getChampionTotals(seasons) {
 }
 
 function renderChampions(champions) {
+  if (!championGrid) {
+    return;
+  }
+
   championGrid.innerHTML = champions.length
     ? champions
         .map(
@@ -354,6 +394,10 @@ function renderChampions(champions) {
 }
 
 function renderManagers(profiles) {
+  if (!managerGrid) {
+    return;
+  }
+
   managerGrid.innerHTML = profiles.length
     ? profiles
         .map(
@@ -369,7 +413,25 @@ function renderManagers(profiles) {
     : '<p class="empty-state">Manager profiles will appear after the ESPN cache is populated.</p>';
 }
 
+function renderManagerChart(profiles, playoffVictories) {
+  if (!finishChart || !managerChartTitle) {
+    return;
+  }
+
+  managerChartButtons.forEach((button) => {
+    button.classList.toggle('is-active', button.dataset.managerChart === managerChartMode);
+  });
+
+  if (managerChartMode === 'playoffVictories') {
+    renderPlayoffVictoriesChart(playoffVictories);
+    return;
+  }
+
+  renderFinishChart(profiles);
+}
+
 function renderFinishChart(profiles) {
+  managerChartTitle.textContent = 'Average finish';
   const chartProfiles = profiles
     .filter((profile) => profile.averageFinish !== null && profile.averageFinish !== undefined)
     .sort((first, second) => first.averageFinish - second.averageFinish || first.owner.localeCompare(second.owner));
@@ -394,6 +456,34 @@ function renderFinishChart(profiles) {
     : '<p class="empty-state">Average finish chart will appear after profiles are loaded.</p>';
 }
 
+function renderPlayoffVictoriesChart(playoffVictories) {
+  managerChartTitle.textContent = 'Playoff victories';
+  const entries = playoffVictories
+    .filter((entry) => entry.total > 0)
+    .sort((first, second) => second.total - first.total || second.playoffWins - first.playoffWins || first.owner.localeCompare(second.owner));
+  const maxWins = Math.max(...entries.map((entry) => entry.total), 1);
+
+  finishChart.innerHTML = entries.length
+    ? entries
+        .map((entry) => {
+          const width = Math.max(8, (entry.total / maxWins) * 100);
+          const detail = `${entry.playoffWins} bracket ${entry.playoffWins === 1 ? 'win' : 'wins'} + ${entry.byeWins} ${entry.byeWins === 1 ? 'bye' : 'byes'}`;
+
+          return `
+            <button class="finish-row finish-row--playoffs ${entry.owner === selectedOwner ? 'is-selected' : ''}" type="button" data-owner="${escapeHtml(entry.owner)}">
+              <span>${escapeHtml(entry.owner)}</span>
+              <div class="finish-bar-track" aria-label="${escapeHtml(detail)}">
+                <div class="finish-bar" style="width: ${width}%"></div>
+              </div>
+              <strong>${escapeHtml(entry.total)}</strong>
+              <small>${escapeHtml(detail)}</small>
+            </button>
+          `;
+        })
+        .join('')
+    : '<p class="empty-state">Playoff victory totals will appear after matchup history is loaded.</p>';
+}
+
 function formatRecord(season) {
   const wins = season.wins ?? 0;
   const losses = season.losses ?? 0;
@@ -402,6 +492,10 @@ function formatRecord(season) {
 }
 
 function renderOwnerProfile(profiles, ownerName) {
+  if (!profileOwnerName || !profileSummary || !profileSeasons) {
+    return;
+  }
+
   const profile = profiles.find((item) => item.owner === ownerName) || profiles[0];
 
   if (!profile) {
@@ -453,6 +547,11 @@ function renderOwnerProfile(profiles, ownerName) {
 }
 
 function getComparisonManagers(profiles) {
+  if (!compareA || !compareB) {
+    const owners = profiles.map((profile) => profile.owner);
+    return [selectedOwner || owners[0], owners.find((owner) => owner !== selectedOwner) || owners[1] || owners[0]];
+  }
+
   const owners = profiles.map((profile) => profile.owner);
   const first = compareA.value || selectedOwner || owners[0];
   const second = compareB.value || owners.find((owner) => owner !== first) || owners[1] || owners[0];
@@ -461,6 +560,10 @@ function getComparisonManagers(profiles) {
 }
 
 function renderComparison(profiles) {
+  if (!compareA || !compareB || !comparisonSummary || !comparisonOverlap) {
+    return;
+  }
+
   if (profiles.length < 2) {
     comparisonSummary.innerHTML = '<p class="empty-state">At least two managers are needed for comparison.</p>';
     comparisonOverlap.innerHTML = '';
@@ -484,6 +587,9 @@ function renderComparison(profiles) {
     ${renderComparisonCard(first)}
     ${renderComparisonCard(second)}
   `;
+  if (comparisonHeadToHead) {
+    comparisonHeadToHead.innerHTML = renderHeadToHead(first.owner, second.owner, currentData.headToHead || []);
+  }
   comparisonOverlap.innerHTML = renderOverlap(first, second);
 }
 
@@ -498,6 +604,41 @@ function renderComparisonCard(profile) {
       <div><span>Average</span><strong>${profile.averageFinish ?? '—'}</strong></div>
       <div><span>Seasons</span><strong>${escapeHtml(profile.seasonCount)}</strong></div>
       <div><span>Total PF</span><strong>${escapeHtml(profile.totalPointsFor)}</strong></div>
+    </article>
+  `;
+}
+
+function renderHeadToHead(firstOwner, secondOwner, headToHead) {
+  const pair = headToHead.find((item) => item.managers.includes(firstOwner) && item.managers.includes(secondOwner));
+
+  if (!pair) {
+    return '<p class="empty-state">No head-to-head matchups are cached for these managers yet.</p>';
+  }
+
+  const firstWins = pair.wins[firstOwner] || 0;
+  const secondWins = pair.wins[secondOwner] || 0;
+  const recent = pair.matchups.slice(0, 6);
+
+  return `
+    <article class="head-to-head-card">
+      <div>
+        <span>Head-to-head</span>
+        <strong>${escapeHtml(firstOwner)} ${escapeHtml(firstWins)} - ${escapeHtml(secondWins)} ${escapeHtml(secondOwner)}${pair.ties ? ` - ${escapeHtml(pair.ties)} ties` : ''}</strong>
+        <small>${escapeHtml(pair.totalMatchups)} total matchups</small>
+      </div>
+      <div class="head-to-head-list">
+        ${recent
+          .map(
+            (matchup) => `
+              <div class="head-to-head-row">
+                <span>${escapeHtml(matchup.year)} W${escapeHtml(matchup.week)}${matchup.isPlayoff ? ' · Playoff' : ''}</span>
+                <strong>${escapeHtml(matchup.winner)}</strong>
+                <small>${escapeHtml(matchup.away.manager)} ${escapeHtml(matchup.away.score)} @ ${escapeHtml(matchup.home.manager)} ${escapeHtml(matchup.home.score)}</small>
+              </div>
+            `
+          )
+          .join('')}
+      </div>
     </article>
   `;
 }
@@ -555,13 +696,13 @@ function getSeasonEdge(firstOwner, firstSeason, secondOwner, secondSeason) {
   return 'Tie';
 }
 
-refreshButton.addEventListener('click', () => {
+refreshButton?.addEventListener('click', () => {
   refreshHistoryCache().then(loadData).catch((error) => {
     console.error('Unable to load league history data', error);
   });
 });
 
-seasonGrid.addEventListener('click', (event) => {
+seasonGrid?.addEventListener('click', (event) => {
   const seasonButton = event.target.closest('[data-year]');
   if (!seasonButton || !currentData) {
     return;
@@ -569,10 +710,17 @@ seasonGrid.addEventListener('click', (event) => {
 
   selectedYear = Number(seasonButton.dataset.year);
   renderSeasonDetail(currentData.seasonDetails || [], selectedYear);
-  document.querySelector('#season-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const seasonDetail = document.querySelector('#season-detail');
+  if (seasonDetail) {
+    seasonDetail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
+  window.location.href = `seasons.html?year=${encodeURIComponent(selectedYear)}`;
 });
 
-championGrid.addEventListener('click', (event) => {
+championGrid?.addEventListener('click', (event) => {
   const championCard = event.target.closest('[data-owner]');
   if (!championCard || !currentData) {
     return;
@@ -581,7 +729,14 @@ championGrid.addEventListener('click', (event) => {
   selectOwner(championCard.dataset.owner);
 });
 
-document.querySelector('#managers').addEventListener('click', (event) => {
+document.querySelector('#managers')?.addEventListener('click', (event) => {
+  const chartButton = event.target.closest('[data-manager-chart]');
+  if (chartButton && currentData) {
+    managerChartMode = chartButton.dataset.managerChart;
+    renderManagerChart(currentData.ownerProfiles || [], currentData.playoffVictories || []);
+    return;
+  }
+
   const managerCard = event.target.closest('[data-owner]');
   if (!managerCard || !currentData) {
     return;
@@ -590,7 +745,7 @@ document.querySelector('#managers').addEventListener('click', (event) => {
   selectOwner(managerCard.dataset.owner);
 });
 
-championshipList.addEventListener('click', (event) => {
+championshipList?.addEventListener('click', (event) => {
   const ownerButton = event.target.closest('[data-owner]');
   if (!ownerButton || !currentData || !ownerButton.dataset.owner) {
     return;
@@ -599,7 +754,7 @@ championshipList.addEventListener('click', (event) => {
   selectOwner(ownerButton.dataset.owner);
 });
 
-sackoList.addEventListener('click', (event) => {
+sackoList?.addEventListener('click', (event) => {
   const ownerButton = event.target.closest('[data-owner]');
   if (!ownerButton || !currentData || !ownerButton.dataset.owner) {
     return;
@@ -608,13 +763,13 @@ sackoList.addEventListener('click', (event) => {
   selectOwner(ownerButton.dataset.owner);
 });
 
-compareA.addEventListener('change', () => {
+compareA?.addEventListener('change', () => {
   if (currentData) {
     renderComparison(currentData.ownerProfiles || []);
   }
 });
 
-compareB.addEventListener('change', () => {
+compareB?.addEventListener('change', () => {
   if (currentData) {
     renderComparison(currentData.ownerProfiles || []);
   }
@@ -622,5 +777,8 @@ compareB.addEventListener('change', () => {
 
 loadData().catch((error) => {
   console.error('Unable to load league history data', error);
-  seasonGrid.innerHTML = '<p>Data could not be loaded.</p>';
+  const fallbackNode = seasonGrid || recordGrid || championGrid || managerGrid || document.querySelector('main');
+  if (fallbackNode) {
+    fallbackNode.innerHTML = '<p>Data could not be loaded.</p>';
+  }
 });

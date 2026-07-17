@@ -31,6 +31,31 @@ body {
   padding: 24px 0 56px;
 }
 
+.site-nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.site-nav a {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a.is-active {
+  background: rgba(94, 234, 212, 0.12);
+  border-color: rgba(94, 234, 212, 0.5);
+  color: var(--text);
+}
+
 .hero {
   display: grid;
   grid-template-columns: 1.5fr 0.9fr;
@@ -48,6 +73,7 @@ body {
 .championship-card,
 .sacko-card,
 .comparison-card,
+.head-to-head-card,
 .comparison-row,
 .season-card,
 .season-stat-card,
@@ -64,6 +90,17 @@ body {
 
 .hero__copy {
   padding: 32px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+  padding: 24px 0 4px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
 }
 
 .hero__card {
@@ -98,6 +135,10 @@ body {
 .championship-team small,
 .sacko-card small,
 .comparison-card span,
+.head-to-head-card span,
+.head-to-head-card small,
+.head-to-head-row span,
+.head-to-head-row small,
 .comparison-row small,
 .stat-card__label,
 .season-card__meta,
@@ -172,6 +213,7 @@ body {
 .championship-card,
 .sacko-card,
 .comparison-card,
+.head-to-head-card,
 .comparison-row,
 .season-card,
 .season-stat-card,
@@ -418,6 +460,41 @@ body {
   gap: 8px;
 }
 
+.comparison-head-to-head {
+  margin-bottom: 16px;
+}
+
+.head-to-head-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) 1.2fr;
+  gap: 16px;
+}
+
+.head-to-head-card > div:first-child,
+.head-to-head-row {
+  display: grid;
+  gap: 5px;
+}
+
+.head-to-head-card strong {
+  color: var(--accent-2);
+}
+
+.head-to-head-list {
+  display: grid;
+  gap: 8px;
+}
+
+.head-to-head-row {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.head-to-head-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 .comparison-overlap__heading,
 .comparison-row {
   display: grid;
@@ -532,8 +609,40 @@ body {
   color: var(--accent-2);
 }
 
-.chart-block h3 {
-  margin: 0 0 12px;
+.chart-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.chart-heading h3 {
+  margin: 0;
+}
+
+.chart-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.chart-toggle button {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  padding: 7px 10px;
+}
+
+.chart-toggle button.is-active {
+  background: rgba(94, 234, 212, 0.12);
+  color: var(--text);
 }
 
 .finish-chart {
@@ -550,6 +659,14 @@ body {
   border: 1px solid var(--border);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.025);
+}
+
+.finish-row--playoffs {
+  grid-template-columns: minmax(120px, 170px) 1fr 48px minmax(160px, 220px);
+}
+
+.finish-row small {
+  color: var(--muted);
 }
 
 .finish-bar-track {
@@ -630,12 +747,26 @@ body {
   .season-stat-grid,
   .comparison-controls,
   .comparison-summary,
+  .head-to-head-card,
   .championship-card,
   .sacko-card,
   .comparison-overlap__heading,
   .comparison-row,
   .standing-row,
+  .chart-heading,
   .finish-row {
     grid-template-columns: 1fr;
+  }
+
+  .chart-heading {
+    display: grid;
+  }
+
+  .chart-toggle {
+    width: 100%;
+  }
+
+  .chart-toggle button {
+    flex: 1;
   }
 }

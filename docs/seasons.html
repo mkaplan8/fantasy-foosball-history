@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seasons | Fantasy Foosball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="managers.html">Managers</a>
+        <a class="is-active" href="seasons.html">Seasons</a>
+        <a href="records.html">Records</a>
+      </nav>
+
+      <header class="page-header">
+        <p class="eyebrow">Year by year</p>
+        <h1>Seasons</h1>
+      </header>
+
+      <main>
+        <section class="panel" id="history">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Season by season</p>
+              <h2>League timeline</h2>
+            </div>
+          </div>
+          <div id="season-grid" class="season-grid"></div>
+        </section>
+
+        <section class="panel" id="season-detail">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Season detail</p>
+              <h2 id="season-detail-title">Season standings</h2>
+            </div>
+          </div>
+          <div id="season-stat-grid" class="season-stat-grid"></div>
+          <div id="season-standings" class="standings-list"></div>
+        </section>
+
+        <section class="panel" id="championships">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Trophy case</p>
+              <h2>Championship history</h2>
+            </div>
+          </div>
+          <div id="championship-summary" class="championship-summary"></div>
+          <div id="championship-list" class="championship-list"></div>
+        </section>
+
+        <section class="panel" id="sacko">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Basement watch</p>
+              <h2>Sacko history</h2>
+            </div>
+          </div>
+          <div id="sacko-summary" class="sacko-summary"></div>
+          <div id="sacko-list" class="sacko-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
