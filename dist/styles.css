@@ -1,0 +1,641 @@
+:root {
+  --bg: #09111f;
+  --panel: #10192d;
+  --panel-alt: #132040;
+  --text: #eef2ff;
+  --muted: #a7b3d0;
+  --accent: #7c9cff;
+  --accent-2: #5eead4;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(124, 156, 255, 0.25), transparent 22%),
+    radial-gradient(circle at top right, rgba(94, 234, 212, 0.15), transparent 24%),
+    var(--bg);
+  color: var(--text);
+}
+
+.page-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 56px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 0.9fr;
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.hero__copy,
+.hero__card,
+.panel,
+.metric-card,
+.record-card,
+.championship-summary-card,
+.championship-card,
+.sacko-card,
+.comparison-card,
+.comparison-row,
+.season-card,
+.season-stat-card,
+.champion-card,
+.manager-card,
+.profile-stat,
+.profile-season,
+.standing-row {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.hero__copy {
+  padding: 32px;
+}
+
+.hero__card {
+  padding: 20px;
+  display: flex;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 0.95;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent-2);
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+.hero__text,
+.panel__heading p,
+.metric-card__label,
+.record-card__meta,
+.record-card p,
+.record-card small,
+.championship-summary-card span,
+.championship-summary-card small,
+.championship-team span,
+.championship-team small,
+.sacko-card small,
+.comparison-card span,
+.comparison-row small,
+.stat-card__label,
+.season-card__meta,
+.champion-card__rank,
+.champion-card p,
+.manager-card span,
+.season-stat-card span,
+.season-stat-card small,
+.profile-stat span,
+.profile-season span,
+.standing-row span {
+  color: var(--muted);
+}
+
+.hero__text {
+  max-width: 60ch;
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 0;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button--primary {
+  background: linear-gradient(135deg, var(--accent), #9b8cff);
+  color: #08111f;
+}
+
+.button--ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.stat-card {
+  display: grid;
+  align-content: center;
+  width: 100%;
+  gap: 8px;
+}
+
+.stat-card strong {
+  font-size: 1.8rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.metric-card,
+.record-card,
+.championship-summary-card,
+.championship-card,
+.sacko-card,
+.comparison-card,
+.comparison-row,
+.season-card,
+.season-stat-card,
+.champion-card,
+.manager-card,
+.profile-stat,
+.profile-season,
+.standing-row {
+  padding: 18px;
+}
+
+.metric-card strong {
+  display: block;
+  font-size: 1.6rem;
+}
+
+.panel {
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+.panel--alt {
+  background: linear-gradient(180deg, rgba(124, 156, 255, 0.1), rgba(94, 234, 212, 0.04));
+}
+
+.panel__heading {
+  margin-bottom: 16px;
+}
+
+.panel__heading h2 {
+  margin: 0;
+}
+
+.season-grid,
+.record-grid,
+.championship-summary,
+.sacko-summary,
+.champion-grid,
+.manager-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.season-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.record-grid {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.championship-summary {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  margin-bottom: 16px;
+}
+
+.sacko-summary {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  margin-bottom: 16px;
+}
+
+.champion-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.manager-grid {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  margin-bottom: 20px;
+}
+
+.season-card h3,
+.champion-card h3,
+.manager-card h3 {
+  margin: 0 0 8px;
+}
+
+.season-card__meta,
+.champion-card__rank {
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+}
+
+.season-card__tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(124, 156, 255, 0.16);
+  border: 1px solid rgba(124, 156, 255, 0.4);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.record-card {
+  display: grid;
+  gap: 7px;
+}
+
+.record-card h3 {
+  margin: 0;
+  color: var(--accent-2);
+  font-size: 1.3rem;
+}
+
+.record-card strong {
+  font-size: 1.05rem;
+}
+
+.record-card p,
+.record-card small {
+  margin: 0;
+}
+
+.championship-summary-card {
+  display: grid;
+  gap: 7px;
+}
+
+.championship-list {
+  display: grid;
+  gap: 12px;
+}
+
+.sacko-list {
+  display: grid;
+  gap: 10px;
+}
+
+.championship-card {
+  display: grid;
+  grid-template-columns: 70px 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.championship-card__year {
+  color: var(--accent-2);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.championship-team {
+  display: grid;
+  gap: 5px;
+}
+
+.championship-team button {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+}
+
+.championship-team button:hover {
+  color: var(--accent-2);
+}
+
+.sacko-card {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.sacko-card__year {
+  color: var(--accent-2);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.sacko-card__body {
+  display: grid;
+  gap: 5px;
+}
+
+.sacko-card button {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+}
+
+.sacko-card button:hover {
+  color: var(--accent-2);
+}
+
+.comparison-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.comparison-controls label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.comparison-controls select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  padding: 10px 12px;
+}
+
+.comparison-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.comparison-card {
+  display: grid;
+  gap: 9px;
+}
+
+.comparison-card h3 {
+  margin: 0;
+}
+
+.comparison-card div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.comparison-overlap {
+  display: grid;
+  gap: 8px;
+}
+
+.comparison-overlap__heading,
+.comparison-row {
+  display: grid;
+  grid-template-columns: 70px repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+
+.comparison-overlap__heading {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.comparison-row div {
+  display: grid;
+  gap: 3px;
+}
+
+.season-card__button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.season-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.season-stat-card {
+  display: grid;
+  gap: 6px;
+}
+
+.season-stat-card small {
+  line-height: 1.4;
+}
+
+.standings-list {
+  display: grid;
+  gap: 8px;
+}
+
+.standing-row {
+  display: grid;
+  grid-template-columns: 52px minmax(220px, 1fr) repeat(3, minmax(72px, auto));
+  gap: 12px;
+  align-items: center;
+}
+
+.standing-row.is-champion {
+  border-color: rgba(94, 234, 212, 0.65);
+}
+
+.standing-row.is-runner-up {
+  border-color: rgba(124, 156, 255, 0.55);
+}
+
+.standing-row__rank {
+  color: var(--accent-2);
+  font-weight: 800;
+}
+
+.standing-row div:nth-child(2) {
+  display: grid;
+  gap: 4px;
+}
+
+.champion-card strong {
+  color: var(--accent-2);
+}
+
+.champion-card--button {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.champion-card--button.is-selected,
+.manager-card.is-selected,
+.finish-row.is-selected {
+  border-color: rgba(94, 234, 212, 0.65);
+  box-shadow: 0 18px 45px rgba(94, 234, 212, 0.13);
+}
+
+.manager-card,
+.finish-row {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.manager-card {
+  display: grid;
+  gap: 8px;
+}
+
+.manager-card strong {
+  color: var(--accent-2);
+}
+
+.chart-block h3 {
+  margin: 0 0 12px;
+}
+
+.finish-chart {
+  display: grid;
+  gap: 8px;
+}
+
+.finish-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) 1fr 48px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.finish-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.finish-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+}
+
+.profile-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.profile-stat {
+  display: grid;
+  gap: 6px;
+}
+
+.profile-stat strong {
+  font-size: 1.35rem;
+}
+
+.profile-season-list {
+  display: grid;
+  gap: 10px;
+}
+
+.profile-season {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) repeat(3, minmax(72px, auto));
+  gap: 12px;
+  align-items: center;
+}
+
+.profile-season.is-title {
+  border-color: rgba(94, 234, 212, 0.7);
+  background: linear-gradient(180deg, rgba(94, 234, 212, 0.1), rgba(255, 255, 255, 0.02));
+}
+
+.profile-season.is-worst-finish {
+  border-color: rgba(255, 139, 139, 0.55);
+}
+
+.profile-season.is-title.is-worst-finish {
+  border-color: rgba(94, 234, 212, 0.7);
+}
+
+.profile-season div:first-child {
+  display: grid;
+  gap: 4px;
+}
+
+.empty-state {
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-summary,
+  .profile-season,
+  .season-stat-grid,
+  .comparison-controls,
+  .comparison-summary,
+  .championship-card,
+  .sacko-card,
+  .comparison-overlap__heading,
+  .comparison-row,
+  .standing-row,
+  .finish-row {
+    grid-template-columns: 1fr;
+  }
+}

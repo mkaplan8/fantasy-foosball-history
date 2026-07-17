@@ -1,0 +1,626 @@
+const summaryNodes = {
+  years: document.querySelector('#league-years'),
+  summary: document.querySelector('#league-summary'),
+  championCount: document.querySelector('#champion-count'),
+  mostDecorated: document.querySelector('#most-decorated'),
+};
+
+const recordGrid = document.querySelector('#record-grid');
+const championshipSummary = document.querySelector('#championship-summary');
+const championshipList = document.querySelector('#championship-list');
+const sackoSummary = document.querySelector('#sacko-summary');
+const sackoList = document.querySelector('#sacko-list');
+const seasonGrid = document.querySelector('#season-grid');
+const seasonDetailTitle = document.querySelector('#season-detail-title');
+const seasonStatGrid = document.querySelector('#season-stat-grid');
+const seasonStandings = document.querySelector('#season-standings');
+const championGrid = document.querySelector('#champion-grid');
+const managerGrid = document.querySelector('#manager-grid');
+const finishChart = document.querySelector('#finish-chart');
+const profileOwnerName = document.querySelector('#profile-owner-name');
+const profileSummary = document.querySelector('#profile-summary');
+const profileSeasons = document.querySelector('#profile-seasons');
+const compareA = document.querySelector('#compare-a');
+const compareB = document.querySelector('#compare-b');
+const comparisonSummary = document.querySelector('#comparison-summary');
+const comparisonOverlap = document.querySelector('#comparison-overlap');
+const refreshButton = document.querySelector('#refresh-button');
+const apiBases = [
+  'http://127.0.0.1:8002',
+  'http://127.0.0.1:8001',
+];
+let currentData = null;
+let selectedOwner = null;
+let selectedYear = null;
+
+async function loadData() {
+  let data;
+
+  try {
+    data = await fetchStaticHistory();
+  } catch (error) {
+    data = await fetchLeagueHistory();
+  }
+  currentData = data;
+  selectedOwner = selectedOwner || data.champions?.[0]?.owner || data.ownerProfiles?.[0]?.owner || null;
+  selectedYear = selectedYear || data.seasons?.[0]?.year || null;
+
+  summaryNodes.years.textContent = `${data.summary.seasons} seasons`;
+  summaryNodes.summary.textContent = data.summary.tagline;
+  summaryNodes.championCount.textContent = `${data.summary.championCount} different champions`;
+  summaryNodes.mostDecorated.textContent = data.summary.mostDecorated;
+
+  renderRecords(data.leagueRecords || []);
+  renderChampionshipHistory(data.championshipHistory);
+  renderSackoHistory(data.sackoHistory);
+  renderSeasons(data.seasons);
+  renderSeasonDetail(data.seasonDetails || [], selectedYear);
+  renderChampions(data.champions || getChampionTotals(data.seasons));
+  renderManagers(data.ownerProfiles || []);
+  renderFinishChart(data.ownerProfiles || []);
+  renderOwnerProfile(data.ownerProfiles || [], selectedOwner);
+  renderComparison(data.ownerProfiles || []);
+}
+
+async function fetchStaticHistory() {
+  const response = await fetch('./data/league-history.json');
+  if (!response.ok) {
+    throw new Error(`Static league history failed with status ${response.status}`);
+  }
+
+  return response.json();
+}
+
+async function fetchLeagueHistory() {
+  let lastError;
+
+  for (const baseUrl of apiBases) {
+    try {
+      const url = `${baseUrl}/api/league-history`;
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`League history API failed with status ${response.status}`);
+      }
+
+      return response.json();
+    } catch (error) {
+      lastError = error;
+    }
+  }
+
+  throw lastError;
+}
+
+async function refreshHistoryCache() {
+  let lastError;
+
+  refreshButton.disabled = true;
+  refreshButton.textContent = 'Refreshing cache...';
+
+  try {
+    for (const baseUrl of apiBases) {
+      try {
+        const response = await fetch(`${baseUrl}/api/league-history/cache?max_workers=4`, {
+          method: 'POST',
+        });
+        if (!response.ok) {
+          throw new Error(`League history cache failed with status ${response.status}`);
+        }
+
+        return response.json();
+      } catch (error) {
+        lastError = error;
+      }
+    }
+
+    throw lastError;
+  } finally {
+    refreshButton.disabled = false;
+    refreshButton.textContent = 'Refresh history cache';
+  }
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function selectOwner(ownerName) {
+  selectedOwner = ownerName;
+  renderChampions(currentData.champions || getChampionTotals(currentData.seasons));
+  renderManagers(currentData.ownerProfiles || []);
+  renderFinishChart(currentData.ownerProfiles || []);
+  renderOwnerProfile(currentData.ownerProfiles || [], selectedOwner);
+  document.querySelector('#owner-profile').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderChampionshipHistory(history) {
+  if (!history?.matchups?.length) {
+    championshipSummary.innerHTML = '<p class="empty-state">Championship history will appear after the ESPN cache is populated.</p>';
+    championshipList.innerHTML = '';
+    return;
+  }
+
+  const mostFinals = history.summary.mostFinalsAppearances?.[0];
+  const mostRunnerUps = history.summary.mostRunnerUpFinishes?.[0];
+  championshipSummary.innerHTML = `
+    ${renderChampionshipSummaryCard('Most finals', mostFinals?.manager, mostFinals ? `${mostFinals.appearances} appearances` : '—')}
+    ${renderChampionshipSummaryCard('Most runner-up finishes', mostRunnerUps?.manager, mostRunnerUps ? `${mostRunnerUps.runnerUpFinishes} finishes` : '—')}
+    ${renderChampionshipSummaryCard('Best champion', history.summary.bestChampion?.manager, history.summary.bestChampion ? `${history.summary.bestChampion.pointsFor} PF · ${history.summary.bestChampion.year}` : '—')}
+    ${renderChampionshipSummaryCard('Most recent champion', history.summary.mostRecentChampion?.manager, history.summary.mostRecentChampion ? `${history.summary.mostRecentChampion.team} · ${history.summary.mostRecentChampion.year}` : '—')}
+  `;
+  championshipList.innerHTML = history.matchups
+    .map(
+      (matchup) => `
+        <article class="championship-card">
+          <div class="championship-card__year">${escapeHtml(matchup.year)}</div>
+          ${renderChampionshipTeam('Champion', matchup.champion)}
+          ${renderChampionshipTeam('Runner-up', matchup.runnerUp)}
+        </article>
+      `
+    )
+    .join('');
+}
+
+function renderSackoHistory(history) {
+  if (!history?.entries?.length) {
+    sackoSummary.innerHTML = '<p class="empty-state">Sacko history will appear after the ESPN cache is populated.</p>';
+    sackoList.innerHTML = '';
+    return;
+  }
+
+  const mostLast = history.summary.mostLastPlaceFinishes?.[0];
+  sackoSummary.innerHTML = `
+    ${renderChampionshipSummaryCard('Most last-place finishes', mostLast?.manager, mostLast ? `${mostLast.lastPlaceFinishes} finishes` : '—')}
+    ${renderChampionshipSummaryCard('Most recent last place', history.summary.mostRecentLastPlace?.manager, history.summary.mostRecentLastPlace ? `${history.summary.mostRecentLastPlace.team} · ${history.summary.mostRecentLastPlace.year}` : '—')}
+    ${renderChampionshipSummaryCard('Worst last-place record', history.summary.worstRecord?.manager, history.summary.worstRecord ? `${formatRecord(history.summary.worstRecord)} · ${history.summary.worstRecord.year}` : '—')}
+    ${renderChampionshipSummaryCard('Lowest Sacko PF', history.summary.lowestPoints?.manager, history.summary.lowestPoints ? `${history.summary.lowestPoints.pointsFor} PF · ${history.summary.lowestPoints.year}` : '—')}
+  `;
+  sackoList.innerHTML = history.entries
+    .map(
+      (entry) => `
+        <article class="sacko-card">
+          <div class="sacko-card__year">${escapeHtml(entry.year)}</div>
+          <div class="sacko-card__body">
+            <button type="button" data-owner="${escapeHtml(entry.team.manager || '')}">${escapeHtml(entry.team.manager || 'Unknown')}</button>
+            <strong>${escapeHtml(entry.team.team)}</strong>
+            <small>${escapeHtml(formatRecord(entry.team))} · ${escapeHtml(entry.team.pointsFor)} PF · #${escapeHtml(entry.team.finalStanding)}</small>
+          </div>
+        </article>
+      `
+    )
+    .join('');
+}
+
+function renderChampionshipSummaryCard(label, manager, value) {
+  return `
+    <article class="championship-summary-card">
+      <span>${escapeHtml(label)}</span>
+      <strong>${escapeHtml(manager || '—')}</strong>
+      <small>${escapeHtml(value)}</small>
+    </article>
+  `;
+}
+
+function renderChampionshipTeam(label, team) {
+  if (!team) {
+    return '';
+  }
+
+  return `
+    <div class="championship-team">
+      <span>${escapeHtml(label)}</span>
+      <button type="button" data-owner="${escapeHtml(team.manager || '')}">${escapeHtml(team.manager || 'Unknown')}</button>
+      <strong>${escapeHtml(team.team)}</strong>
+      <small>${escapeHtml(formatRecord(team))} · ${escapeHtml(team.pointsFor)} PF</small>
+    </div>
+  `;
+}
+
+function renderRecords(records) {
+  recordGrid.innerHTML = records.length
+    ? records
+        .map(
+          (record) => `
+            <article class="record-card">
+              <div class="record-card__meta">${escapeHtml(record.title)} · ${escapeHtml(record.year)}</div>
+              <h3>${escapeHtml(record.value)}</h3>
+              <strong>${escapeHtml(record.manager || 'Unknown')}</strong>
+              <p>${escapeHtml(record.team)}</p>
+              <small>${escapeHtml(record.note)}</small>
+            </article>
+          `
+        )
+        .join('')
+    : '<p class="empty-state">League records will appear after the ESPN cache is populated.</p>';
+}
+
+function renderSeasons(seasons) {
+  seasonGrid.innerHTML = seasons
+    .map(
+      (season) => {
+        const championOwner = season.championOwner || season.champion;
+        const runnerUp = season.runnerUpOwner
+          ? `${season.runnerUpOwner} (${season.runnerUp})`
+          : season.runnerUp;
+
+        return `
+          <article class="season-card">
+            <div class="season-card__meta">Season ${escapeHtml(season.year)}</div>
+            <h3>${escapeHtml(season.champion)}</h3>
+            <p>Manager: ${escapeHtml(championOwner)}</p>
+            <div class="season-card__tag">Runner-up: ${escapeHtml(runnerUp)}</div>
+            <button class="season-card__button" type="button" data-year="${escapeHtml(season.year)}">View standings</button>
+          </article>
+        `;
+      }
+    )
+    .join('');
+}
+
+function renderSeasonDetail(details, year) {
+  const detail = details.find((item) => String(item.year) === String(year)) || details[0];
+
+  if (!detail) {
+    seasonDetailTitle.textContent = 'Season standings';
+    seasonStatGrid.innerHTML = '<p class="empty-state">Season details will appear after the ESPN cache is populated.</p>';
+    seasonStandings.innerHTML = '';
+    return;
+  }
+
+  selectedYear = detail.year;
+  seasonDetailTitle.textContent = `${detail.year} standings`;
+  seasonStatGrid.innerHTML = `
+    ${renderSeasonStat('Champion', detail.champion)}
+    ${renderSeasonStat('Runner-up', detail.runnerUp)}
+    ${renderSeasonStat('Highest PF', detail.stats.highestPoints)}
+    ${renderSeasonStat('Best record', detail.stats.bestRecord)}
+  `;
+  seasonStandings.innerHTML = detail.teams
+    .map(
+      (team) => `
+        <article class="standing-row ${team.finalStanding === 1 ? 'is-champion' : ''} ${team.finalStanding === 2 ? 'is-runner-up' : ''}">
+          <div class="standing-row__rank">#${escapeHtml(team.finalStanding || '—')}</div>
+          <div>
+            <strong>${escapeHtml(team.manager || 'Unknown')}</strong>
+            <span>${escapeHtml(team.team)}</span>
+          </div>
+          <div>${escapeHtml(formatRecord(team))}</div>
+          <div>${escapeHtml(team.pointsFor)} PF</div>
+          <div>${escapeHtml(team.pointsAgainst)} PA</div>
+        </article>
+      `
+    )
+    .join('');
+}
+
+function renderSeasonStat(label, team) {
+  if (!team) {
+    return '';
+  }
+
+  return `
+    <article class="season-stat-card">
+      <span>${escapeHtml(label)}</span>
+      <strong>${escapeHtml(team.manager || 'Unknown')}</strong>
+      <small>${escapeHtml(team.team)}</small>
+    </article>
+  `;
+}
+
+function getChampionTotals(seasons) {
+  const totals = new Map();
+
+  seasons.forEach((season) => {
+    if (!season.champion || season.champion === 'N/A') {
+      return;
+    }
+
+    totals.set(season.champion, (totals.get(season.champion) || 0) + 1);
+  });
+
+  return [...totals.entries()]
+    .sort((first, second) => second[1] - first[1] || first[0].localeCompare(second[0]))
+    .map(([team, titles]) => ({ team, titles }));
+}
+
+function renderChampions(champions) {
+  championGrid.innerHTML = champions.length
+    ? champions
+        .map(
+          (champion, index) => {
+            const previous = champions[index - 1];
+            const rank = previous && previous.titles === champion.titles
+              ? previous.rank
+              : index + 1;
+            champion.rank = rank;
+
+            return `
+              <button class="champion-card champion-card--button ${champion.owner === selectedOwner ? 'is-selected' : ''}" type="button" data-owner="${escapeHtml(champion.owner || champion.team)}">
+                <div class="champion-card__rank">#${rank}</div>
+                <h3>${escapeHtml(champion.owner || champion.team)}</h3>
+                ${champion.latestYear ? `<p>Latest year: ${escapeHtml(champion.latestYear)}</p>` : ''}
+                <strong>${escapeHtml(champion.titles)} ${champion.titles === 1 ? 'title' : 'titles'}</strong>
+              </button>
+            `;
+          }
+        )
+        .join('')
+    : '<p class="empty-state">Champion totals will appear after the ESPN cache is populated.</p>';
+}
+
+function renderManagers(profiles) {
+  managerGrid.innerHTML = profiles.length
+    ? profiles
+        .map(
+          (profile) => `
+            <button class="manager-card ${profile.owner === selectedOwner ? 'is-selected' : ''}" type="button" data-owner="${escapeHtml(profile.owner)}">
+              <h3>${escapeHtml(profile.owner)}</h3>
+              <span>${escapeHtml(profile.seasonCount)} seasons</span>
+              <strong>${escapeHtml(profile.titles)} ${profile.titles === 1 ? 'title' : 'titles'}</strong>
+            </button>
+          `
+        )
+        .join('')
+    : '<p class="empty-state">Manager profiles will appear after the ESPN cache is populated.</p>';
+}
+
+function renderFinishChart(profiles) {
+  const chartProfiles = profiles
+    .filter((profile) => profile.averageFinish !== null && profile.averageFinish !== undefined)
+    .sort((first, second) => first.averageFinish - second.averageFinish || first.owner.localeCompare(second.owner));
+  const maxFinish = Math.max(...chartProfiles.map((profile) => profile.averageFinish), 12);
+
+  finishChart.innerHTML = chartProfiles.length
+    ? chartProfiles
+        .map((profile) => {
+          const width = Math.max(8, (profile.averageFinish / maxFinish) * 100);
+
+          return `
+            <button class="finish-row ${profile.owner === selectedOwner ? 'is-selected' : ''}" type="button" data-owner="${escapeHtml(profile.owner)}">
+              <span>${escapeHtml(profile.owner)}</span>
+              <div class="finish-bar-track">
+                <div class="finish-bar" style="width: ${width}%"></div>
+              </div>
+              <strong>${escapeHtml(profile.averageFinish)}</strong>
+            </button>
+          `;
+        })
+        .join('')
+    : '<p class="empty-state">Average finish chart will appear after profiles are loaded.</p>';
+}
+
+function formatRecord(season) {
+  const wins = season.wins ?? 0;
+  const losses = season.losses ?? 0;
+  const ties = season.ties ?? 0;
+  return ties ? `${wins}-${losses}-${ties}` : `${wins}-${losses}`;
+}
+
+function renderOwnerProfile(profiles, ownerName) {
+  const profile = profiles.find((item) => item.owner === ownerName) || profiles[0];
+
+  if (!profile) {
+    profileOwnerName.textContent = 'Owner history';
+    profileSummary.innerHTML = '<p class="empty-state">Select a champion to view their full history.</p>';
+    profileSeasons.innerHTML = '';
+    return;
+  }
+
+  selectedOwner = profile.owner;
+  profileOwnerName.textContent = `${profile.owner} history`;
+  profileSummary.innerHTML = `
+    <article class="profile-stat">
+      <span>Titles</span>
+      <strong>${escapeHtml(profile.titles)}</strong>
+    </article>
+    <article class="profile-stat">
+      <span>Runner-up finishes</span>
+      <strong>${escapeHtml(profile.runnerUpFinishes)}</strong>
+    </article>
+    <article class="profile-stat">
+      <span>Best finish</span>
+      <strong>${profile.bestFinish ? `#${escapeHtml(profile.bestFinish)}` : '—'}</strong>
+    </article>
+    <article class="profile-stat">
+      <span>Worst finish</span>
+      <strong>${profile.worstFinish ? `#${escapeHtml(profile.worstFinish)}` : '—'}</strong>
+    </article>
+    <article class="profile-stat">
+      <span>Average finish</span>
+      <strong>${profile.averageFinish ?? '—'}</strong>
+    </article>
+  `;
+  profileSeasons.innerHTML = profile.seasons
+    .map(
+      (season) => `
+        <article class="profile-season ${season.finalStanding === 1 ? 'is-title' : ''} ${season.finalStanding === profile.worstFinish ? 'is-worst-finish' : ''}">
+          <div>
+            <strong>${escapeHtml(season.year)}</strong>
+            <span>${escapeHtml(season.team)}</span>
+          </div>
+          <div>${escapeHtml(formatRecord(season))}</div>
+          <div>${escapeHtml(season.pointsFor)} PF</div>
+          <div>${season.finalStanding ? `#${escapeHtml(season.finalStanding)}` : '—'}</div>
+        </article>
+      `
+    )
+    .join('');
+}
+
+function getComparisonManagers(profiles) {
+  const owners = profiles.map((profile) => profile.owner);
+  const first = compareA.value || selectedOwner || owners[0];
+  const second = compareB.value || owners.find((owner) => owner !== first) || owners[1] || owners[0];
+
+  return [first, second];
+}
+
+function renderComparison(profiles) {
+  if (profiles.length < 2) {
+    comparisonSummary.innerHTML = '<p class="empty-state">At least two managers are needed for comparison.</p>';
+    comparisonOverlap.innerHTML = '';
+    return;
+  }
+
+  const owners = profiles.map((profile) => profile.owner);
+  const [firstOwner, secondOwner] = getComparisonManagers(profiles);
+  compareA.innerHTML = owners.map((owner) => `<option value="${escapeHtml(owner)}">${escapeHtml(owner)}</option>`).join('');
+  compareB.innerHTML = owners.map((owner) => `<option value="${escapeHtml(owner)}">${escapeHtml(owner)}</option>`).join('');
+  compareA.value = firstOwner;
+  compareB.value = secondOwner;
+
+  const first = profiles.find((profile) => profile.owner === firstOwner);
+  const second = profiles.find((profile) => profile.owner === secondOwner);
+  if (!first || !second) {
+    return;
+  }
+
+  comparisonSummary.innerHTML = `
+    ${renderComparisonCard(first)}
+    ${renderComparisonCard(second)}
+  `;
+  comparisonOverlap.innerHTML = renderOverlap(first, second);
+}
+
+function renderComparisonCard(profile) {
+  return `
+    <article class="comparison-card">
+      <h3>${escapeHtml(profile.owner)}</h3>
+      <div><span>Titles</span><strong>${escapeHtml(profile.titles)}</strong></div>
+      <div><span>Runner-up</span><strong>${escapeHtml(profile.runnerUpFinishes)}</strong></div>
+      <div><span>Best</span><strong>${profile.bestFinish ? `#${escapeHtml(profile.bestFinish)}` : '—'}</strong></div>
+      <div><span>Worst</span><strong>${profile.worstFinish ? `#${escapeHtml(profile.worstFinish)}` : '—'}</strong></div>
+      <div><span>Average</span><strong>${profile.averageFinish ?? '—'}</strong></div>
+      <div><span>Seasons</span><strong>${escapeHtml(profile.seasonCount)}</strong></div>
+      <div><span>Total PF</span><strong>${escapeHtml(profile.totalPointsFor)}</strong></div>
+    </article>
+  `;
+}
+
+function renderOverlap(first, second) {
+  const secondByYear = new Map(second.seasons.map((season) => [season.year, season]));
+  const overlap = first.seasons
+    .filter((season) => secondByYear.has(season.year))
+    .map((firstSeason) => ({ first: firstSeason, second: secondByYear.get(firstSeason.year) }))
+    .sort((left, right) => right.first.year - left.first.year);
+
+  if (!overlap.length) {
+    return '<p class="empty-state">These managers do not have overlapping seasons.</p>';
+  }
+
+  return `
+    <div class="comparison-overlap__heading">
+      <span>Year</span>
+      <span>${escapeHtml(first.owner)}</span>
+      <span>${escapeHtml(second.owner)}</span>
+      <span>Edge</span>
+    </div>
+    ${overlap
+      .map(({ first: firstSeason, second: secondSeason }) => {
+        const edge = getSeasonEdge(first.owner, firstSeason, second.owner, secondSeason);
+
+        return `
+          <article class="comparison-row">
+            <strong>${escapeHtml(firstSeason.year)}</strong>
+            <div>
+              <span>#${escapeHtml(firstSeason.finalStanding || '—')} · ${escapeHtml(formatRecord(firstSeason))}</span>
+              <small>${escapeHtml(firstSeason.pointsFor)} PF</small>
+            </div>
+            <div>
+              <span>#${escapeHtml(secondSeason.finalStanding || '—')} · ${escapeHtml(formatRecord(secondSeason))}</span>
+              <small>${escapeHtml(secondSeason.pointsFor)} PF</small>
+            </div>
+            <strong>${escapeHtml(edge)}</strong>
+          </article>
+        `;
+      })
+      .join('')}
+  `;
+}
+
+function getSeasonEdge(firstOwner, firstSeason, secondOwner, secondSeason) {
+  if (firstSeason.finalStanding && secondSeason.finalStanding && firstSeason.finalStanding !== secondSeason.finalStanding) {
+    return firstSeason.finalStanding < secondSeason.finalStanding ? firstOwner : secondOwner;
+  }
+
+  if (firstSeason.pointsFor !== secondSeason.pointsFor) {
+    return firstSeason.pointsFor > secondSeason.pointsFor ? firstOwner : secondOwner;
+  }
+
+  return 'Tie';
+}
+
+refreshButton.addEventListener('click', () => {
+  refreshHistoryCache().then(loadData).catch((error) => {
+    console.error('Unable to load league history data', error);
+  });
+});
+
+seasonGrid.addEventListener('click', (event) => {
+  const seasonButton = event.target.closest('[data-year]');
+  if (!seasonButton || !currentData) {
+    return;
+  }
+
+  selectedYear = Number(seasonButton.dataset.year);
+  renderSeasonDetail(currentData.seasonDetails || [], selectedYear);
+  document.querySelector('#season-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+championGrid.addEventListener('click', (event) => {
+  const championCard = event.target.closest('[data-owner]');
+  if (!championCard || !currentData) {
+    return;
+  }
+
+  selectOwner(championCard.dataset.owner);
+});
+
+document.querySelector('#managers').addEventListener('click', (event) => {
+  const managerCard = event.target.closest('[data-owner]');
+  if (!managerCard || !currentData) {
+    return;
+  }
+
+  selectOwner(managerCard.dataset.owner);
+});
+
+championshipList.addEventListener('click', (event) => {
+  const ownerButton = event.target.closest('[data-owner]');
+  if (!ownerButton || !currentData || !ownerButton.dataset.owner) {
+    return;
+  }
+
+  selectOwner(ownerButton.dataset.owner);
+});
+
+sackoList.addEventListener('click', (event) => {
+  const ownerButton = event.target.closest('[data-owner]');
+  if (!ownerButton || !currentData || !ownerButton.dataset.owner) {
+    return;
+  }
+
+  selectOwner(ownerButton.dataset.owner);
+});
+
+compareA.addEventListener('change', () => {
+  if (currentData) {
+    renderComparison(currentData.ownerProfiles || []);
+  }
+});
+
+compareB.addEventListener('change', () => {
+  if (currentData) {
+    renderComparison(currentData.ownerProfiles || []);
+  }
+});
+
+loadData().catch((error) => {
+  console.error('Unable to load league history data', error);
+  seasonGrid.innerHTML = '<p>Data could not be loaded.</p>';
+});
