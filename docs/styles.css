@@ -83,6 +83,8 @@ body {
 .comparison-card,
 .head-to-head-card,
 .comparison-row,
+.draft-row,
+.draft-tendency-card,
 .season-card,
 .season-stat-card,
 .champion-card,
@@ -143,6 +145,11 @@ body {
 .championship-team small,
 .sacko-card small,
 .comparison-card span,
+.draft-note,
+.draft-tendency-card span,
+.draft-tendency-card small,
+.draft-row span,
+.draft-row small,
 .head-to-head-card span,
 .head-to-head-card small,
 .head-to-head-row span,
@@ -223,6 +230,8 @@ body {
 .comparison-card,
 .head-to-head-card,
 .comparison-row,
+.draft-row,
+.draft-tendency-card,
 .season-card,
 .season-stat-card,
 .champion-card,
@@ -296,6 +305,29 @@ body {
 .champion-card h3,
 .manager-card h3 {
   margin: 0 0 8px;
+}
+
+.season-card {
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.season-card {
+  cursor: pointer;
+}
+
+button.season-card.is-selected {
+  border-color: rgba(94, 234, 212, 0.65);
+  box-shadow: 0 18px 45px rgba(94, 234, 212, 0.13);
+}
+
+.season-card--load-more {
+  border-style: dashed;
+}
+
+.season-card--load-more h3 {
+  color: var(--accent-2);
 }
 
 .season-card__meta,
@@ -582,6 +614,93 @@ body {
   gap: 4px;
 }
 
+.draft-note {
+  margin: -4px 0 16px;
+  line-height: 1.6;
+}
+
+.draft-board {
+  display: grid;
+  gap: 8px;
+}
+
+.draft-round-selector {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.draft-round-selector > span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.draft-round-selector .chart-toggle {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.draft-tendency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.draft-tendency-card {
+  display: grid;
+  gap: 10px;
+}
+
+.draft-tendency-card h3 {
+  margin: 0;
+}
+
+.draft-tendency-card div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.draft-tendency-card strong {
+  color: var(--accent-2);
+  text-align: right;
+}
+
+.draft-tendency-card small {
+  line-height: 1.5;
+}
+
+.draft-row {
+  display: grid;
+  grid-template-columns: 72px minmax(220px, 1fr) minmax(140px, 0.7fr) minmax(180px, 0.9fr) 72px;
+  gap: 12px;
+  align-items: center;
+}
+
+.draft-row--heading {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.draft-row div {
+  display: grid;
+  gap: 4px;
+}
+
+.draft-row strong,
+.draft-row div span {
+  color: var(--accent-2);
+}
+
 .champion-card strong {
   color: var(--accent-2);
 }
@@ -758,6 +877,7 @@ body {
   .head-to-head-card,
   .championship-card,
   .sacko-card,
+  .draft-row,
   .comparison-overlap__heading,
   .comparison-row,
   .standing-row,

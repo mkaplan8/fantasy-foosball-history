@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drafts | Fantasy Foosball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="managers.html">Managers</a>
+        <a href="seasons.html">Seasons</a>
+        <a href="history.html">History</a>
+        <a class="is-active" href="drafts.html">Drafts</a>
+        <a href="records.html">Records</a>
+      </nav>
+
+      <header class="page-header">
+        <p class="eyebrow">Draft archive</p>
+        <h1>Drafts</h1>
+      </header>
+
+      <main>
+        <section class="panel" id="draft-selector-section">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Choose a year</p>
+              <h2>Draft selector</h2>
+            </div>
+          </div>
+          <div id="draft-selector" class="season-grid"></div>
+        </section>
+
+        <section class="panel" id="drafts">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Season draft board</p>
+              <h2 id="draft-title">Draft board</h2>
+            </div>
+          </div>
+          <p class="draft-note">
+            Draft boards use ESPN's saved draft type. Auction seasons show bid amounts, and offline seasons may not include reliable price data.
+          </p>
+          <div id="draft-summary" class="season-stat-grid"></div>
+          <div id="draft-board" class="draft-board"></div>
+        </section>
+
+        <section class="panel" id="draft-tendencies-section">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Manager patterns</p>
+              <h2>Draft tendencies</h2>
+            </div>
+          </div>
+          <div id="draft-tendencies" class="draft-tendency-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

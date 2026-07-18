@@ -1,0 +1,418 @@
+{
+  "description": "Owner/team-name mapping for League History. 2022-2024 labels are user-provided; earlier/later seasons are inferred from stable ESPN owner ids and team abbreviations.",
+  "owners": {
+    "Chris": {
+      "owner_ids": [
+        "{25F7E31A-709B-44DD-B3D9-B757BEAE8149}"
+      ],
+      "possible_short_names": [
+        "CHRS",
+        "CJ"
+      ],
+      "seasons": {
+        "2013": "Chris's Home Designers",
+        "2014": "Chris's Home Designers",
+        "2015": "Still hard for  Calvin",
+        "2016": "Winston  Wonderland",
+        "2017": "Win this for Aaron Rodgers",
+        "2018": "A Merry Kittle Christmas",
+        "2019": "Big Waller Brand",
+        "2020": "The Orange SHerberts",
+        "2021": "Squid Game",
+        "2022": "Chef Geno",
+        "2023": "The Slow Starters",
+        "2024": "The Slow Starters",
+        "2025": "Hey Darnold"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Connor/Deez": {
+      "owner_ids": [
+        "{65B63C77-B667-4E27-A2BC-AE0045D3AB3A}",
+        "{8D3D83A2-8B30-4D8A-B216-EC0CBC367BAC}"
+      ],
+      "possible_short_names": [
+        "GPG",
+        "JMVP"
+      ],
+      "seasons": {
+        "2019": "Take Mahomes  Country Roads",
+        "2020": "Buffa-Low Expectations",
+        "2021": "Buffa-Low Expectations",
+        "2022": "Buffa-Low Expectations",
+        "2023": "Buffa-Low Expectations",
+        "2024": "Buffa-Low Expectations",
+        "2025": "Buffa-Low Expectations"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Dali Bros": {
+      "owner_ids": [
+        "{D56359F7-7701-42D2-8F7D-049858618ED1}"
+      ],
+      "possible_short_names": [
+        "Swag"
+      ],
+      "seasons": {
+        "2013": "Topeka Swags",
+        "2014": "Topeka Swags",
+        "2015": "JELLY BEANZZZZ",
+        "2016": "JELLY BEANZZZZ",
+        "2017": "Team Fuckthisshit",
+        "2018": "JELLY BEANZZZZ",
+        "2019": "JELLY BEANZZZZ",
+        "2020": "Terry McCocNbal",
+        "2021": "Kupp Mah balls",
+        "2022": "Burrow's Secret Sauce",
+        "2023": "JELLY BEANZZZZ",
+        "2024": "Najee's in Paris",
+        "2025": "Dart Diggsin in Yo Butt Twin"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Danny": {
+      "owner_ids": [
+        "{1B3A0C43-8858-4B7B-B55C-1F033D1B8389}"
+      ],
+      "possible_short_names": [
+        "FHDC",
+        "POTA"
+      ],
+      "seasons": {
+        "2013": "Calvin and Cobbs",
+        "2014": "Calvin and Cobbs",
+        "2023": "Boston Tee Party",
+        "2024": "AJ Brings the Boom",
+        "2025": "The Skatt Pack"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Danny/Pots": {
+      "owner_ids": [
+        "{1B3A0C43-8858-4B7B-B55C-1F033D1B8389}",
+        "{9C83393A-5CBC-4000-8C4C-4451D4723364}"
+      ],
+      "possible_short_names": [
+        "BROW",
+        "CHAR",
+        "Javo",
+        "LOCK",
+        "POTA",
+        "RIVE",
+        "STAF",
+        "WOOF"
+      ],
+      "seasons": {
+        "2015": "Wallace and Gromit",
+        "2016": "Inglorious Staffords",
+        "2017": "Cry Me a Rivers",
+        "2018": "All Barkley No Bite",
+        "2019": "Pop Lockett Drop it",
+        "2020": "The Brady Bunch",
+        "2021": "Javonte's Inferno ",
+        "2022": "An A.J. Brown Thanksgiving"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Flannan": {
+      "owner_ids": [
+        "{8DD0C984-0CA5-44A0-8D2A-762F66079FC6}"
+      ],
+      "possible_short_names": [
+        "HEHI",
+        "WEST"
+      ],
+      "seasons": {
+        "2013": "Team Hehir",
+        "2014": "Team Hehir",
+        "2015": "Team Hehir",
+        "2016": "Team Hehir",
+        "2017": "Team Hehir",
+        "2018": "Team Hehir",
+        "2019": "Team Hehir",
+        "2021": "Western Highway To Hell",
+        "2022": "Western Highway To Hell"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Jack": {
+      "owner_ids": [
+        "{8CDC59D5-B07C-4F35-97DE-A2E14A266327}",
+        "{D5A89A23-10DF-4CD0-9434-7C342FB99399}"
+      ],
+      "possible_short_names": [
+        "SAGA",
+        "SENE"
+      ],
+      "seasons": {
+        "2013": "Jack's Home DecoRisk Takers",
+        "2014": "Jack's Home DecoRisk Takers",
+        "2015": "Carry Me Gostkowski",
+        "2016": "ROSTEKERS .",
+        "2017": "AMERICA'S TEAM",
+        "2018": "AMERICA'S TEAM",
+        "2019": "AMERICA'S TEAM",
+        "2020": "AMERICA'S TEAM"
+      },
+      "source": "Mat/Jack alias merged into Jack"
+    },
+    "Jake": {
+      "owner_ids": [
+        "{5E2C5E84-D413-4BE6-AC5E-84D4132BE6ED}"
+      ],
+      "possible_short_names": [
+        "JAKE",
+        "JAKe"
+      ],
+      "seasons": {
+        "2021": "McKissic my Fannty",
+        "2022": "Literal Garbage",
+        "2023": "Stinky Donkey PooPoo",
+        "2024": "Ultra Super Mega Ass",
+        "2025": "Jasons Mom Cams in Me"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Jake/Flannan": {
+      "owner_ids": [
+        "{5E2C5E84-D413-4BE6-AC5E-84D4132BE6ED}",
+        "{8DD0C984-0CA5-44A0-8D2A-762F66079FC6}"
+      ],
+      "possible_short_names": [
+        "FHJL"
+      ],
+      "seasons": {
+        "2020": "Hurst Me  Daddy"
+      },
+      "source": "provided_or_inferred_from_espn_owner_ids"
+    },
+    "James": {
+      "owner_ids": [
+        "{A45DBC1B-0076-48DB-B7AC-86EFCD3A0E69}"
+      ],
+      "possible_short_names": [
+        "845"
+      ],
+      "seasons": {
+        "2013": "The 845  Mile "
+      },
+      "source": "provided_or_inferred_from_espn_owner_ids"
+    },
+    "Jason": {
+      "owner_ids": [
+        "{44B13BB7-CCF9-47B9-92EA-8F4D7670724B}"
+      ],
+      "possible_short_names": [
+        "ISAA"
+      ],
+      "seasons": {
+        "2013": "Team Fuck This Shit",
+        "2014": "Moneyteam Money",
+        "2015": "The  BenchBortles",
+        "2016": "The  BenchBortles",
+        "2017": "Shady And The Boys",
+        "2018": "McCaffrican Americans",
+        "2019": "Toddfather II",
+        "2020": "Team Fuck This Shit",
+        "2021": "Team F This S",
+        "2022": "Team F This S***",
+        "2023": "Herbie Fully Loaded",
+        "2024": "Easy Pickens",
+        "2025": "Herbie Fully Loaded"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Matt": {
+      "owner_ids": [
+        "{6BF20879-192E-4C44-9390-1907F2188B99}"
+      ],
+      "possible_short_names": [
+        "GW17",
+        "Matt"
+      ],
+      "seasons": {
+        "2013": "Luck  Dynasty ",
+        "2014": "Trades - \"R\" - US",
+        "2015": "The Jan-Michael Vincents ",
+        "2016": "TheJan Michael  Vincents",
+        "2017": "Waka Flacco Flame!",
+        "2018": "Good JUJU Better KAMARA",
+        "2019": "The  HopKings",
+        "2020": "Suicide  Squad",
+        "2021": "I am the  Wallerus",
+        "2022": "Justin.tv 👾",
+        "2023": "Sacko Executioner",
+        "2024": "Maye as well Tank for Tua",
+        "2025": "Lamb over Rice"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Max": {
+      "owner_ids": [
+        "{E4230FCE-36E6-4D7B-9613-D4425F002C15}"
+      ],
+      "possible_short_names": [
+        "KAPL"
+      ],
+      "seasons": {
+        "2013": "Nicks and  Bruises",
+        "2014": "Nicks and  Bruises",
+        "2015": "Swimming in the Knile",
+        "2016": "Fuck AP",
+        "2017": "Marshall Law",
+        "2018": "Goodwin This Week",
+        "2019": "The Law  Firm",
+        "2020": "The Adams Family",
+        "2021": "Hooked on a Thielen",
+        "2022": "Waddle Baby Waddle Baby",
+        "2023": "Pu kachu, I Choose You",
+        "2024": "All Hubbard the Polar Express",
+        "2025": "The Mayeflower"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Mike": {
+      "owner_ids": [
+        "{65862662-324E-453B-8626-62324EF53BED}"
+      ],
+      "possible_short_names": [
+        "LOTR"
+      ],
+      "seasons": {
+        "2014": "The Fellowship of the Ring "
+      },
+      "source": "provided_or_inferred_from_espn_owner_ids"
+    },
+    "Pots": {
+      "owner_ids": [
+        "{30601BB8-1ABE-45B1-A450-0097EEC46BC7}",
+        "{C0895426-25AA-4AD2-9219-9EC83B9D28F9}"
+      ],
+      "possible_short_names": [
+        "POTG"
+      ],
+      "seasons": {
+        "2023": "Oceangate",
+        "2024": "There's Always Next Year ",
+        "2025": "Win For Malik "
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Rouhin": {
+      "owner_ids": [
+        "{2F299E05-430E-423E-AC3B-19B45BA922A1}"
+      ],
+      "possible_short_names": [
+        "DEEZ",
+        "GHOS",
+        "KC",
+        "RGDC",
+        "ROLN"
+      ],
+      "seasons": {
+        "2013": "Deez Nuts",
+        "2014": "Deez Nuts",
+        "2015": "Deez Nuts",
+        "2016": "Deez Nuts",
+        "2017": "Deez Nuts",
+        "2018": "Deez Nuts",
+        "2019": "Deez Nuts",
+        "2020": "Deez Nuts",
+        "2021": "Chiefs Stack",
+        "2022": "CeeDeez Nuts",
+        "2023": "Roulan Tua 4th Ring",
+        "2024": "Brock'em Hock'em Robots",
+        "2025": "Team Dylan"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Stuhl": {
+      "owner_ids": [
+        "{1E0A0F9E-E869-455F-A9A1-A0759B7453E1}"
+      ],
+      "possible_short_names": [
+        "STUH"
+      ],
+      "seasons": {
+        "2013": "Forgetting  Sarah Marshall",
+        "2014": "2 Legit 2 Britt",
+        "2015": "2 Legit 2 Britt"
+      },
+      "source": "provided_or_inferred_from_espn_owner_ids"
+    },
+    "T.J.": {
+      "owner_ids": [
+        "{64F5882E-381B-4D22-9008-A97C80101C12}"
+      ],
+      "possible_short_names": [
+        "JETS"
+      ],
+      "seasons": {
+        "2016": "Golden Brown Marshmallows",
+        "2017": "Jolly Green Jets",
+        "2018": "Mixon Up Something Good",
+        "2019": "The GOD Breshad",
+        "2020": "Dying on this Hill",
+        "2021": "Swift Family Robinson Tree",
+        "2022": "Chübby Brock Côck Hock",
+        "2023": "Stickittodamaneosis",
+        "2024": "Cedric of the Lambs",
+        "2025": "Emeka's McMillan Dollar CookOff"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history"
+    },
+    "Tommy": {
+      "owner_ids": [
+        "{FB7B8FE9-3912-4110-BB8F-E9391281106C}"
+      ],
+      "possible_short_names": [
+        "TGIR"
+      ],
+      "seasons": {
+        "2014": "Sabrina is a  Milf",
+        "2015": "Sabrina is a  Milf",
+        "2016": "Sabrina is a  Milf",
+        "2017": "Sabrina is a  Milf",
+        "2018": "Sabrina is a  Milf"
+      },
+      "source": "provided_or_inferred_from_espn_owner_ids"
+    },
+    "Tron": {
+      "owner_ids": [
+        "{2CB7E022-B16B-400F-8FEE-7F021E327E16}",
+        "{CB9917AD-946A-4422-B046-EE367CE10070}",
+        "{F9D299FF-4966-431A-83B8-46F5B70C656F}"
+      ],
+      "possible_short_names": [
+        "AST",
+        "ASTM",
+        "CHAM",
+        "PUSS",
+        "TGIR",
+        "WBW"
+      ],
+      "seasons": {
+        "2016": "Julio Let  The Dogs Out",
+        "2017": "Caming in Jason's Mom",
+        "2018": "More Than A Thielen",
+        "2019": "Cookin Up  Some Godwins",
+        "2020": "Some BADDD Motha Tuckers",
+        "2021": "Caming in Jason's Mom",
+        "2022": "We Need Moore Points",
+        "2023": "Joe Throwgan Experience ",
+        "2024": "Baby Don't Hurts Me No More",
+        "2025": "DeFlowersin Em Young",
+        "2015": "Brady And The Tramp",
+        "2013": "THANK GOD  IM RIPPED"
+      },
+      "source": "provided_2022_2024_plus_espn_owner_id_history; Aaron and Aaron/Chris aliases merged into Tron"
+    }
+  },
+  "owner_id_aliases": {
+    "{2CB7E022-B16B-400F-8FEE-7F021E327E16}": "Tron",
+    "{CB9917AD-946A-4422-B046-EE367CE10070}": "Tron",
+    "{F9D299FF-4966-431A-83B8-46F5B70C656F}": "Tron",
+    "{9C83393A-5CBC-4000-8C4C-4451D4723364}": "Pots",
+    "{8CDC59D5-B07C-4F35-97DE-A2E14A266327}": "Jack"
+  }
+}

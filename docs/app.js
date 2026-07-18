@@ -29,6 +29,11 @@ const compareB = document.querySelector('#compare-b');
 const comparisonSummary = document.querySelector('#comparison-summary');
 const comparisonHeadToHead = document.querySelector('#comparison-head-to-head');
 const comparisonOverlap = document.querySelector('#comparison-overlap');
+const draftTitle = document.querySelector('#draft-title');
+const draftSummary = document.querySelector('#draft-summary');
+const draftBoard = document.querySelector('#draft-board');
+const draftSelector = document.querySelector('#draft-selector');
+const draftTendencies = document.querySelector('#draft-tendencies');
 const refreshButton = document.querySelector('#refresh-button');
 const apiBases = [
   'http://127.0.0.1:8002',
@@ -38,26 +43,38 @@ const routeParams = new URLSearchParams(window.location.search);
 let currentData = null;
 let selectedOwner = routeParams.get('owner');
 let selectedYear = routeParams.get('year');
+let selectedDraftYear = routeParams.get('year');
+let selectedDraftRound = Number(routeParams.get('round')) || 1;
 let managerChartMode = 'averageFinish';
 let historyViewMode = 'championships';
+let showAllDraftYears = false;
 
-function ensureHistoryNavLink() {
+function ensureNavLinks() {
   const nav = document.querySelector('.site-nav');
-  if (!nav || nav.querySelector('a[href="history.html"]')) {
+  if (!nav) {
     return;
   }
 
-  const recordsLink = nav.querySelector('a[href="records.html"]');
-  const historyLink = document.createElement('a');
-  historyLink.href = 'history.html';
-  historyLink.textContent = 'History';
+  ensureNavLink(nav, 'history.html', 'History', 'records.html');
+  ensureNavLink(nav, 'drafts.html', 'Drafts', 'records.html');
+}
 
-  if (recordsLink) {
-    nav.insertBefore(historyLink, recordsLink);
+function ensureNavLink(nav, href, label, beforeHref) {
+  if (nav.querySelector(`a[href="${href}"]`)) {
     return;
   }
 
-  nav.appendChild(historyLink);
+  const beforeLink = nav.querySelector(`a[href="${beforeHref}"]`);
+  const link = document.createElement('a');
+  link.href = href;
+  link.textContent = label;
+
+  if (beforeLink) {
+    nav.insertBefore(link, beforeLink);
+    return;
+  }
+
+  nav.appendChild(link);
 }
 
 async function loadData() {
@@ -86,6 +103,8 @@ async function loadData() {
   renderManagers(data.ownerProfiles || []);
   renderManagerChart(data.ownerProfiles || [], data.playoffVictories || []);
   renderHistoryView();
+  renderDrafts(data.draftHistory);
+  renderDraftTendencies(data.draftHistory);
   renderOwnerProfile(data.ownerProfiles || [], selectedOwner);
   renderComparison(data.ownerProfiles || []);
 }
@@ -368,6 +387,195 @@ function renderSeasonStat(label, team) {
       <span>${escapeHtml(label)}</span>
       <strong>${escapeHtml(team.manager || 'Unknown')}</strong>
       <small>${escapeHtml(team.team)}</small>
+    </article>
+  `;
+}
+
+function renderDrafts(draftHistory) {
+  if (!draftTitle || !draftSummary || !draftBoard || !draftSelector) {
+    return;
+  }
+
+  const seasons = draftHistory?.seasons || [];
+  if (!seasons.length) {
+    draftTitle.textContent = 'Draft board';
+    draftSummary.innerHTML = '<p class="empty-state">Draft history will appear after the ESPN draft cache is populated.</p>';
+    draftBoard.innerHTML = '';
+    draftSelector.innerHTML = '';
+    return;
+  }
+
+  const selectedDraft = seasons.find((season) => String(season.year) === String(selectedDraftYear)) || seasons[0];
+  selectedDraftYear = selectedDraft.year;
+  const draftRounds = getDraftRounds(selectedDraft.picks || []);
+  selectedDraftRound = getSelectedDraftRound(draftRounds);
+  const visiblePicks = draftRounds.length
+    ? selectedDraft.picks.filter((pick) => Number(pick.round) === selectedDraftRound)
+    : selectedDraft.picks;
+  draftTitle.textContent = `${selectedDraft.year} draft board`;
+
+  draftSummary.innerHTML = `
+    ${renderDraftStat('Draft format', selectedDraft.draftTypeLabel || 'Unknown', `${selectedDraft.pickCount} picks`)}
+    ${renderDraftStat('Managers', selectedDraft.managerCount, 'Teams with picks')}
+    ${renderDraftStat('Roster size', selectedDraft.rosterSize || '—', selectedDraft.rosterSummary || 'No roster settings cached')}
+    ${renderDraftStat('Budget/keepers', selectedDraft.auctionBudget ? `$${selectedDraft.auctionBudget}` : '—', `${selectedDraft.keeperPickCount} keepers marked`)}
+  `;
+
+  draftBoard.innerHTML = selectedDraft.picks.length
+    ? `
+        ${renderDraftRoundSelector(draftRounds)}
+        <div class="draft-row draft-row--heading">
+          <span>Pick</span>
+          <span>Player</span>
+          <span>Manager</span>
+          <span>Team</span>
+          <span>Bid</span>
+        </div>
+        ${visiblePicks.map(renderDraftPick).join('')}
+      `
+    : '<p class="empty-state">No picks were cached for this season.</p>';
+
+  const visibleDraftSeasons = showAllDraftYears ? seasons : seasons.slice(0, 4);
+  draftSelector.innerHTML = visibleDraftSeasons
+    .map(
+      (season) => `
+        <button class="season-card ${String(season.year) === String(selectedDraftYear) ? 'is-selected' : ''}" type="button" data-draft-year="${escapeHtml(season.year)}">
+          <div class="season-card__meta">${escapeHtml(getDraftFormatLabel(season))} · ${escapeHtml(season.draftTypeLabel || 'Unknown draft')}</div>
+          <h3>${escapeHtml(season.year)}</h3>
+          <p>${escapeHtml(season.pickCount)} picks</p>
+          <div class="season-card__tag">${escapeHtml(season.rosterSize || '—')} roster spots</div>
+        </button>
+      `
+    )
+    .join('');
+
+  if (!showAllDraftYears && seasons.length > visibleDraftSeasons.length) {
+    draftSelector.insertAdjacentHTML(
+      'beforeend',
+      `<button class="season-card season-card--load-more" type="button" data-draft-load-more>
+        <div class="season-card__meta">Older drafts</div>
+        <h3>Load more</h3>
+        <p>${escapeHtml(seasons.length - visibleDraftSeasons.length)} more seasons</p>
+        <div class="season-card__tag">Show archive</div>
+      </button>`
+    );
+  }
+}
+
+function getDraftRounds(picks) {
+  return [...new Set(
+    picks
+      .map((pick) => Number(pick.round))
+      .filter((round) => Number.isInteger(round) && round > 0)
+  )].sort((first, second) => first - second);
+}
+
+function getSelectedDraftRound(rounds) {
+  if (!rounds.length) {
+    return 1;
+  }
+
+  return rounds.includes(Number(selectedDraftRound)) ? Number(selectedDraftRound) : rounds[0];
+}
+
+function renderDraftRoundSelector(rounds) {
+  if (!rounds.length) {
+    return '';
+  }
+
+  return `
+    <div class="draft-round-selector">
+      <span>Round</span>
+      <div class="chart-toggle">
+        ${rounds.map((round) => `
+          <button class="${round === selectedDraftRound ? 'is-active' : ''}" type="button" data-draft-round="${escapeHtml(round)}">${escapeHtml(round)}</button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderDraftTendencies(draftHistory) {
+  if (!draftTendencies) {
+    return;
+  }
+
+  const tendencies = draftHistory?.tendencies || [];
+  if (!tendencies.length) {
+    draftTendencies.innerHTML = '<p class="empty-state">Draft tendencies will appear after position-enriched draft data is cached.</p>';
+    return;
+  }
+
+  draftTendencies.innerHTML = tendencies
+    .map((profile) => {
+      const topPosition = profile.topPosition
+        ? `${profile.topPosition.position} (${profile.topPosition.count})`
+        : '—';
+      const topBid = profile.topBid
+        ? `$${profile.topBid.bidAmount} ${profile.topBid.playerName} (${profile.topBid.year})`
+        : '—';
+      const positionMix = profile.positionCounts
+        .slice(0, 4)
+        .map((item) => `${item.position} ${item.count}`)
+        .join(' · ');
+      const starterAverages = profile.starterSpendAverages || {};
+
+      return `
+        <article class="draft-tendency-card">
+          <h3>${escapeHtml(profile.manager)}</h3>
+          <div><span>Drafts</span><strong>${escapeHtml(profile.draftCount || 0)}</strong></div>
+          <div><span>Favorite position</span><strong>${escapeHtml(topPosition)}</strong></div>
+          <div><span>Avg QB starter</span><strong>${formatMoney(starterAverages.QB)}</strong></div>
+          <div><span>Avg RB starter</span><strong>${formatMoney(starterAverages.RB)}</strong></div>
+          <div><span>Avg WR starter</span><strong>${formatMoney(starterAverages.WR)}</strong></div>
+          <div><span>Avg TE starter</span><strong>${formatMoney(starterAverages.TE)}</strong></div>
+          <div><span>Avg FLEX starter</span><strong>${formatMoney(starterAverages.FLEX)}</strong></div>
+          <div><span>Avg bench</span><strong>${formatMoney(profile.averageBenchSpend)}</strong></div>
+          <div><span>Top bid</span><strong>${escapeHtml(topBid)}</strong></div>
+          <small>${escapeHtml(positionMix || 'No position mix cached')} · 2022-2025 drafts only</small>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+function formatMoney(value) {
+  return value === null || value === undefined ? '—' : `$${escapeHtml(value)}`;
+}
+
+function getDraftFormatLabel(season) {
+  const superflexSlot = (season.rosterSlots || []).find((slot) => slot.slot === 'OP');
+  return superflexSlot && Number(superflexSlot.count || 0) > 0 ? 'Superflex' : 'Standard';
+}
+
+function renderDraftStat(label, value, note) {
+  return `
+    <article class="season-stat-card">
+      <span>${escapeHtml(label)}</span>
+      <strong>${escapeHtml(value)}</strong>
+      <small>${escapeHtml(note)}</small>
+    </article>
+  `;
+}
+
+function renderDraftPick(pick) {
+  const pickLabel = pick.round && pick.roundPick
+    ? `R${pick.round}.${pick.roundPick}`
+    : `#${pick.overallPick}`;
+  const bid = pick.bidAmount !== null && pick.bidAmount !== undefined && Number(pick.bidAmount) > 0
+    ? `$${pick.bidAmount}`
+    : '—';
+
+  return `
+    <article class="draft-row">
+      <strong>${escapeHtml(pickLabel)}</strong>
+      <div>
+        <span>${escapeHtml(pick.playerName || 'Unknown player')}</span>
+        <small>${escapeHtml(pick.position || 'Unknown')} · ${pick.keeper ? 'Keeper' : `Overall #${escapeHtml(pick.overallPick)}`}</small>
+      </div>
+      <span>${escapeHtml(pick.manager || 'Unknown')}</span>
+      <span>${escapeHtml(pick.team || 'Unknown')}</span>
+      <span>${escapeHtml(bid)}</span>
     </article>
   `;
 }
@@ -810,6 +1018,34 @@ sackoList?.addEventListener('click', (event) => {
   selectOwner(ownerButton.dataset.owner);
 });
 
+draftSelector?.addEventListener('click', (event) => {
+  const loadMoreButton = event.target.closest('[data-draft-load-more]');
+  if (loadMoreButton && currentData) {
+    showAllDraftYears = true;
+    renderDrafts(currentData.draftHistory);
+    return;
+  }
+
+  const draftButton = event.target.closest('[data-draft-year]');
+  if (!draftButton || !currentData) {
+    return;
+  }
+
+  selectedDraftYear = Number(draftButton.dataset.draftYear);
+  renderDrafts(currentData.draftHistory);
+  document.querySelector('#drafts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+draftBoard?.addEventListener('click', (event) => {
+  const roundButton = event.target.closest('[data-draft-round]');
+  if (!roundButton || !currentData) {
+    return;
+  }
+
+  selectedDraftRound = Number(roundButton.dataset.draftRound);
+  renderDrafts(currentData.draftHistory);
+});
+
 compareA?.addEventListener('change', () => {
   if (currentData) {
     selectedOwner = compareA.value;
@@ -826,7 +1062,7 @@ compareB?.addEventListener('change', () => {
   }
 });
 
-ensureHistoryNavLink();
+ensureNavLinks();
 
 loadData().catch((error) => {
   console.error('Unable to load league history data', error);
