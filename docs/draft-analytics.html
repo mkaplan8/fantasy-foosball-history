@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Draft Analytics | Fantasy Foosball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="managers.html">Managers</a>
+        <a href="seasons.html">Seasons</a>
+        <a href="history.html">History</a>
+        <a href="drafts.html">Drafts</a>
+        <a class="is-active" href="draft-analytics.html">Draft Analytics</a>
+        <a href="records.html">Records</a>
+      </nav>
+
+      <header class="page-header">
+        <p class="eyebrow">2022-2025 player value</p>
+        <h1>Draft Analytics</h1>
+      </header>
+
+      <main>
+        <section class="panel" id="draft-roi-section">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Season scope</p>
+              <h2>Draft ROI</h2>
+            </div>
+            <div id="draft-analytics-scope" class="chart-toggle" aria-label="Draft analytics scope"></div>
+          </div>
+          <div id="draft-roi-summary" class="season-stat-grid"></div>
+          <div>
+            <h3>Manager efficiency</h3>
+            <div id="draft-manager-roi" class="draft-roi-list draft-roi-list--manager"></div>
+          </div>
+          <div class="draft-roi-layout">
+            <div>
+              <h3>Biggest steals</h3>
+              <div id="draft-steals" class="draft-roi-list"></div>
+            </div>
+            <div>
+              <h3>Biggest busts</h3>
+              <div id="draft-busts" class="draft-roi-list"></div>
+            </div>
+          </div>
+          <div>
+            <h3>Champion draft builds</h3>
+            <div id="draft-champion-builds" class="draft-roi-list"></div>
+          </div>
+          <div class="draft-roi-layout">
+            <div>
+              <h3>Lineup source</h3>
+              <div id="draft-captured-value" class="draft-roi-list"></div>
+            </div>
+            <div>
+              <h3>Traded-for points</h3>
+              <div id="draft-traded-for" class="draft-roi-list"></div>
+            </div>
+          </div>
+          <div class="draft-roi-layout">
+            <div>
+              <h3>Waiver/free-agent points</h3>
+              <div id="draft-post-draft-adds" class="draft-roi-list"></div>
+            </div>
+            <div>
+              <h3>Drafted points lost</h3>
+              <div id="draft-traded-away" class="draft-roi-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="trade-impact-section">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Rest-of-season value</p>
+              <h2>Trade Impact</h2>
+            </div>
+          </div>
+          <div id="trade-impact-summary" class="season-stat-grid"></div>
+          <div>
+            <h3>Manager trade ledger</h3>
+            <div id="trade-manager-ledger" class="draft-roi-list draft-roi-list--manager"></div>
+          </div>
+          <div class="draft-roi-layout">
+            <div>
+              <h3>Best trades</h3>
+              <div id="trade-best" class="draft-roi-list"></div>
+            </div>
+            <div>
+              <h3>Worst trades</h3>
+              <div id="trade-worst" class="draft-roi-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

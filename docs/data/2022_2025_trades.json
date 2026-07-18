@@ -1,0 +1,2606 @@
+[
+  {
+    "year": 2024,
+    "date": "2024-11-28",
+    "manager_1": "Rouhin",
+    "manager_1_sent": [
+      "Drake London"
+    ],
+    "manager_1_received": [
+      "Breece Hall"
+    ],
+    "manager_2": "Matt",
+    "manager_2_sent": [
+      "Breece Hall"
+    ],
+    "manager_2_received": [
+      "Drake London"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-11-26",
+    "manager_1": "Jake",
+    "manager_1_sent": [
+      "Rome Odunze"
+    ],
+    "manager_1_received": [
+      "Zach Ertz"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "Zach Ertz"
+    ],
+    "manager_2_received": [
+      "Rome Odunze"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-11-17",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "Michael Pittman Jr.",
+      "Nick Chubb",
+      "Gardner Minshew"
+    ],
+    "manager_1_received": [
+      "Anthony Richardson"
+    ],
+    "manager_2": "Danny",
+    "manager_2_sent": [
+      "Anthony Richardson"
+    ],
+    "manager_2_received": [
+      "Michael Pittman Jr.",
+      "Nick Chubb",
+      "Gardner Minshew"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-11-16",
+    "manager_1": "Connor/Deez",
+    "manager_1_sent": [
+      "Michael Pittman Jr."
+    ],
+    "manager_1_received": [
+      "Taysom Hill"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Taysom Hill"
+    ],
+    "manager_2_received": [
+      "Michael Pittman Jr."
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-11-15",
+    "manager_1": "Tron",
+    "manager_1_sent": [
+      "Tyler Allgeier",
+      "Bijan Robinson"
+    ],
+    "manager_1_received": [
+      "Jonathan Taylor",
+      "Cooper Kupp"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "Jonathan Taylor",
+      "Cooper Kupp"
+    ],
+    "manager_2_received": [
+      "Tyler Allgeier",
+      "Bijan Robinson"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-11-10",
+    "manager_1": "Tron",
+    "manager_1_sent": [
+      "Jerry Jeudy",
+      "Jaylen Waddle"
+    ],
+    "manager_1_received": [
+      "Joshua Palmer",
+      "Brian Thomas Jr."
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Joshua Palmer",
+      "Brian Thomas Jr."
+    ],
+    "manager_2_received": [
+      "Jerry Jeudy",
+      "Jaylen Waddle"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-11-06",
+    "manager_1": "Pots",
+    "manager_1_sent": [
+      "Dak Prescott",
+      "Travis Kelce",
+      "CeeDee Lamb",
+      "David Montgomery"
+    ],
+    "manager_1_received": [
+      "C.J. Stroud",
+      "Evan Engram",
+      "Terry McLaurin",
+      "Kareem Hunt"
+    ],
+    "manager_2": "T.J.",
+    "manager_2_sent": [
+      "C.J. Stroud",
+      "Evan Engram",
+      "Terry McLaurin",
+      "Kareem Hunt"
+    ],
+    "manager_2_received": [
+      "Dak Prescott",
+      "Travis Kelce",
+      "CeeDee Lamb",
+      "David Montgomery"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-11-03",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Tee Higgins",
+      "Sam LaPorta"
+    ],
+    "manager_1_received": [
+      "Travis Etienne Jr.",
+      "DeAndre Hopkins"
+    ],
+    "manager_2": "T.J.",
+    "manager_2_sent": [
+      "Travis Etienne Jr.",
+      "DeAndre Hopkins"
+    ],
+    "manager_2_received": [
+      "Tee Higgins",
+      "Sam LaPorta"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-11-03",
+    "manager_1": "Connor/Deez",
+    "manager_1_sent": [
+      "David Montgomery"
+    ],
+    "manager_1_received": [
+      "Jerome Ford",
+      "Darius Slayton",
+      "Javonte Williams"
+    ],
+    "manager_2": "Pots",
+    "manager_2_sent": [
+      "Jerome Ford",
+      "Darius Slayton",
+      "Javonte Williams"
+    ],
+    "manager_2_received": [
+      "David Montgomery"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-11-02",
+    "manager_1": "Chris",
+    "manager_1_sent": [
+      "Javonte Williams"
+    ],
+    "manager_1_received": [
+      "Jakobi Meyers"
+    ],
+    "manager_2": "Pots",
+    "manager_2_sent": [
+      "Jakobi Meyers"
+    ],
+    "manager_2_received": [
+      "Javonte Williams"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-10-31",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Brock Bowers",
+      "Chase Brown"
+    ],
+    "manager_1_received": [
+      "Josh Downs",
+      "Trey McBride"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "Josh Downs",
+      "Trey McBride"
+    ],
+    "manager_2_received": [
+      "Brock Bowers",
+      "Chase Brown"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-10-30",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Nico Collins",
+      "Ricky Pearsall"
+    ],
+    "manager_1_received": [
+      "Terry McLaurin",
+      "Chuba Hubbard"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "Terry McLaurin",
+      "Chuba Hubbard"
+    ],
+    "manager_2_received": [
+      "Nico Collins",
+      "Ricky Pearsall"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-10-29",
+    "manager_1": "Tron",
+    "manager_1_sent": [
+      "Rico Dowdle"
+    ],
+    "manager_1_received": [
+      "Jerry Jeudy"
+    ],
+    "manager_2": "Dali Bros",
+    "manager_2_sent": [
+      "Jerry Jeudy"
+    ],
+    "manager_2_received": [
+      "Rico Dowdle"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-10-24",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Tony Pollard",
+      "DK Metcalf"
+    ],
+    "manager_1_received": [
+      "Tank Dell",
+      "De'Von Achane",
+      "Tyrone Tracy Jr."
+    ],
+    "manager_2": "Pots",
+    "manager_2_sent": [
+      "Tank Dell",
+      "De'Von Achane",
+      "Tyrone Tracy Jr."
+    ],
+    "manager_2_received": [
+      "Tony Pollard",
+      "DK Metcalf"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-10-20",
+    "manager_1": "Max",
+    "manager_1_sent": [
+      "Marvin Harrison Jr."
+    ],
+    "manager_1_received": [
+      "Cooper Kupp",
+      "Trey Sermon"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Cooper Kupp",
+      "Trey Sermon"
+    ],
+    "manager_2_received": [
+      "Marvin Harrison Jr."
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-10-20",
+    "manager_1": "Tron",
+    "manager_1_sent": [
+      "Kyler Murray",
+      "Aaron Jones"
+    ],
+    "manager_1_received": [
+      "Rico Dowdle",
+      "Daniel Jones",
+      "Bijan Robinson"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Rico Dowdle",
+      "Daniel Jones",
+      "Bijan Robinson"
+    ],
+    "manager_2_received": [
+      "Kyler Murray",
+      "Aaron Jones"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-10-18",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Romeo Doubs",
+      "Tyler Allgeier",
+      "Kyler Murray"
+    ],
+    "manager_1_received": [
+      "Amon-Ra St. Brown",
+      "Deshaun Watson",
+      "Emanuel Wilson"
+    ],
+    "manager_2": "Tron",
+    "manager_2_sent": [
+      "Amon-Ra St. Brown",
+      "Deshaun Watson",
+      "Emanuel Wilson"
+    ],
+    "manager_2_received": [
+      "Romeo Doubs",
+      "Tyler Allgeier",
+      "Kyler Murray"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-10-18",
+    "manager_1": "Max",
+    "manager_1_sent": [
+      "Tank Bigsby"
+    ],
+    "manager_1_received": [
+      "Derek Carr"
+    ],
+    "manager_2": "Chris",
+    "manager_2_sent": [
+      "Derek Carr"
+    ],
+    "manager_2_received": [
+      "Tank Bigsby"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-10-09",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Puka Nacua"
+    ],
+    "manager_1_received": [
+      "Chase Brown",
+      "Drake Maye"
+    ],
+    "manager_2": "Rouhin",
+    "manager_2_sent": [
+      "Chase Brown",
+      "Drake Maye"
+    ],
+    "manager_2_received": [
+      "Puka Nacua"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-09-27",
+    "manager_1": "Connor/Deez",
+    "manager_1_sent": [
+      "Brian Thomas Jr."
+    ],
+    "manager_1_received": [
+      "Quentin Johnston"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Quentin Johnston"
+    ],
+    "manager_2_received": [
+      "Brian Thomas Jr."
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-09-25",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Jameson Williams",
+      "Emanuel Wilson"
+    ],
+    "manager_1_received": [
+      "Jordan Addison",
+      "Tony Pollard"
+    ],
+    "manager_2": "Tron",
+    "manager_2_sent": [
+      "Jordan Addison",
+      "Tony Pollard"
+    ],
+    "manager_2_received": [
+      "Jameson Williams",
+      "Emanuel Wilson"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-09-20",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Tee Higgins"
+    ],
+    "manager_1_received": [
+      "Tyler Lockett",
+      "Evan Engram"
+    ],
+    "manager_2": "Dali Bros",
+    "manager_2_sent": [
+      "Tyler Lockett",
+      "Evan Engram"
+    ],
+    "manager_2_received": [
+      "Tee Higgins"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-09-20",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Sam LaPorta",
+      "Tyreek Hill"
+    ],
+    "manager_1_received": [
+      "Brock Bowers",
+      "Jameson Williams",
+      "DK Metcalf"
+    ],
+    "manager_2": "Dali Bros",
+    "manager_2_sent": [
+      "Brock Bowers",
+      "Jameson Williams",
+      "DK Metcalf"
+    ],
+    "manager_2_received": [
+      "Sam LaPorta",
+      "Tyreek Hill"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-09-18",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Brian Robinson Jr.",
+      "James Cook"
+    ],
+    "manager_1_received": [
+      "Christian McCaffrey",
+      "Jordan Mason"
+    ],
+    "manager_2": "Jake",
+    "manager_2_sent": [
+      "Christian McCaffrey",
+      "Jordan Mason"
+    ],
+    "manager_2_received": [
+      "Brian Robinson Jr.",
+      "James Cook"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-09-16",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Sam Darnold",
+      "Baker Mayfield"
+    ],
+    "manager_1_received": [
+      "Jayden Daniels",
+      "Gardner Minshew"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "Jayden Daniels",
+      "Gardner Minshew"
+    ],
+    "manager_2_received": [
+      "Sam Darnold",
+      "Baker Mayfield"
+    ]
+  },
+  {
+    "year": 2024,
+    "date": "2024-09-15",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Wan'Dale Robinson",
+      "Jordan Mason"
+    ],
+    "manager_1_received": [
+      "Braelon Allen",
+      "Sam LaPorta",
+      "Jaleel McLaughlin"
+    ],
+    "manager_2": "Jake",
+    "manager_2_sent": [
+      "Braelon Allen",
+      "Sam LaPorta",
+      "Jaleel McLaughlin"
+    ],
+    "manager_2_received": [
+      "Wan'Dale Robinson",
+      "Jordan Mason"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-11-30",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "Rico Dowdle"
+    ],
+    "manager_1_received": [
+      "Deshaun Watson"
+    ],
+    "manager_2": "Dali Bros",
+    "manager_2_sent": [
+      "Deshaun Watson"
+    ],
+    "manager_2_received": [
+      "Rico Dowdle"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-11-29",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "Stefon Diggs",
+      "Dameon Pierce"
+    ],
+    "manager_1_received": [
+      "Jamaal Williams",
+      "Austin Ekeler"
+    ],
+    "manager_2": "Jake",
+    "manager_2_sent": [
+      "Jamaal Williams",
+      "Austin Ekeler"
+    ],
+    "manager_2_received": [
+      "Stefon Diggs",
+      "Dameon Pierce"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-11-16",
+    "manager_1": "Connor/Deez",
+    "manager_1_sent": [
+      "Isiah Pacheco"
+    ],
+    "manager_1_received": [
+      "Antonio Gibson",
+      "Courtland Sutton"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Antonio Gibson",
+      "Courtland Sutton"
+    ],
+    "manager_2_received": [
+      "Isiah Pacheco"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-11-15",
+    "manager_1": "Rouhin",
+    "manager_1_sent": [
+      "Dak Prescott",
+      "Romeo Doubs",
+      "Darren Waller"
+    ],
+    "manager_1_received": [
+      "Evan Engram",
+      "Tua Tagovailoa"
+    ],
+    "manager_2": "Matt",
+    "manager_2_sent": [
+      "Evan Engram",
+      "Tua Tagovailoa"
+    ],
+    "manager_2_received": [
+      "Dak Prescott",
+      "Romeo Doubs",
+      "Darren Waller"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-11-15",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Kareem Hunt",
+      "Rashee Rice",
+      "Travis Kelce"
+    ],
+    "manager_1_received": [
+      "Tyler Lockett",
+      "George Kittle",
+      "D'Andre Swift"
+    ],
+    "manager_2": "Pots",
+    "manager_2_sent": [
+      "Tyler Lockett",
+      "George Kittle",
+      "D'Andre Swift"
+    ],
+    "manager_2_received": [
+      "Kareem Hunt",
+      "Rashee Rice",
+      "Travis Kelce"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-11-15",
+    "manager_1": "Max",
+    "manager_1_sent": [
+      "Breece Hall",
+      "Rashee Rice"
+    ],
+    "manager_1_received": [
+      "Brian Robinson Jr.",
+      "James Conner"
+    ],
+    "manager_2": "Matt",
+    "manager_2_sent": [
+      "Brian Robinson Jr.",
+      "James Conner"
+    ],
+    "manager_2_received": [
+      "Breece Hall",
+      "Rashee Rice"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-11-09",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Bijan Robinson",
+      "Zay Flowers"
+    ],
+    "manager_1_received": [
+      "James Conner",
+      "Brian Robinson Jr.",
+      "Chris Godwin"
+    ],
+    "manager_2": "Dali Bros",
+    "manager_2_sent": [
+      "James Conner",
+      "Brian Robinson Jr.",
+      "Chris Godwin"
+    ],
+    "manager_2_received": [
+      "Bijan Robinson",
+      "Zay Flowers"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-11-08",
+    "manager_1": "Pots",
+    "manager_1_sent": [
+      "Justin Jefferson",
+      "Tank Dell",
+      "C.J. Stroud"
+    ],
+    "manager_1_received": [
+      "DeVonta Smith",
+      "Patrick Mahomes"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "DeVonta Smith",
+      "Patrick Mahomes"
+    ],
+    "manager_2_received": [
+      "Justin Jefferson",
+      "Tank Dell",
+      "C.J. Stroud"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-11-07",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Stefon Diggs"
+    ],
+    "manager_1_received": [
+      "Robert Woods",
+      "Joshua Dobbs",
+      "Aidan O'Connell"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Robert Woods",
+      "Joshua Dobbs",
+      "Aidan O'Connell"
+    ],
+    "manager_2_received": [
+      "Stefon Diggs"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-11-03",
+    "manager_1": "Pots",
+    "manager_1_sent": [
+      "Aidan O'Connell"
+    ],
+    "manager_1_received": [
+      "Justice Hill"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Justice Hill"
+    ],
+    "manager_2_received": [
+      "Aidan O'Connell"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-10-14",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Aaron Jones",
+      "Adam Thielen",
+      "Geno Smith"
+    ],
+    "manager_1_received": [
+      "Evan Engram",
+      "Tutu Atwell",
+      "Tua Tagovailoa"
+    ],
+    "manager_2": "Danny",
+    "manager_2_sent": [
+      "Evan Engram",
+      "Tutu Atwell",
+      "Tua Tagovailoa"
+    ],
+    "manager_2_received": [
+      "Aaron Jones",
+      "Adam Thielen",
+      "Geno Smith"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-10-13",
+    "manager_1": "Jake",
+    "manager_1_sent": [
+      "Drake London"
+    ],
+    "manager_1_received": [
+      "Tyler Allgeier"
+    ],
+    "manager_2": "Chris",
+    "manager_2_sent": [
+      "Tyler Allgeier"
+    ],
+    "manager_2_received": [
+      "Drake London"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-10-12",
+    "manager_1": "Tron",
+    "manager_1_sent": [
+      "Joshua Dobbs",
+      "Christian Kirk"
+    ],
+    "manager_1_received": [
+      "Joshua Palmer",
+      "Sam Howell"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Joshua Palmer",
+      "Sam Howell"
+    ],
+    "manager_2_received": [
+      "Joshua Dobbs",
+      "Christian Kirk"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-10-11",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Brock Purdy",
+      "Jake Ferguson",
+      "Josh Downs",
+      "David Montgomery"
+    ],
+    "manager_1_received": [
+      "Aaron Jones",
+      "Tyjae Spears",
+      "Geno Smith",
+      "Travis Kelce"
+    ],
+    "manager_2": "Jake",
+    "manager_2_sent": [
+      "Aaron Jones",
+      "Tyjae Spears",
+      "Geno Smith",
+      "Travis Kelce"
+    ],
+    "manager_2_received": [
+      "Brock Purdy",
+      "Jake Ferguson",
+      "Josh Downs",
+      "David Montgomery"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-10-10",
+    "manager_1": "Max",
+    "manager_1_sent": [
+      "Trevor Lawrence"
+    ],
+    "manager_1_received": [
+      "Russell Wilson",
+      "Dalton Schultz"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Russell Wilson",
+      "Dalton Schultz"
+    ],
+    "manager_2_received": [
+      "Trevor Lawrence"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-10-10",
+    "manager_1": "Chris",
+    "manager_1_sent": [
+      "Chuba Hubbard",
+      "Rashee Rice"
+    ],
+    "manager_1_received": [
+      "Zach Charbonnet",
+      "Michael Wilson"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "Zach Charbonnet",
+      "Michael Wilson"
+    ],
+    "manager_2_received": [
+      "Chuba Hubbard",
+      "Rashee Rice"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-10-05",
+    "manager_1": "Pots",
+    "manager_1_sent": [
+      "Breece Hall",
+      "Quentin Johnston",
+      "Zach Charbonnet"
+    ],
+    "manager_1_received": [
+      "Tank Dell",
+      "Jaylen Warren",
+      "Mike Evans"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "Tank Dell",
+      "Jaylen Warren",
+      "Mike Evans"
+    ],
+    "manager_2_received": [
+      "Breece Hall",
+      "Quentin Johnston",
+      "Zach Charbonnet"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-09-28",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Jakobi Meyers"
+    ],
+    "manager_1_received": [
+      "David Montgomery"
+    ],
+    "manager_2": "T.J.",
+    "manager_2_sent": [
+      "David Montgomery"
+    ],
+    "manager_2_received": [
+      "Jakobi Meyers"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-09-27",
+    "manager_1": "Chris",
+    "manager_1_sent": [
+      "Drake London",
+      "Jalen Hurts",
+      "Joshua Kelley"
+    ],
+    "manager_1_received": [
+      "Elijah Mitchell",
+      "Brandon Aiyuk",
+      "Anthony Richardson"
+    ],
+    "manager_2": "Jake",
+    "manager_2_sent": [
+      "Elijah Mitchell",
+      "Brandon Aiyuk",
+      "Anthony Richardson"
+    ],
+    "manager_2_received": [
+      "Drake London",
+      "Jalen Hurts",
+      "Joshua Kelley"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-09-26",
+    "manager_1": "Pots",
+    "manager_1_sent": [
+      "Russell Wilson"
+    ],
+    "manager_1_received": [
+      "Kareem Hunt",
+      "C.J. Stroud"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Kareem Hunt",
+      "C.J. Stroud"
+    ],
+    "manager_2_received": [
+      "Russell Wilson"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-09-20",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Jake Ferguson"
+    ],
+    "manager_1_received": [
+      "Latavius Murray"
+    ],
+    "manager_2": "Matt",
+    "manager_2_sent": [
+      "Latavius Murray"
+    ],
+    "manager_2_received": [
+      "Jake Ferguson"
+    ]
+  },
+  {
+    "year": 2023,
+    "date": "2023-08-28",
+    "manager_1": "Danny",
+    "manager_1_sent": [
+      "Courtland Sutton",
+      "Dameon Pierce",
+      "Sam Howell"
+    ],
+    "manager_1_received": [
+      "Rhamondre Stevenson",
+      "Ezekiel Elliott",
+      "Baker Mayfield"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Rhamondre Stevenson",
+      "Ezekiel Elliott",
+      "Baker Mayfield"
+    ],
+    "manager_2_received": [
+      "Courtland Sutton",
+      "Dameon Pierce",
+      "Sam Howell"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-27",
+    "manager_1": "Dan Pots Collective",
+    "manager_1_sent": [
+      "Rondale Moore"
+    ],
+    "manager_1_received": [
+      "Samaje Perine"
+    ],
+    "manager_2": "Dali Bros",
+    "manager_2_sent": [
+      "Samaje Perine"
+    ],
+    "manager_2_received": [
+      "Rondale Moore"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-23",
+    "manager_1": "Rouhin",
+    "manager_1_sent": [
+      "Christian Watson"
+    ],
+    "manager_1_received": [
+      "Isiah Pacheco"
+    ],
+    "manager_2": "T.J.",
+    "manager_2_sent": [
+      "Isiah Pacheco"
+    ],
+    "manager_2_received": [
+      "Christian Watson"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-18",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "Colt McCoy",
+      "Kyler Murray",
+      "Christian Kirk"
+    ],
+    "manager_1_received": [
+      "Kirk Cousins",
+      "Jakobi Meyers",
+      "James Conner"
+    ],
+    "manager_2": "Matt",
+    "manager_2_sent": [
+      "Kirk Cousins",
+      "Jakobi Meyers",
+      "James Conner"
+    ],
+    "manager_2_received": [
+      "Colt McCoy",
+      "Kyler Murray",
+      "Christian Kirk"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-17",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Rondale Moore",
+      "David Montgomery"
+    ],
+    "manager_1_received": [
+      "Jeff Wilson Jr."
+    ],
+    "manager_2": "Dan Pots Collective",
+    "manager_2_sent": [
+      "Jeff Wilson Jr."
+    ],
+    "manager_2_received": [
+      "Rondale Moore",
+      "David Montgomery"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-17",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "Foster Moreau",
+      "Jeff Wilson Jr."
+    ],
+    "manager_1_received": [
+      "Logan Thomas",
+      "Chris Olave"
+    ],
+    "manager_2": "Dan Pots Collective",
+    "manager_2_sent": [
+      "Logan Thomas",
+      "Chris Olave"
+    ],
+    "manager_2_received": [
+      "Foster Moreau",
+      "Jeff Wilson Jr."
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-16",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Gerald Everett"
+    ],
+    "manager_1_received": [
+      "Taysom Hill"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "Taysom Hill"
+    ],
+    "manager_2_received": [
+      "Gerald Everett"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-13",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Courtland Sutton"
+    ],
+    "manager_1_received": [
+      "Raheem Mostert",
+      "Michael Gallup"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Raheem Mostert",
+      "Michael Gallup"
+    ],
+    "manager_2_received": [
+      "Courtland Sutton"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-12",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "George Pickens",
+      "Deshaun Watson",
+      "Jacoby Brissett"
+    ],
+    "manager_1_received": [
+      "Isiah Pacheco",
+      "Teddy Bridgewater",
+      "Trevor Lawrence"
+    ],
+    "manager_2": "Chris",
+    "manager_2_sent": [
+      "Isiah Pacheco",
+      "Teddy Bridgewater",
+      "Trevor Lawrence"
+    ],
+    "manager_2_received": [
+      "George Pickens",
+      "Deshaun Watson",
+      "Jacoby Brissett"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-12",
+    "manager_1": "Chris",
+    "manager_1_sent": [
+      "Michael Gallup"
+    ],
+    "manager_1_received": [
+      "Rachaad White"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Rachaad White"
+    ],
+    "manager_2_received": [
+      "Michael Gallup"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-04",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "Dalton Schultz",
+      "Donovan Peoples-Jones"
+    ],
+    "manager_1_received": [
+      "Hayden Hurst",
+      "Deon Jackson"
+    ],
+    "manager_2": "Dali Bros",
+    "manager_2_sent": [
+      "Hayden Hurst",
+      "Deon Jackson"
+    ],
+    "manager_2_received": [
+      "Dalton Schultz",
+      "Donovan Peoples-Jones"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-03",
+    "manager_1": "Max",
+    "manager_1_sent": [
+      "Isiah Pacheco"
+    ],
+    "manager_1_received": [
+      "DeAndre Carter"
+    ],
+    "manager_2": "Chris",
+    "manager_2_sent": [
+      "DeAndre Carter"
+    ],
+    "manager_2_received": [
+      "Isiah Pacheco"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-11-03",
+    "manager_1": "Chris",
+    "manager_1_sent": [
+      "Christian Kirk",
+      "Zach Ertz",
+      "Rachaad White",
+      "Andy Dalton"
+    ],
+    "manager_1_received": [
+      "Terry McLaurin",
+      "Tyler Higbee",
+      "Taylor Heinicke"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Terry McLaurin",
+      "Tyler Higbee",
+      "Taylor Heinicke"
+    ],
+    "manager_2_received": [
+      "Christian Kirk",
+      "Zach Ertz",
+      "Rachaad White",
+      "Andy Dalton"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-28",
+    "manager_1": "Max",
+    "manager_1_sent": [
+      "Amari Cooper",
+      "James Robinson"
+    ],
+    "manager_1_received": [
+      "Brandin Cooks",
+      "Brandon Aiyuk"
+    ],
+    "manager_2": "Matt",
+    "manager_2_sent": [
+      "Brandin Cooks",
+      "Brandon Aiyuk"
+    ],
+    "manager_2_received": [
+      "Amari Cooper",
+      "James Robinson"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-27",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Derek Carr",
+      "Chris Olave",
+      "Joe Mixon"
+    ],
+    "manager_1_received": [
+      "Brandin Cooks",
+      "James Conner",
+      "Jalen Hurts"
+    ],
+    "manager_2": "Dan Pots Collective",
+    "manager_2_sent": [
+      "Brandin Cooks",
+      "James Conner",
+      "Jalen Hurts"
+    ],
+    "manager_2_received": [
+      "Derek Carr",
+      "Chris Olave",
+      "Joe Mixon"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-27",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "AJ Dillon",
+      "Keenan Allen"
+    ],
+    "manager_1_received": [
+      "Chase Edmonds",
+      "Raheem Mostert"
+    ],
+    "manager_2": "Rouhin",
+    "manager_2_sent": [
+      "Chase Edmonds",
+      "Raheem Mostert"
+    ],
+    "manager_2_received": [
+      "AJ Dillon",
+      "Keenan Allen"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-26",
+    "manager_1": "Max",
+    "manager_1_sent": [
+      "Kyler Murray"
+    ],
+    "manager_1_received": [
+      "Justin Herbert",
+      "Isiah Pacheco"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Justin Herbert",
+      "Isiah Pacheco"
+    ],
+    "manager_2_received": [
+      "Kyler Murray"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-24",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "Deshaun Watson",
+      "JuJu Smith-Schuster",
+      "Jacoby Brissett"
+    ],
+    "manager_1_received": [
+      "Irv Smith Jr.",
+      "Dontrell Hilliard",
+      "Tom Brady"
+    ],
+    "manager_2": "T.J.",
+    "manager_2_sent": [
+      "Irv Smith Jr.",
+      "Dontrell Hilliard",
+      "Tom Brady"
+    ],
+    "manager_2_received": [
+      "Deshaun Watson",
+      "JuJu Smith-Schuster",
+      "Jacoby Brissett"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-19",
+    "manager_1": "Rouhin",
+    "manager_1_sent": [
+      "Antonio Gibson",
+      "Darnell Mooney"
+    ],
+    "manager_1_received": [
+      "Tyler Allgeier",
+      "Chase Edmonds"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "Tyler Allgeier",
+      "Chase Edmonds"
+    ],
+    "manager_2_received": [
+      "Antonio Gibson",
+      "Darnell Mooney"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-19",
+    "manager_1": "Rouhin",
+    "manager_1_sent": [
+      "DK Metcalf",
+      "Josh Jacobs",
+      "Matthew Stafford"
+    ],
+    "manager_1_received": [
+      "Raheem Mostert",
+      "Clyde Edwards-Helaire",
+      "Lamar Jackson"
+    ],
+    "manager_2": "Jake",
+    "manager_2_sent": [
+      "Raheem Mostert",
+      "Clyde Edwards-Helaire",
+      "Lamar Jackson"
+    ],
+    "manager_2_received": [
+      "DK Metcalf",
+      "Josh Jacobs",
+      "Matthew Stafford"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-16",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Jimmy Garoppolo"
+    ],
+    "manager_1_received": [
+      "George Pickens"
+    ],
+    "manager_2": "Connor/Deez",
+    "manager_2_sent": [
+      "George Pickens"
+    ],
+    "manager_2_received": [
+      "Jimmy Garoppolo"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-14",
+    "manager_1": "Tron",
+    "manager_1_sent": [
+      "Kirk Cousins",
+      "Travis Etienne Jr."
+    ],
+    "manager_1_received": [
+      "Rhamondre Stevenson",
+      "Zach Wilson",
+      "Mac Jones"
+    ],
+    "manager_2": "Matt",
+    "manager_2_sent": [
+      "Rhamondre Stevenson",
+      "Zach Wilson",
+      "Mac Jones"
+    ],
+    "manager_2_received": [
+      "Kirk Cousins",
+      "Travis Etienne Jr."
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-04",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "Jerry Jeudy"
+    ],
+    "manager_1_received": [
+      "Kareem Hunt"
+    ],
+    "manager_2": "Jake",
+    "manager_2_sent": [
+      "Kareem Hunt"
+    ],
+    "manager_2_received": [
+      "Jerry Jeudy"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-04",
+    "manager_1": "Max",
+    "manager_1_sent": [
+      "Keenan Allen",
+      "Kalif Raymond"
+    ],
+    "manager_1_received": [
+      "James Robinson",
+      "Amari Cooper"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "James Robinson",
+      "Amari Cooper"
+    ],
+    "manager_2_received": [
+      "Keenan Allen",
+      "Kalif Raymond"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-10-03",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Tyler Higbee",
+      "Chris Godwin"
+    ],
+    "manager_1_received": [
+      "Gerald Everett",
+      "D'Andre Swift"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Gerald Everett",
+      "D'Andre Swift"
+    ],
+    "manager_2_received": [
+      "Tyler Higbee",
+      "Chris Godwin"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-09-28",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Joe Mixon",
+      "Treylon Burks"
+    ],
+    "manager_1_received": [
+      "Derrick Henry",
+      "Craig Reynolds"
+    ],
+    "manager_2": "Matt",
+    "manager_2_sent": [
+      "Derrick Henry",
+      "Craig Reynolds"
+    ],
+    "manager_2_received": [
+      "Joe Mixon",
+      "Treylon Burks"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-09-21",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Greg Dortch"
+    ],
+    "manager_1_received": [
+      "Jakobi Meyers"
+    ],
+    "manager_2": "T.J.",
+    "manager_2_sent": [
+      "Jakobi Meyers"
+    ],
+    "manager_2_received": [
+      "Greg Dortch"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-09-20",
+    "manager_1": "Dan Pots Collective",
+    "manager_1_sent": [
+      "Tony Pollard",
+      "Garrett Wilson",
+      "Amon-Ra St. Brown",
+      "Leonard Fournette"
+    ],
+    "manager_1_received": [
+      "Brandin Cooks",
+      "A.J. Green",
+      "Christian McCaffrey"
+    ],
+    "manager_2": "Jake",
+    "manager_2_sent": [
+      "Brandin Cooks",
+      "A.J. Green",
+      "Christian McCaffrey"
+    ],
+    "manager_2_received": [
+      "Tony Pollard",
+      "Garrett Wilson",
+      "Amon-Ra St. Brown",
+      "Leonard Fournette"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-09-20",
+    "manager_1": "Tron",
+    "manager_1_sent": [
+      "Treylon Burks"
+    ],
+    "manager_1_received": [
+      "Jameson Williams"
+    ],
+    "manager_2": "Dali Bros",
+    "manager_2_sent": [
+      "Jameson Williams"
+    ],
+    "manager_2_received": [
+      "Treylon Burks"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-09-17",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Geno Smith",
+      "Zach Ertz"
+    ],
+    "manager_1_received": [
+      "Hunter Renfrow"
+    ],
+    "manager_2": "Chris",
+    "manager_2_sent": [
+      "Hunter Renfrow"
+    ],
+    "manager_2_received": [
+      "Geno Smith",
+      "Zach Ertz"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-09-13",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Nick Chubb",
+      "Diontae Johnson",
+      "Courtland Sutton",
+      "Julio Jones",
+      "Tom Brady",
+      "Davis Mills"
+    ],
+    "manager_1_received": [
+      "Josh Allen",
+      "Tyler Higbee",
+      "Ja'Marr Chase"
+    ],
+    "manager_2": "T.J.",
+    "manager_2_sent": [
+      "Josh Allen",
+      "Tyler Higbee",
+      "Ja'Marr Chase"
+    ],
+    "manager_2_received": [
+      "Nick Chubb",
+      "Diontae Johnson",
+      "Courtland Sutton",
+      "Julio Jones",
+      "Tom Brady",
+      "Davis Mills"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-09-13",
+    "manager_1": "Jake",
+    "manager_1_sent": [
+      "Terry McLaurin"
+    ],
+    "manager_1_received": [
+      "Kareem Hunt"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Kareem Hunt"
+    ],
+    "manager_2_received": [
+      "Terry McLaurin"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-09-07",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Robert Woods"
+    ],
+    "manager_1_received": [
+      "Rondale Moore"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Rondale Moore"
+    ],
+    "manager_2_received": [
+      "Robert Woods"
+    ]
+  },
+  {
+    "year": 2022,
+    "date": "2022-09-05",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Davis Mills"
+    ],
+    "manager_1_received": [
+      "T.J. Hockenson",
+      "Tyler Boyd"
+    ],
+    "manager_2": "Dali Bros",
+    "manager_2_sent": [
+      "T.J. Hockenson",
+      "Tyler Boyd"
+    ],
+    "manager_2_received": [
+      "Davis Mills"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-11-27",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "C.J. Stroud, QB (Hou)"
+    ],
+    "manager_1_received": [
+      "Kirk Cousins, QB (Atl)",
+      "Khalil Shakir, WR (Buf)"
+    ],
+    "manager_2": "Tron",
+    "manager_2_sent": [
+      "Kirk Cousins, QB (Atl)",
+      "Khalil Shakir, WR (Buf)"
+    ],
+    "manager_2_received": [
+      "C.J. Stroud, QB (Hou)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-11-26",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Amon-Ra St. Brown, WR (Det)",
+      "Darnell Mooney, WR (Atl)"
+    ],
+    "manager_1_received": [
+      "Omarion Hampton, RB (LAC)",
+      "George Pickens, WR (Dal)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Omarion Hampton, RB (LAC)",
+      "George Pickens, WR (Dal)"
+    ],
+    "manager_2_received": [
+      "Amon-Ra St. Brown, WR (Det)",
+      "Darnell Mooney, WR (Atl)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-11-21",
+    "manager_1": "Jake",
+    "manager_1_sent": [
+      "Jahmyr Gibbs, RB (Det)"
+    ],
+    "manager_1_received": [
+      "Chase Brown, RB (Cin)",
+      "Rico Dowdle, RB (Car)"
+    ],
+    "manager_2": "Matt",
+    "manager_2_sent": [
+      "Chase Brown, RB (Cin)",
+      "Rico Dowdle, RB (Car)"
+    ],
+    "manager_2_received": [
+      "Jahmyr Gibbs, RB (Det)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-11-20",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Davis Mills, QB (Hou)"
+    ],
+    "manager_1_received": [],
+    "manager_2": "Jason",
+    "manager_2_sent": [],
+    "manager_2_received": [
+      "Davis Mills, QB (Hou)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-11-20",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "Tetairoa McMillan, WR (Car)",
+      "Travis Etienne Jr., RB (Jax)"
+    ],
+    "manager_1_received": [
+      "Matthew Golden, WR (GB)",
+      "Saquon Barkley, RB (Phi)"
+    ],
+    "manager_2": "T.J.",
+    "manager_2_sent": [
+      "Matthew Golden, WR (GB)",
+      "Saquon Barkley, RB (Phi)"
+    ],
+    "manager_2_received": [
+      "Tetairoa McMillan, WR (Car)",
+      "Travis Etienne Jr., RB (Jax)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-11-11",
+    "manager_1": "Rouhin",
+    "manager_1_sent": [
+      "Calvin Austin III, WR (Pit)"
+    ],
+    "manager_1_received": [
+      "Bam Knight, RB (Ari)"
+    ],
+    "manager_2": "T.J.",
+    "manager_2_sent": [
+      "Bam Knight, RB (Ari)"
+    ],
+    "manager_2_received": [
+      "Calvin Austin III, WR (Pit)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-11-09",
+    "manager_1": "Pots",
+    "manager_1_sent": [
+      "Tetairoa McMillan, WR (Car)"
+    ],
+    "manager_1_received": [
+      "Jacory Croskey-Merritt, RB (Wsh)",
+      "Keenan Allen, WR (LAC)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Jacory Croskey-Merritt, RB (Wsh)",
+      "Keenan Allen, WR (LAC)"
+    ],
+    "manager_2_received": [
+      "Tetairoa McMillan, WR (Car)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-11-09",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Christian Kirk, WR (Hou)"
+    ],
+    "manager_1_received": [
+      "Hollywood Brown, WR (KC)"
+    ],
+    "manager_2": "Pots",
+    "manager_2_sent": [
+      "Hollywood Brown, WR (KC)"
+    ],
+    "manager_2_received": [
+      "Christian Kirk, WR (Hou)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-11-06",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "C.J. Stroud, QB (Hou)",
+      "Keenan Allen, WR (LAC)"
+    ],
+    "manager_1_received": [
+      "Brian Thomas Jr., WR (Jax)",
+      "Cam Ward, QB (Ten)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Brian Thomas Jr., WR (Jax)",
+      "Cam Ward, QB (Ten)"
+    ],
+    "manager_2_received": [
+      "C.J. Stroud, QB (Hou)",
+      "Keenan Allen, WR (LAC)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-31",
+    "manager_1": "Jake",
+    "manager_1_sent": [
+      "Brock Purdy, QB (SF)",
+      "Deebo Samuel, WR (Wsh)",
+      "Mac Jones, QB (SF)"
+    ],
+    "manager_1_received": [
+      "J.K. Dobbins, RB (Den)",
+      "Aaron Rodgers, QB (Pit)",
+      "Zach Ertz, TE (Wsh)"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "J.K. Dobbins, RB (Den)",
+      "Aaron Rodgers, QB (Pit)",
+      "Zach Ertz, TE (Wsh)"
+    ],
+    "manager_2_received": [
+      "Brock Purdy, QB (SF)",
+      "Deebo Samuel, WR (Wsh)",
+      "Mac Jones, QB (SF)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-30",
+    "manager_1": "Danny",
+    "manager_1_sent": [
+      "Justice Hill, RB (Bal)",
+      "Derrick Henry, RB (Bal)"
+    ],
+    "manager_1_received": [
+      "Kenneth Walker III, RB (Sea)",
+      "Ray Davis, RB (Buf)",
+      "Jordan Love, QB (GB)"
+    ],
+    "manager_2": "Chris",
+    "manager_2_sent": [
+      "Kenneth Walker III, RB (Sea)",
+      "Ray Davis, RB (Buf)",
+      "Jordan Love, QB (GB)"
+    ],
+    "manager_2_received": [
+      "Justice Hill, RB (Bal)",
+      "Derrick Henry, RB (Bal)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-29",
+    "manager_1": "Connor/Deez",
+    "manager_1_sent": [
+      "Saquon Barkley, RB (Phi)",
+      "Matthew Golden, WR (GB)",
+      "C.J. Stroud, QB (Hou)"
+    ],
+    "manager_1_received": [
+      "Jared Goff, QB (Det)",
+      "Kenneth Gainwell, RB (Pit)",
+      "DJ Moore, WR (Chi)",
+      "Kimani Vidal, RB (LAC)"
+    ],
+    "manager_2": "T.J.",
+    "manager_2_sent": [
+      "Jared Goff, QB (Det)",
+      "Kenneth Gainwell, RB (Pit)",
+      "DJ Moore, WR (Chi)",
+      "Kimani Vidal, RB (LAC)"
+    ],
+    "manager_2_received": [
+      "Saquon Barkley, RB (Phi)",
+      "Matthew Golden, WR (GB)",
+      "C.J. Stroud, QB (Hou)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-29",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "Alvin Kamara, RB (NO)",
+      "Blake Corum, RB (LAR)"
+    ],
+    "manager_1_received": [
+      "Chris Godwin Jr., WR (TB)",
+      "Omarion Hampton, RB (LAC)"
+    ],
+    "manager_2": "Connor/Deez",
+    "manager_2_sent": [
+      "Chris Godwin Jr., WR (TB)",
+      "Omarion Hampton, RB (LAC)"
+    ],
+    "manager_2_received": [
+      "Alvin Kamara, RB (NO)",
+      "Blake Corum, RB (LAR)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-26",
+    "manager_1": "Jason",
+    "manager_1_sent": [
+      "A.J. Brown, WR (Phi)"
+    ],
+    "manager_1_received": [
+      "DK Metcalf, WR (Pit)"
+    ],
+    "manager_2": "Rouhin",
+    "manager_2_sent": [
+      "DK Metcalf, WR (Pit)"
+    ],
+    "manager_2_received": [
+      "A.J. Brown, WR (Phi)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-25",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Woody Marks, RB (Hou)",
+      "Jacory Croskey-Merritt, RB (Wsh)",
+      "Alvin Kamara, RB (NO)",
+      "Drake London, WR (Atl)"
+    ],
+    "manager_1_received": [
+      "Isaiah Davis, RB (NYJ)",
+      "Jonnu Smith, TE (Pit)",
+      "Rashee Rice, WR (KC)",
+      "Chase Brown, RB (Cin)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Isaiah Davis, RB (NYJ)",
+      "Jonnu Smith, TE (Pit)",
+      "Rashee Rice, WR (KC)",
+      "Chase Brown, RB (Cin)"
+    ],
+    "manager_2_received": [
+      "Woody Marks, RB (Hou)",
+      "Jacory Croskey-Merritt, RB (Wsh)",
+      "Alvin Kamara, RB (NO)",
+      "Drake London, WR (Atl)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-23",
+    "manager_1": "Max",
+    "manager_1_sent": [
+      "TreVeyon Henderson, RB (NE)",
+      "Marcus Mariota, QB (Wsh)"
+    ],
+    "manager_1_received": [
+      "Zach Charbonnet, RB (Sea)",
+      "Zach Ertz, TE (Wsh)"
+    ],
+    "manager_2": "Chris",
+    "manager_2_sent": [
+      "Zach Charbonnet, RB (Sea)",
+      "Zach Ertz, TE (Wsh)"
+    ],
+    "manager_2_received": [
+      "TreVeyon Henderson, RB (NE)",
+      "Marcus Mariota, QB (Wsh)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-23",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Aaron Rodgers, QB (Pit)",
+      "Rome Odunze, WR (Chi)",
+      "Tyler Warren, TE (Ind)"
+    ],
+    "manager_1_received": [
+      "CeeDee Lamb, WR (Dal)",
+      "Dillon Gabriel, QB (Cle)"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "CeeDee Lamb, WR (Dal)",
+      "Dillon Gabriel, QB (Cle)"
+    ],
+    "manager_2_received": [
+      "Aaron Rodgers, QB (Pit)",
+      "Rome Odunze, WR (Chi)",
+      "Tyler Warren, TE (Ind)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-22",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Marcus Mariota, QB (Wsh)"
+    ],
+    "manager_1_received": [
+      "Jalen Coker, WR (Car)"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "Jalen Coker, WR (Car)"
+    ],
+    "manager_2_received": [
+      "Marcus Mariota, QB (Wsh)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-20",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Tetairoa McMillan, WR (Car)",
+      "Rhamondre Stevenson, RB (NE)",
+      "Kendre Miller, RB (NO)"
+    ],
+    "manager_1_received": [
+      "Romeo Doubs, WR (GB)",
+      "Rico Dowdle, RB (Car)",
+      "Jacory Croskey-Merritt, RB (Wsh)"
+    ],
+    "manager_2": "Pots",
+    "manager_2_sent": [
+      "Romeo Doubs, WR (GB)",
+      "Rico Dowdle, RB (Car)",
+      "Jacory Croskey-Merritt, RB (Wsh)"
+    ],
+    "manager_2_received": [
+      "Tetairoa McMillan, WR (Car)",
+      "Rhamondre Stevenson, RB (NE)",
+      "Kendre Miller, RB (NO)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-16",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Tony Pollard, RB (Ten)"
+    ],
+    "manager_1_received": [
+      "DJ Moore, WR (Chi)"
+    ],
+    "manager_2": "Danny",
+    "manager_2_sent": [
+      "DJ Moore, WR (Chi)"
+    ],
+    "manager_2_received": [
+      "Tony Pollard, RB (Ten)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-16",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "A.J. Brown, WR (Phi)"
+    ],
+    "manager_1_received": [
+      "Breece Hall, RB (NYJ)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Breece Hall, RB (NYJ)"
+    ],
+    "manager_2_received": [
+      "A.J. Brown, WR (Phi)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-16",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Luther Burden III, WR (Chi)",
+      "Dallas Goedert, TE (Phi)"
+    ],
+    "manager_1_received": [
+      "Tony Pollard, RB (Ten)",
+      "Hunter Henry, TE (NE)"
+    ],
+    "manager_2": "Chris",
+    "manager_2_sent": [
+      "Tony Pollard, RB (Ten)",
+      "Hunter Henry, TE (NE)"
+    ],
+    "manager_2_received": [
+      "Luther Burden III, WR (Chi)",
+      "Dallas Goedert, TE (Phi)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-16",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Breece Hall, RB (NYJ)"
+    ],
+    "manager_1_received": [
+      "A.J. Brown, WR (Phi)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "A.J. Brown, WR (Phi)"
+    ],
+    "manager_2_received": [
+      "Breece Hall, RB (NYJ)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-16",
+    "manager_1": "Jake",
+    "manager_1_sent": [
+      "Cam Ward, QB (Ten)",
+      "Travis Etienne Jr., RB (Jax)"
+    ],
+    "manager_1_received": [
+      "Tyler Allgeier, RB (Atl)",
+      "J.J. McCarthy, QB (Min)",
+      "Darren Waller, TE (Mia)",
+      "Chris Olave, WR (NO)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Tyler Allgeier, RB (Atl)",
+      "J.J. McCarthy, QB (Min)",
+      "Darren Waller, TE (Mia)",
+      "Chris Olave, WR (NO)"
+    ],
+    "manager_2_received": [
+      "Cam Ward, QB (Ten)",
+      "Travis Etienne Jr., RB (Jax)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-14",
+    "manager_1": "Jake",
+    "manager_1_sent": [
+      "Ja'Marr Chase, WR (Cin)"
+    ],
+    "manager_1_received": [
+      "Jaxson Dart, QB (NYG)",
+      "Nico Collins, WR (Hou)"
+    ],
+    "manager_2": "Dali Bros",
+    "manager_2_sent": [
+      "Jaxson Dart, QB (NYG)",
+      "Nico Collins, WR (Hou)"
+    ],
+    "manager_2_received": [
+      "Ja'Marr Chase, WR (Cin)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-09",
+    "manager_1": "Tron",
+    "manager_1_sent": [
+      "Jacoby Brissett, QB (Ari)"
+    ],
+    "manager_1_received": [
+      "Russell Wilson, QB (NYG)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Russell Wilson, QB (NYG)"
+    ],
+    "manager_2_received": [
+      "Jacoby Brissett, QB (Ari)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-09",
+    "manager_1": "Danny",
+    "manager_1_sent": [
+      "J.J. McCarthy, QB (Min)",
+      "Tyler Allgeier, RB (Atl)",
+      "A.J. Brown, WR (Phi)"
+    ],
+    "manager_1_received": [
+      "Michael Pittman Jr., WR (Ind)",
+      "Tyrone Tracy Jr., RB (NYG)",
+      "Bryce Young, QB (Car)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Michael Pittman Jr., WR (Ind)",
+      "Tyrone Tracy Jr., RB (NYG)",
+      "Bryce Young, QB (Car)"
+    ],
+    "manager_2_received": [
+      "J.J. McCarthy, QB (Min)",
+      "Tyler Allgeier, RB (Atl)",
+      "A.J. Brown, WR (Phi)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-08",
+    "manager_1": "Dali Bros",
+    "manager_1_sent": [
+      "Stefon Diggs, WR (NE)",
+      "Travis Kelce, TE (KC)"
+    ],
+    "manager_1_received": [
+      "George Kittle, TE (SF)"
+    ],
+    "manager_2": "Pots",
+    "manager_2_sent": [
+      "George Kittle, TE (SF)"
+    ],
+    "manager_2_received": [
+      "Stefon Diggs, WR (NE)",
+      "Travis Kelce, TE (KC)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-07",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Jaylen Waddle, WR (Mia)",
+      "Cam Skattebo, RB (NYG)"
+    ],
+    "manager_1_received": [
+      "RJ Harvey, RB (Den)",
+      "Quinshon Judkins, RB (Cle)"
+    ],
+    "manager_2": "Danny",
+    "manager_2_sent": [
+      "RJ Harvey, RB (Den)",
+      "Quinshon Judkins, RB (Cle)"
+    ],
+    "manager_2_received": [
+      "Jaylen Waddle, WR (Mia)",
+      "Cam Skattebo, RB (NYG)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-07",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Keenan Allen, WR (LAC)",
+      "Ashton Jeanty, RB (LV)"
+    ],
+    "manager_1_received": [
+      "Rome Odunze, WR (Chi)",
+      "Alvin Kamara, RB (NO)"
+    ],
+    "manager_2": "T.J.",
+    "manager_2_sent": [
+      "Rome Odunze, WR (Chi)",
+      "Alvin Kamara, RB (NO)"
+    ],
+    "manager_2_received": [
+      "Keenan Allen, WR (LAC)",
+      "Ashton Jeanty, RB (LV)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-01",
+    "manager_1": "Jake",
+    "manager_1_sent": [
+      "George Pickens, WR (Dal)"
+    ],
+    "manager_1_received": [
+      "Quentin Johnston, WR (LAC)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Quentin Johnston, WR (LAC)"
+    ],
+    "manager_2_received": [
+      "George Pickens, WR (Dal)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-10-01",
+    "manager_1": "Danny",
+    "manager_1_sent": [
+      "Rachaad White, RB (TB)"
+    ],
+    "manager_1_received": [
+      "Troy Franklin, WR (Den)"
+    ],
+    "manager_2": "Pots",
+    "manager_2_sent": [
+      "Troy Franklin, WR (Den)"
+    ],
+    "manager_2_received": [
+      "Rachaad White, RB (TB)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-09-22",
+    "manager_1": "Jake",
+    "manager_1_sent": [
+      "Rashee Rice, WR (KC)",
+      "Chase Brown, RB (Cin)"
+    ],
+    "manager_1_received": [
+      "George Pickens, WR (Dal)",
+      "Travis Etienne Jr., RB (Jax)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "George Pickens, WR (Dal)",
+      "Travis Etienne Jr., RB (Jax)"
+    ],
+    "manager_2_received": [
+      "Rashee Rice, WR (KC)",
+      "Chase Brown, RB (Cin)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-09-18",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Bryce Young, QB (Car)",
+      "George Pickens, WR (Dal)"
+    ],
+    "manager_1_received": [
+      "Daniel Jones, QB (Ind)",
+      "Keenan Allen, WR (LAC)"
+    ],
+    "manager_2": "Jason",
+    "manager_2_sent": [
+      "Daniel Jones, QB (Ind)",
+      "Keenan Allen, WR (LAC)"
+    ],
+    "manager_2_received": [
+      "Bryce Young, QB (Car)",
+      "George Pickens, WR (Dal)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-09-18",
+    "manager_1": "Jake",
+    "manager_1_sent": [
+      "Drake London, WR (Atl)",
+      "Cam Skattebo, RB (NYG)"
+    ],
+    "manager_1_received": [
+      "Chase Brown, RB (Cin)",
+      "Deebo Samuel, WR (Wsh)",
+      "Tyrod Taylor, QB (NYJ)"
+    ],
+    "manager_2": "Matt",
+    "manager_2_sent": [
+      "Chase Brown, RB (Cin)",
+      "Deebo Samuel, WR (Wsh)",
+      "Tyrod Taylor, QB (NYJ)"
+    ],
+    "manager_2_received": [
+      "Drake London, WR (Atl)",
+      "Cam Skattebo, RB (NYG)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-09-18",
+    "manager_1": "Tron",
+    "manager_1_sent": [
+      "Deebo Samuel, WR (Wsh)",
+      "Bryce Young, QB (Car)"
+    ],
+    "manager_1_received": [
+      "Kayshon Boutte, WR (NE)",
+      "Michael Penix Jr., QB (Atl)"
+    ],
+    "manager_2": "Matt",
+    "manager_2_sent": [
+      "Kayshon Boutte, WR (NE)",
+      "Michael Penix Jr., QB (Atl)"
+    ],
+    "manager_2_received": [
+      "Deebo Samuel, WR (Wsh)",
+      "Bryce Young, QB (Car)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-09-16",
+    "manager_1": "Matt",
+    "manager_1_sent": [
+      "Justin Fields, QB (NYJ)",
+      "Xavier Worthy, WR (KC)"
+    ],
+    "manager_1_received": [
+      "Aaron Rodgers, QB (Pit)",
+      "Tetairoa McMillan, WR (Car)"
+    ],
+    "manager_2": "Rouhin",
+    "manager_2_sent": [
+      "Aaron Rodgers, QB (Pit)",
+      "Tetairoa McMillan, WR (Car)"
+    ],
+    "manager_2_received": [
+      "Justin Fields, QB (NYJ)",
+      "Xavier Worthy, WR (KC)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-09-16",
+    "manager_1": "Chris",
+    "manager_1_sent": [
+      "Jordan Addison, WR (Min)",
+      "J.K. Dobbins, RB (Den)",
+      "Ricky Pearsall, WR (SF)"
+    ],
+    "manager_1_received": [
+      "Josh Downs, WR (Ind)",
+      "Ladd McConkey, WR (LAC)"
+    ],
+    "manager_2": "Max",
+    "manager_2_sent": [
+      "Josh Downs, WR (Ind)",
+      "Ladd McConkey, WR (LAC)"
+    ],
+    "manager_2_received": [
+      "Jordan Addison, WR (Min)",
+      "J.K. Dobbins, RB (Den)",
+      "Ricky Pearsall, WR (SF)"
+    ]
+  },
+  {
+    "year": 2025,
+    "date": "2025-09-10",
+    "manager_1": "T.J.",
+    "manager_1_sent": [
+      "Austin Ekeler, RB (Wsh)",
+      "Patrick Mahomes, QB (KC)"
+    ],
+    "manager_1_received": [
+      "Jared Goff, QB (Det)",
+      "Alvin Kamara, RB (NO)"
+    ],
+    "manager_2": "Pots",
+    "manager_2_sent": [
+      "Jared Goff, QB (Det)",
+      "Alvin Kamara, RB (NO)"
+    ],
+    "manager_2_received": [
+      "Austin Ekeler, RB (Wsh)",
+      "Patrick Mahomes, QB (KC)"
+    ]
+  }
+]

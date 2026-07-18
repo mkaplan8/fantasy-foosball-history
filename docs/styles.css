@@ -84,6 +84,7 @@ body {
 .head-to-head-card,
 .comparison-row,
 .draft-row,
+.draft-roi-row,
 .draft-tendency-card,
 .season-card,
 .season-stat-card,
@@ -96,6 +97,12 @@ body {
   border: 1px solid var(--border);
   border-radius: 20px;
   box-shadow: var(--shadow);
+}
+
+.panel,
+.season-stat-card,
+.draft-roi-row {
+  overflow: visible;
 }
 
 .hero__copy {
@@ -148,6 +155,8 @@ body {
 .draft-note,
 .draft-tendency-card span,
 .draft-tendency-card small,
+.draft-roi-row span,
+.draft-roi-row small,
 .draft-row span,
 .draft-row small,
 .head-to-head-card span,
@@ -231,6 +240,7 @@ body {
 .head-to-head-card,
 .comparison-row,
 .draft-row,
+.draft-roi-row,
 .draft-tendency-card,
 .season-card,
 .season-stat-card,
@@ -675,9 +685,56 @@ button.season-card.is-selected {
   line-height: 1.5;
 }
 
+.draft-roi-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.draft-roi-layout h3,
+#draft-roi-section > div > h3 {
+  margin: 0 0 10px;
+}
+
+.draft-roi-list {
+  display: grid;
+  gap: 8px;
+}
+
+.draft-roi-list--manager {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.draft-roi-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) repeat(4, minmax(72px, auto));
+  gap: 12px;
+  align-items: center;
+}
+
+.draft-roi-row--wide {
+  grid-template-columns: minmax(220px, 1fr) repeat(2, minmax(72px, auto)) minmax(260px, 1fr);
+}
+
+.draft-roi-row div {
+  display: grid;
+  gap: 4px;
+}
+
+.draft-roi-row strong,
+.draft-roi-row span {
+  color: var(--accent-2);
+}
+
+.draft-roi-row span,
+.draft-roi-row > small {
+  text-align: right;
+}
+
 .draft-row {
   display: grid;
-  grid-template-columns: 72px minmax(220px, 1fr) minmax(140px, 0.7fr) minmax(180px, 0.9fr) 72px;
+  grid-template-columns: 72px minmax(220px, 1fr) minmax(140px, 0.7fr) minmax(180px, 0.9fr) 72px 72px;
   gap: 12px;
   align-items: center;
 }
@@ -770,6 +827,64 @@ button.season-card.is-selected {
 .chart-toggle button.is-active {
   background: rgba(94, 234, 212, 0.12);
   color: var(--text);
+}
+
+.info-tooltip {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  cursor: help;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: middle;
+  z-index: 3;
+}
+
+.info-tooltip:hover,
+.info-tooltip:focus-visible {
+  border-color: rgba(94, 234, 212, 0.65);
+  color: var(--accent-2);
+  outline: none;
+}
+
+.info-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: min(280px, calc(100vw - 48px));
+  padding: 10px 12px;
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  border-radius: 8px;
+  background: #111b30;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+  opacity: 0;
+  pointer-events: none;
+  text-align: left;
+  text-transform: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+  white-space: normal;
+  z-index: 20;
+}
+
+.info-tooltip:hover::after,
+.info-tooltip:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .finish-chart {
@@ -877,6 +992,8 @@ button.season-card.is-selected {
   .head-to-head-card,
   .championship-card,
   .sacko-card,
+  .draft-roi-layout,
+  .draft-roi-row,
   .draft-row,
   .comparison-overlap__heading,
   .comparison-row,
