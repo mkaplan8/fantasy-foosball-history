@@ -34,17 +34,27 @@ const draftSummary = document.querySelector('#draft-summary');
 const draftBoard = document.querySelector('#draft-board');
 const draftSelector = document.querySelector('#draft-selector');
 const draftTendencies = document.querySelector('#draft-tendencies');
+const draftAnalyticsScope = document.querySelector('#draft-analytics-scope');
+const draftRoiSummary = document.querySelector('#draft-roi-summary');
+const draftManagerRoi = document.querySelector('#draft-manager-roi');
+const draftCapturedValue = document.querySelector('#draft-captured-value');
+const tradeImpactSummary = document.querySelector('#trade-impact-summary');
+const tradeManagerLedger = document.querySelector('#trade-manager-ledger');
+const tradeImpactful = document.querySelector('#trade-impactful');
 const refreshButton = document.querySelector('#refresh-button');
 const apiBases = [
   'http://127.0.0.1:8002',
   'http://127.0.0.1:8001',
 ];
+const DRAFT_ANALYTICS_START_YEAR = 2022;
+const DRAFT_ANALYTICS_END_YEAR = 2025;
 const routeParams = new URLSearchParams(window.location.search);
 let currentData = null;
 let selectedOwner = routeParams.get('owner');
 let selectedYear = routeParams.get('year');
 let selectedDraftYear = routeParams.get('year');
 let selectedDraftRound = Number(routeParams.get('round')) || 1;
+let selectedDraftAnalyticsScope = routeParams.get('draftScope') || routeParams.get('year') || String(DRAFT_ANALYTICS_END_YEAR);
 let managerChartMode = 'averageFinish';
 let historyViewMode = 'championships';
 let showAllDraftYears = false;
@@ -57,6 +67,7 @@ function ensureNavLinks() {
 
   ensureNavLink(nav, 'history.html', 'History', 'records.html');
   ensureNavLink(nav, 'drafts.html', 'Drafts', 'records.html');
+  ensureNavLink(nav, 'draft-analytics.html', 'Draft Analytics', 'records.html');
 }
 
 function ensureNavLink(nav, href, label, beforeHref) {
@@ -105,6 +116,7 @@ async function loadData() {
   renderHistoryView();
   renderDrafts(data.draftHistory);
   renderDraftTendencies(data.draftHistory);
+  renderDraftRoi(data.draftHistory);
   renderOwnerProfile(data.ownerProfiles || [], selectedOwner);
   renderComparison(data.ownerProfiles || []);
 }
@@ -430,6 +442,7 @@ function renderDrafts(draftHistory) {
           <span>Manager</span>
           <span>Team</span>
           <span>Bid</span>
+          <span>Pts</span>
         </div>
         ${visiblePicks.map(renderDraftPick).join('')}
       `
@@ -539,8 +552,205 @@ function renderDraftTendencies(draftHistory) {
     .join('');
 }
 
+function renderDraftRoi(draftHistory) {
+  if (!draftRoiSummary || !draftManagerRoi) {
+    return;
+  }
+
+  const roi = draftHistory?.roi;
+  renderDraftAnalyticsScope(draftHistory);
+  if (!roi) {
+    draftRoiSummary.innerHTML = '<p class="empty-state">Draft ROI will appear after player points data is added.</p>';
+    draftManagerRoi.innerHTML = '';
+    if (draftCapturedValue) draftCapturedValue.innerHTML = '';
+    return;
+  }
+  const scopedRoi = getScopedDraftRoi(draftHistory);
+  const scopedCapturedValue = getScopedCapturedValue(draftHistory);
+  const scopedTradeImpact = getScopedTradeImpact(draftHistory);
+
+  draftRoiSummary.innerHTML = `
+    ${renderDraftStat('Matched picks', scopedRoi.summary?.matchedPicks || 0, `${scopedRoi.summary?.totalPicks || 0} eligible picks`, 'Drafted players whose ESPN ID matched the player-points file for the selected scope.')}
+    ${renderDraftStat('Best manager ROI', scopedRoi.managerRoi?.[0]?.manager || '—', `${formatNumber(scopedRoi.managerRoi?.[0]?.pointsPerDollar, 2)} pts/$`, 'Drafted-player season fantasy points divided by auction dollars spent. This is production after draft day, not necessarily points kept on that roster.')}
+    ${renderDraftStat('Window', formatDraftAnalyticsScope(selectedDraftAnalyticsScope), 'Half-PPR season points', 'Season buttons show one draft season. Aggregate combines 2022-2025.')}
+  `;
+
+  draftManagerRoi.innerHTML = renderDraftRoiRows(
+    (scopedRoi.managerRoi || []).slice(0, 18),
+    (entry) => `
+      <article class="draft-roi-row">
+        <div>
+          <strong>${escapeHtml(entry.manager)}</strong>
+          <small>${escapeHtml(entry.draftCount)} drafts · ${escapeHtml(entry.matchedPicks)} matched picks · avg finish ${formatNumber(entry.averageFinish)}</small>
+        </div>
+        <span>${formatNumber(entry.draftedPoints)} pts</span>
+        <span>${formatNumber(entry.pointsPerDollar, 2)} pts/$</span>
+      </article>
+    `
+  );
+
+  renderCapturedDraftValue(scopedCapturedValue);
+  renderTradeImpact(scopedTradeImpact);
+}
+
+function renderDraftAnalyticsScope(draftHistory) {
+  if (!draftAnalyticsScope) {
+    return;
+  }
+
+  const seasons = Object.keys(draftHistory?.roi?.bySeason || {})
+    .sort((first, second) => Number(second) - Number(first));
+  const buttons = [...seasons, 'aggregate'];
+  draftAnalyticsScope.innerHTML = buttons
+    .map((scope) => `
+      <button class="${String(scope) === String(selectedDraftAnalyticsScope) ? 'is-active' : ''}" type="button" data-draft-scope="${escapeHtml(scope)}">
+        ${escapeHtml(formatDraftAnalyticsScope(scope))}
+      </button>
+    `)
+    .join('');
+}
+
+function getScopedDraftRoi(draftHistory) {
+  const roi = draftHistory?.roi || {};
+  if (selectedDraftAnalyticsScope === 'aggregate') {
+    return roi;
+  }
+
+  return roi.bySeason?.[String(selectedDraftAnalyticsScope)] || roi;
+}
+
+function getScopedCapturedValue(draftHistory) {
+  const capturedValue = draftHistory?.capturedValue || {};
+  if (selectedDraftAnalyticsScope === 'aggregate') {
+    return capturedValue;
+  }
+
+  return capturedValue.bySeason?.[String(selectedDraftAnalyticsScope)] || capturedValue;
+}
+
+function getScopedTradeImpact(draftHistory) {
+  const tradeImpact = draftHistory?.tradeImpact || {};
+  if (selectedDraftAnalyticsScope === 'aggregate') {
+    return tradeImpact;
+  }
+
+  return tradeImpact.bySeason?.[String(selectedDraftAnalyticsScope)] || tradeImpact;
+}
+
+function formatDraftAnalyticsScope(scope) {
+  return scope === 'aggregate' ? 'Aggregate' : String(scope);
+}
+
+function renderCapturedDraftValue(capturedValue) {
+  if (!draftCapturedValue) {
+    return;
+  }
+
+  if (!capturedValue?.summary?.lineupSeasons) {
+    draftCapturedValue.innerHTML = '<p class="empty-state">Weekly lineup cache is needed for true captured value.</p>';
+    return;
+  }
+
+  draftCapturedValue.innerHTML = renderDraftRoiRows(
+    (capturedValue.managerCaptured || []).slice(0, 12),
+    (entry) => `
+      <article class="draft-roi-row draft-roi-row--lineup-source">
+        <div>
+          <strong>${escapeHtml(entry.manager)}</strong>
+          <small>
+            Drafted starter share ${renderInfoTooltip('Share of this manager’s starter points that came from players they drafted.')}
+            ${formatPercent(entry.capturedShare)} · avg finish ${formatNumber(entry.averageFinish)}
+          </small>
+        </div>
+        <span><strong>${formatNumber(entry.draftedStarterPoints)}</strong><small>drafted starters ${renderInfoTooltip("Starting lineup points from players this manager drafted and still used.")}</small></span>
+        <span><strong>${formatNumber(entry.tradedForStarterPoints)}</strong><small>from trades ${renderInfoTooltip('Starting lineup points from players this manager acquired by trade after the trade date.')}</small></span>
+        <span><strong>${formatNumber(entry.waiverStarterPoints)}</strong><small>waivers/FA ${renderInfoTooltip('Starting lineup points from players this manager did not draft and did not acquire through a listed trade.')}</small></span>
+        <span class="draft-roi-row__bad-value"><strong>${formatNumber(entry.tradedAwayPoints)}</strong><small>traded away/dropped ${renderInfoTooltip("Points from players this manager drafted that later scored on another manager's roster.")}</small></span>
+      </article>
+    `
+  );
+
+}
+
+function renderTradeImpact(tradeImpact) {
+  if (!tradeImpactSummary || !tradeManagerLedger || !tradeImpactful) {
+    return;
+  }
+
+  if (!tradeImpact?.summary) {
+    tradeImpactSummary.innerHTML = '<p class="empty-state">Trade impact will appear after trade data is added.</p>';
+    tradeManagerLedger.innerHTML = '';
+    tradeImpactful.innerHTML = '';
+    return;
+  }
+
+  tradeImpactSummary.innerHTML = `
+    ${renderDraftStat('Trades', tradeImpact.summary.tradeCount || 0, formatDraftAnalyticsScope(selectedDraftAnalyticsScope), 'Trades in the selected scope.')}
+    ${renderDraftStat('Resolved players', tradeImpact.summary.resolvedPlayers || 0, `${tradeImpact.summary.totalPlayers || 0} player entries`, 'Trade player names mapped to ESPN player IDs for scoring lookups.')}
+    ${renderDraftStat('Best net trade', tradeImpact.bestTrades?.[0]?.bestManager?.manager || '—', `${formatNumber(tradeImpact.bestTrades?.[0]?.bestManager?.netStarterPoints)} starter pts`, 'Best rest-of-season starter point swing from a single trade.')}
+  `;
+
+  tradeManagerLedger.innerHTML = renderDraftRoiRows(
+    (tradeImpact.managerLedger || []).slice(0, 18),
+    (entry) => `
+      <article class="draft-roi-row draft-roi-row--trade-ledger">
+        <div>
+          <strong>${escapeHtml(entry.manager)}</strong>
+          <small>${escapeHtml(entry.tradeCount)} trades · favorite partner ${escapeHtml(entry.favoritePartner || '—')}</small>
+        </div>
+        <span><strong>${formatNumber(entry.receivedStarterPoints)}</strong><small>starter pts received</small></span>
+        <span class="draft-roi-row__bad-value"><strong>-${formatNumber(entry.sentStarterPoints)}</strong><small>starter pts sent</small></span>
+        <span class="${Number(entry.netStarterPoints) < 0 ? 'draft-roi-row__bad-value' : ''}"><strong>${formatSignedNumber(entry.netStarterPoints)}</strong><small>net</small></span>
+      </article>
+    `
+  );
+
+  tradeImpactful.innerHTML = renderDraftRoiRows((tradeImpact.bestTrades || []).slice(0, 10), renderTradeImpactRow);
+}
+
+function renderTradeImpactRow(trade) {
+  const winner = trade.bestManager || {};
+  const loser = trade.worstManager || {};
+  const netEffect = Math.abs(Number(winner.netStarterPoints || 0));
+  const playerText = (trade.players || [])
+    .map((player) => `${player.toManager} got ${player.playerName}`)
+    .join(' · ');
+  return `
+    <article class="draft-roi-row draft-roi-row--impactful-trade">
+      <div>
+        <strong>${escapeHtml(trade.date || trade.year)}</strong>
+        <small>${escapeHtml((trade.managers || []).join(' / '))}</small>
+      </div>
+      <span><strong>${escapeHtml(winner.manager || '—')}</strong><small>winner</small></span>
+      <span class="draft-roi-row__bad-value"><strong>${escapeHtml(loser.manager || '—')}</strong><small>loser</small></span>
+      <span><strong>${formatNumber(netEffect)}</strong><small>net effect</small></span>
+      <small>${escapeHtml(playerText)}</small>
+    </article>
+  `;
+}
+
+function renderDraftRoiRows(rows, renderer) {
+  return rows.length ? rows.map(renderer).join('') : '<p class="empty-state">No matching draft value data.</p>';
+}
+
 function formatMoney(value) {
   return value === null || value === undefined ? '—' : `$${escapeHtml(value)}`;
+}
+
+function formatNumber(value, digits = 1) {
+  return value === null || value === undefined ? '—' : Number(value).toFixed(digits);
+}
+
+function formatSignedNumber(value, digits = 1) {
+  if (value === null || value === undefined) {
+    return '—';
+  }
+  const number = Number(value);
+  return `${number > 0 ? '+' : ''}${number.toFixed(digits)}`;
+}
+
+function formatPercent(value) {
+  return value === null || value === undefined ? '—' : `${Math.round(Number(value) * 100)}%`;
 }
 
 function getDraftFormatLabel(season) {
@@ -549,13 +759,22 @@ function getDraftFormatLabel(season) {
 }
 
 function renderDraftStat(label, value, note) {
+  const tooltip = arguments.length > 3 ? arguments[3] : '';
   return `
     <article class="season-stat-card">
-      <span>${escapeHtml(label)}</span>
+      <span>${escapeHtml(label)}${renderInfoTooltip(tooltip)}</span>
       <strong>${escapeHtml(value)}</strong>
       <small>${escapeHtml(note)}</small>
     </article>
   `;
+}
+
+function renderInfoTooltip(text) {
+  if (!text) {
+    return '';
+  }
+
+  return `<button class="info-tooltip" type="button" data-tooltip="${escapeHtml(text)}" aria-label="${escapeHtml(text)}">?</button>`;
 }
 
 function renderDraftPick(pick) {
@@ -576,6 +795,7 @@ function renderDraftPick(pick) {
       <span>${escapeHtml(pick.manager || 'Unknown')}</span>
       <span>${escapeHtml(pick.team || 'Unknown')}</span>
       <span>${escapeHtml(bid)}</span>
+      <span>${formatNumber(pick.fantasyPoints)}</span>
     </article>
   `;
 }
@@ -1044,6 +1264,16 @@ draftBoard?.addEventListener('click', (event) => {
 
   selectedDraftRound = Number(roundButton.dataset.draftRound);
   renderDrafts(currentData.draftHistory);
+});
+
+draftAnalyticsScope?.addEventListener('click', (event) => {
+  const scopeButton = event.target.closest('[data-draft-scope]');
+  if (!scopeButton || !currentData) {
+    return;
+  }
+
+  selectedDraftAnalyticsScope = scopeButton.dataset.draftScope;
+  renderDraftRoi(currentData.draftHistory);
 });
 
 compareA?.addEventListener('change', () => {
