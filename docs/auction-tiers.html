@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auction Tiers | Fantasy Foosball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="managers.html">Managers</a>
+        <a href="seasons.html">Seasons</a>
+        <a href="history.html">History</a>
+        <a href="drafts.html">Drafts</a>
+        <a href="draft-analytics.html">Draft Analytics</a>
+        <a href="position-lab.html">Position Lab</a>
+        <a class="is-active" href="auction-tiers.html">Auction Tiers</a>
+        <a href="records.html">Records</a>
+      </nav>
+
+      <header class="page-header">
+        <p class="eyebrow">2022-2025 auction economy</p>
+        <h1>Auction Tiers</h1>
+      </header>
+
+      <main>
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Budget tradeoffs</p>
+              <h2>Cost Tier Economics</h2>
+            </div>
+          </div>
+          <div id="auction-tier-summary" class="season-stat-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Pay up or tier down</p>
+              <h2>Tier Tradeoffs</h2>
+            </div>
+          </div>
+          <div id="auction-tier-tradeoffs" class="auction-tier-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Points per dollar</p>
+              <h2>Position Value Curves</h2>
+            </div>
+          </div>
+          <div id="auction-value-curves" class="position-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Starter depth</p>
+              <h2>Replacement Level By Position</h2>
+            </div>
+          </div>
+          <div id="auction-replacement-levels" class="position-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Replacement edge</p>
+              <h2>Value Over Replacement Tiers</h2>
+            </div>
+          </div>
+          <div id="auction-vor-tiers" class="position-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">What starters cost</p>
+              <h2>Cost Of A Starter</h2>
+            </div>
+          </div>
+          <div id="auction-starter-costs" class="position-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Where the value lives</p>
+              <h2>Discount And Danger Zones</h2>
+            </div>
+          </div>
+          <div class="draft-roi-layout">
+            <div>
+              <h3>Best discount zones</h3>
+              <div id="auction-tier-discounts" class="draft-roi-list"></div>
+            </div>
+            <div>
+              <h3>Danger zones</h3>
+              <div id="auction-tier-danger" class="draft-roi-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

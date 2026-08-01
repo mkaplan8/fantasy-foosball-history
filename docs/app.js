@@ -23,6 +23,7 @@ const historyViewButtons = document.querySelectorAll('[data-history-view]');
 const historyPanels = document.querySelectorAll('[data-history-panel]');
 const profileOwnerName = document.querySelector('#profile-owner-name');
 const profileSummary = document.querySelector('#profile-summary');
+const profileDraftIdentity = document.querySelector('#profile-draft-identity');
 const profileSeasons = document.querySelector('#profile-seasons');
 const compareA = document.querySelector('#compare-a');
 const compareB = document.querySelector('#compare-b');
@@ -41,6 +42,18 @@ const draftCapturedValue = document.querySelector('#draft-captured-value');
 const tradeImpactSummary = document.querySelector('#trade-impact-summary');
 const tradeManagerLedger = document.querySelector('#trade-manager-ledger');
 const tradeImpactful = document.querySelector('#trade-impactful');
+const positionSummary = document.querySelector('#position-summary');
+const positionPriceCurves = document.querySelector('#position-price-curves');
+const positionHitRates = document.querySelector('#position-hit-rates');
+const positionScarcity = document.querySelector('#position-scarcity');
+const auctionTierSummary = document.querySelector('#auction-tier-summary');
+const auctionTierTradeoffs = document.querySelector('#auction-tier-tradeoffs');
+const auctionTierDiscounts = document.querySelector('#auction-tier-discounts');
+const auctionTierDanger = document.querySelector('#auction-tier-danger');
+const auctionValueCurves = document.querySelector('#auction-value-curves');
+const auctionReplacementLevels = document.querySelector('#auction-replacement-levels');
+const auctionVorTiers = document.querySelector('#auction-vor-tiers');
+const auctionStarterCosts = document.querySelector('#auction-starter-costs');
 const refreshButton = document.querySelector('#refresh-button');
 const apiBases = [
   'http://127.0.0.1:8002',
@@ -68,6 +81,8 @@ function ensureNavLinks() {
   ensureNavLink(nav, 'history.html', 'History', 'records.html');
   ensureNavLink(nav, 'drafts.html', 'Drafts', 'records.html');
   ensureNavLink(nav, 'draft-analytics.html', 'Draft Analytics', 'records.html');
+  ensureNavLink(nav, 'position-lab.html', 'Position Lab', 'records.html');
+  ensureNavLink(nav, 'auction-tiers.html', 'Auction Tiers', 'records.html');
 }
 
 function ensureNavLink(nav, href, label, beforeHref) {
@@ -117,6 +132,8 @@ async function loadData() {
   renderDrafts(data.draftHistory);
   renderDraftTendencies(data.draftHistory);
   renderDraftRoi(data.draftHistory);
+  renderPositionLab(data.draftHistory);
+  renderAuctionTiers(data.draftHistory);
   renderOwnerProfile(data.ownerProfiles || [], selectedOwner);
   renderComparison(data.ownerProfiles || []);
 }
@@ -729,6 +746,877 @@ function renderTradeImpactRow(trade) {
   `;
 }
 
+const POSITION_LAB_POSITIONS = ['QB', 'RB', 'WR', 'TE'];
+const POSITION_FINISH_TIERS = {
+  QB: [
+    { label: 'QB1-3', min: 1, max: 3 },
+    { label: 'QB4-8', min: 4, max: 8 },
+    { label: 'QB9-12', min: 9, max: 12 },
+    { label: 'QB13-24', min: 13, max: 24 },
+  ],
+  RB: [
+    { label: 'RB1-6', min: 1, max: 6 },
+    { label: 'RB7-12', min: 7, max: 12 },
+    { label: 'RB13-24', min: 13, max: 24 },
+    { label: 'RB25-36', min: 25, max: 36 },
+  ],
+  WR: [
+    { label: 'WR1-6', min: 1, max: 6 },
+    { label: 'WR7-12', min: 7, max: 12 },
+    { label: 'WR13-24', min: 13, max: 24 },
+    { label: 'WR25-36', min: 25, max: 36 },
+  ],
+  TE: [
+    { label: 'TE1-3', min: 1, max: 3 },
+    { label: 'TE4-8', min: 4, max: 8 },
+    { label: 'TE9-12', min: 9, max: 12 },
+    { label: 'TE13-24', min: 13, max: 24 },
+  ],
+};
+const POSITION_STARTER_HIT_TARGETS = { QB: 24, RB: 24, WR: 36, TE: 12 };
+const POSITION_IMPACT_HIT_TARGETS = { QB: 12, RB: 12, WR: 18, TE: 6 };
+const POSITION_SCARCITY_RANKS = {
+  QB: [1, 3, 8, 12, 24],
+  RB: [1, 6, 12, 24, 36],
+  WR: [1, 6, 12, 24, 36],
+  TE: [1, 3, 8, 12, 24],
+};
+const POSITION_SPEND_TIERS = [
+  { label: '$50+', min: 50, max: Infinity },
+  { label: '$40-49', min: 40, max: 49 },
+  { label: '$30-39', min: 30, max: 39 },
+  { label: '$20-29', min: 20, max: 29 },
+  { label: '$10-19', min: 10, max: 19 },
+  { label: '$1-9', min: 1, max: 9 },
+  { label: '$0', min: 0, max: 0 },
+];
+const AUCTION_BUDGET = 200;
+const AUCTION_COST_TIERS = [
+  { label: '$60+', min: 60, max: Infinity },
+  { label: '$40-59', min: 40, max: 59 },
+  { label: '$20-39', min: 20, max: 39 },
+  { label: '$10-19', min: 10, max: 19 },
+  { label: '$1-9', min: 1, max: 9 },
+  { label: '$0', min: 0, max: 0 },
+];
+const AUCTION_BASELINE_MIN_SAMPLE = 4;
+const AUCTION_THIN_SAMPLE_MAX = 2;
+
+function renderPositionLab(draftHistory) {
+  if (!positionSummary || !positionPriceCurves || !positionHitRates || !positionScarcity) {
+    return;
+  }
+
+  const picks = getPositionLabPicks(draftHistory);
+  if (!picks.length) {
+    positionSummary.innerHTML = '<p class="empty-state">Position analytics need 2022-2025 draft picks with positions and fantasy points.</p>';
+    positionPriceCurves.innerHTML = '';
+    positionHitRates.innerHTML = '';
+    positionScarcity.innerHTML = '';
+    return;
+  }
+
+  const priceEligible = picks.filter((pick) => pick.priceEligible);
+  const seasons = [...new Set(picks.map((pick) => pick.year))].sort();
+  const priceCurves = buildPositionPriceCurves(priceEligible);
+  const hitRates = buildPositionHitRates(priceEligible);
+  const scarcity = buildPositionScarcity(picks);
+  const biggestDrop = getBiggestScarcityDrop(scarcity);
+  const bestMarket = getBestMarketTier(priceCurves);
+
+  positionSummary.innerHTML = `
+    ${renderDraftStat('Window', `${seasons[0]}-${seasons[seasons.length - 1]}`, `${seasons.length} seasons`, 'Static analysis from cached draft and player scoring data.')}
+    ${renderDraftStat('Auction sample', priceEligible.length, `${picks.length} scored position picks`, 'Price calculations exclude keepers and non-QB/RB/WR/TE picks.')}
+    ${renderDraftStat('Best top-tier price', bestMarket?.position || '—', bestMarket ? `${formatDollars(bestMarket.averageBid)} avg for ${bestMarket.label}` : '—', 'Lowest average auction price among top positional finish tiers.')}
+    ${renderDraftStat('Largest drop-off', biggestDrop?.position || '—', biggestDrop ? `${formatNumber(biggestDrop.drop)} pts to ${biggestDrop.label}` : '—', 'Average point gap from positional rank 1 to a key starter-depth rank.')}
+  `;
+
+  positionPriceCurves.innerHTML = POSITION_LAB_POSITIONS
+    .map((position) => renderPositionPriceCard(position, priceCurves[position] || []))
+    .join('');
+
+  positionHitRates.innerHTML = POSITION_LAB_POSITIONS
+    .map((position) => renderPositionHitRateCard(position, hitRates[position] || []))
+    .join('');
+
+  positionScarcity.innerHTML = POSITION_LAB_POSITIONS
+    .map((position) => renderPositionScarcityCard(position, scarcity[position] || []))
+    .join('');
+}
+
+function renderAuctionTiers(draftHistory) {
+  if (!auctionTierSummary || !auctionTierTradeoffs || !auctionTierDiscounts || !auctionTierDanger) {
+    return;
+  }
+
+  const picks = getPositionLabPicks(draftHistory).filter((pick) => pick.priceEligible);
+  if (!picks.length) {
+    auctionTierSummary.innerHTML = '<p class="empty-state">Auction tier economics need 2022-2025 auction picks with prices and fantasy points.</p>';
+    auctionTierTradeoffs.innerHTML = '';
+    auctionTierDiscounts.innerHTML = '';
+    auctionTierDanger.innerHTML = '';
+    if (auctionValueCurves) auctionValueCurves.innerHTML = '';
+    if (auctionReplacementLevels) auctionReplacementLevels.innerHTML = '';
+    if (auctionVorTiers) auctionVorTiers.innerHTML = '';
+    if (auctionStarterCosts) auctionStarterCosts.innerHTML = '';
+    return;
+  }
+
+  const tiersByPosition = buildAuctionTierEconomics(picks);
+  const valueCurves = buildAuctionValueCurves(picks);
+  const replacementLevels = buildAuctionReplacementLevels(picks);
+  const vorTiers = buildAuctionVorTiers(picks);
+  const starterCosts = buildAuctionStarterCosts(picks);
+  const allRows = POSITION_LAB_POSITIONS.flatMap((position) => tiersByPosition[position] || []);
+  const discountZones = getAuctionDiscountZones(allRows);
+  const dangerZones = getAuctionDangerZones(allRows);
+  const bestDiscount = discountZones[0];
+  const worstDanger = dangerZones[0];
+
+  auctionTierSummary.innerHTML = `
+    ${renderDraftStat('Budget', formatDollars(AUCTION_BUDGET), 'League auction cap', 'Every cost tier is shown as a share of a $200 budget.')}
+    ${renderDraftStat('Sample', picks.length, 'QB/RB/WR/TE picks', '2022-2025 non-keeper auction picks with cached fantasy points.')}
+    ${renderDraftStat('Best discount', bestDiscount ? bestDiscount.position : '—', bestDiscount ? `${formatDollars(Math.abs(bestDiscount.costDelta))} cheaper · ${formatSignedNumber(bestDiscount.pointDelta)} pts` : '—', 'Largest money saved with the smallest point penalty versus the sample-safe baseline tier.')}
+    ${renderDraftStat('Danger zone', worstDanger ? worstDanger.position : '—', worstDanger ? `${formatDollars(worstDanger.averageBid)} avg · ${formatNumber(worstDanger.averagePoints)} pts` : '—', 'Real spend with low impact-hit rate and weak point return.')}
+  `;
+
+  auctionTierTradeoffs.innerHTML = POSITION_LAB_POSITIONS
+    .map((position) => renderAuctionTierCard(position, tiersByPosition[position] || []))
+    .join('');
+
+  if (auctionValueCurves) {
+    auctionValueCurves.innerHTML = POSITION_LAB_POSITIONS
+      .map((position) => renderAuctionValueCurveCard(position, valueCurves[position] || []))
+      .join('');
+  }
+
+  if (auctionReplacementLevels) {
+    auctionReplacementLevels.innerHTML = POSITION_LAB_POSITIONS
+      .map((position) => renderAuctionReplacementCard(position, replacementLevels[position] || []))
+      .join('');
+  }
+
+  if (auctionVorTiers) {
+    auctionVorTiers.innerHTML = POSITION_LAB_POSITIONS
+      .map((position) => renderAuctionVorTierCard(position, vorTiers[position] || []))
+      .join('');
+  }
+
+  if (auctionStarterCosts) {
+    auctionStarterCosts.innerHTML = POSITION_LAB_POSITIONS
+      .map((position) => renderAuctionStarterCostCard(position, starterCosts[position] || []))
+      .join('');
+  }
+
+  auctionTierDiscounts.innerHTML = renderDraftRoiRows(
+    discountZones.slice(0, 8),
+    renderAuctionZoneRow
+  );
+
+  auctionTierDanger.innerHTML = renderDraftRoiRows(
+    dangerZones.slice(0, 8),
+    renderAuctionZoneRow
+  );
+}
+
+function buildAuctionTierEconomics(picks) {
+  return Object.fromEntries(POSITION_LAB_POSITIONS.map((position) => {
+    const starterRank = POSITION_STARTER_HIT_TARGETS[position];
+    const impactRank = POSITION_IMPACT_HIT_TARGETS[position];
+    const positionPicks = picks.filter((pick) => pick.position === position);
+    const rows = AUCTION_COST_TIERS.map((tier) => {
+      const tierPicks = positionPicks.filter((pick) => pick.bidAmount >= tier.min && pick.bidAmount <= tier.max);
+      const averageBid = average(tierPicks.map((pick) => pick.bidAmount));
+      const averagePoints = average(tierPicks.map((pick) => pick.fantasyPoints));
+      const starterHits = tierPicks.filter((pick) => pick.positionRank <= starterRank);
+      const impactHits = tierPicks.filter((pick) => pick.positionRank <= impactRank);
+      return {
+        position,
+        label: tier.label,
+        count: tierPicks.length,
+        averageBid,
+        budgetShare: averageBid === null ? null : averageBid / AUCTION_BUDGET,
+        averagePoints,
+        averageFinish: average(tierPicks.map((pick) => pick.positionRank)),
+        starterHitRate: tierPicks.length ? starterHits.length / tierPicks.length : null,
+        impactHitRate: tierPicks.length ? impactHits.length / tierPicks.length : null,
+      };
+    }).filter((row) => row.count);
+
+    const baseline = getAuctionBaselineRow(rows);
+    rows.forEach((row) => {
+      row.isBaseline = row === baseline;
+      row.isThinSample = row.count <= AUCTION_THIN_SAMPLE_MAX;
+      row.baselineLabel = baseline?.label || '—';
+      row.costDelta = baseline && row.averageBid !== null ? row.averageBid - baseline.averageBid : null;
+      row.pointDelta = baseline && row.averagePoints !== null ? row.averagePoints - baseline.averagePoints : null;
+      row.pointDeltaPerDollarDelta = row.costDelta !== null && row.pointDelta !== null && Math.abs(row.costDelta) > 0
+        ? row.pointDelta / Math.abs(row.costDelta)
+        : null;
+    });
+
+    return [position, rows];
+  }));
+}
+
+function renderAuctionTierCard(position, rows) {
+  return `
+    <article class="position-card auction-tier-card">
+      <div class="position-card__heading">
+        <h3>${escapeHtml(position)} tiers</h3>
+        <small>Baseline = ${escapeHtml(rows.find((row) => row.isBaseline)?.label || 'sample-safe tier')} · Impact = ${escapeHtml(position)}${escapeHtml(POSITION_IMPACT_HIT_TARGETS[position])} or better</small>
+      </div>
+      <div class="auction-tier-table">
+        <div class="auction-tier-table__row auction-tier-table__row--heading">
+          <span>Tier</span>
+          <span>Avg $</span>
+          <span>Budget</span>
+          <span>Avg pts</span>
+          <span>Cost vs Base</span>
+          <span>Pts vs Base</span>
+          <span>Pts/$ vs Base</span>
+          <span>Impact</span>
+        </div>
+        ${rows.map((row) => `
+          <div class="auction-tier-table__row ${row.isThinSample ? 'auction-tier-table__row--thin' : ''} ${row.isBaseline ? 'auction-tier-table__row--baseline' : ''}">
+            <span>${escapeHtml(row.label)} <small>${escapeHtml(row.count)} picks${row.isThinSample ? ' · thin sample' : ''}${row.isBaseline ? ' · baseline' : ''}</small></span>
+            <strong>${formatDollars(row.averageBid)}</strong>
+            <span>${formatPercent(row.budgetShare)}</span>
+            <span>${formatNumber(row.averagePoints)}</span>
+            <span>${formatSignedDollars(row.costDelta)}</span>
+            <span>${formatSignedNumber(row.pointDelta)}</span>
+            <span>${formatSignedNumber(row.pointDeltaPerDollarDelta, 2)}</span>
+            <span>${formatPercent(row.impactHitRate)}</span>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `;
+}
+
+function buildAuctionValueCurves(picks) {
+  return Object.fromEntries(POSITION_LAB_POSITIONS.map((position) => {
+    const positionPicks = picks.filter((pick) => pick.position === position);
+    const rows = AUCTION_COST_TIERS.map((tier) => {
+      const tierPicks = positionPicks.filter((pick) => pick.bidAmount >= tier.min && pick.bidAmount <= tier.max);
+      const averageBid = average(tierPicks.map((pick) => pick.bidAmount));
+      const averagePoints = average(tierPicks.map((pick) => pick.fantasyPoints));
+      return {
+        label: tier.label,
+        count: tierPicks.length,
+        averageBid,
+        averagePoints,
+        pointsPerDollar: averageBid && averagePoints !== null ? averagePoints / averageBid : null,
+      };
+    }).filter((row) => row.count);
+
+    return [position, rows];
+  }));
+}
+
+function buildAuctionReplacementLevels(picks) {
+  return Object.fromEntries(POSITION_LAB_POSITIONS.map((position) => {
+    const ranks = POSITION_SCARCITY_RANKS[position];
+    const replacementRank = POSITION_STARTER_HIT_TARGETS[position];
+    const positionPicks = picks.filter((pick) => pick.position === position);
+    const byYear = groupBy(positionPicks, (pick) => pick.year);
+    const rows = [...new Set([...ranks, replacementRank])]
+      .sort((first, second) => first - second)
+      .map((rank) => {
+        const rankPicks = Object.values(byYear)
+          .map((yearPicks) => yearPicks.find((pick) => pick.positionRank === rank))
+          .filter(Boolean);
+        return {
+          label: `${position}${rank}`,
+          rank,
+          count: rankPicks.length,
+          averageBid: average(rankPicks.map((pick) => pick.bidAmount)),
+          averagePoints: average(rankPicks.map((pick) => pick.fantasyPoints)),
+        };
+      });
+    const topAverage = rows[0]?.averagePoints || 0;
+    rows.forEach((row) => {
+      row.dropFromTop = row.averagePoints === null ? null : topAverage - row.averagePoints;
+      row.isReplacement = row.rank === replacementRank;
+    });
+    return [position, rows];
+  }));
+}
+
+function buildAuctionVorTiers(picks) {
+  const replacementPoints = getReplacementPointsByYearPosition(picks);
+  return Object.fromEntries(POSITION_LAB_POSITIONS.map((position) => {
+    const positionPicks = picks
+      .filter((pick) => pick.position === position)
+      .map((pick) => ({
+        ...pick,
+        replacementPoints: replacementPoints[`${pick.year}-${position}`] ?? null,
+      }))
+      .map((pick) => ({
+        ...pick,
+        valueOverReplacement: pick.replacementPoints === null ? null : pick.fantasyPoints - pick.replacementPoints,
+      }))
+      .filter((pick) => pick.valueOverReplacement !== null);
+
+    const rows = POSITION_FINISH_TIERS[position].map((tier) => {
+      const tierPicks = positionPicks.filter((pick) => pick.positionRank >= tier.min && pick.positionRank <= tier.max);
+      const averageBid = average(tierPicks.map((pick) => pick.bidAmount));
+      const averageVor = average(tierPicks.map((pick) => pick.valueOverReplacement));
+      return {
+        label: tier.label,
+        count: tierPicks.length,
+        averageBid,
+        averageVor,
+        vorPerDollar: averageBid && averageVor !== null ? averageVor / averageBid : null,
+        bestPlayer: tierPicks
+          .slice()
+          .sort((first, second) => second.valueOverReplacement - first.valueOverReplacement)[0],
+      };
+    }).filter((row) => row.count);
+
+    return [position, rows];
+  }));
+}
+
+function buildAuctionStarterCosts(picks) {
+  return Object.fromEntries(POSITION_LAB_POSITIONS.map((position) => {
+    const starterRank = POSITION_STARTER_HIT_TARGETS[position];
+    const impactRank = POSITION_IMPACT_HIT_TARGETS[position];
+    const positionPicks = picks.filter((pick) => pick.position === position);
+    const groups = [
+      { label: `Impact (${position}${impactRank})`, maxRank: impactRank },
+      { label: `Starter (${position}${starterRank})`, maxRank: starterRank },
+      { label: `Depth (${position}${starterRank + 12})`, maxRank: starterRank + 12 },
+    ];
+
+    const rows = groups.map((group) => {
+      const groupPicks = positionPicks.filter((pick) => pick.positionRank <= group.maxRank);
+      return {
+        ...group,
+        count: groupPicks.length,
+        averageBid: average(groupPicks.map((pick) => pick.bidAmount)),
+        averagePoints: average(groupPicks.map((pick) => pick.fantasyPoints)),
+        averageFinish: average(groupPicks.map((pick) => pick.positionRank)),
+      };
+    });
+
+    return [position, rows];
+  }));
+}
+
+function buildAuctionManagerIdentity(picks, manager) {
+  const managerPicks = picks.filter((pick) => (pick.managers || [pick.manager]).includes(manager));
+  if (!managerPicks.length) {
+    return null;
+  }
+
+  const totalSpend = sum(managerPicks.map((pick) => pick.bidAmount));
+  const positionSpend = POSITION_LAB_POSITIONS.map((position) => {
+    const positionPicks = managerPicks.filter((pick) => pick.position === position);
+    const spend = sum(positionPicks.map((pick) => pick.bidAmount));
+    const points = sum(positionPicks.map((pick) => pick.fantasyPoints));
+    return {
+      position,
+      spend,
+      count: positionPicks.length,
+      spendShare: totalSpend ? spend / totalSpend : null,
+      averageBid: average(positionPicks.map((pick) => pick.bidAmount)),
+      pointsPerDollar: spend ? points / spend : null,
+    };
+  }).sort((first, second) => second.spend - first.spend);
+  const favorite = positionSpend[0];
+  const bestValue = [...positionSpend]
+    .filter((row) => row.spend > 0)
+    .sort((first, second) => second.pointsPerDollar - first.pointsPerDollar)[0];
+  const expensivePicks = managerPicks.filter((pick) => pick.bidAmount >= 40);
+  const cheapPicks = managerPicks.filter((pick) => pick.bidAmount <= 9);
+  const draftYears = [...new Set(managerPicks.map((pick) => pick.year))].sort();
+  const profile = {
+    manager,
+    draftCount: draftYears.length,
+    years: draftYears,
+    pickCount: managerPicks.length,
+    averageSpend: average(managerPicks.map((pick) => pick.bidAmount)),
+    starsSpendShare: totalSpend ? sum(expensivePicks.map((pick) => pick.bidAmount)) / totalSpend : null,
+    cheapPickShare: managerPicks.length ? cheapPicks.length / managerPicks.length : null,
+    favorite,
+    bestValue,
+    positionSpend,
+  };
+  profile.traits = getAuctionManagerTraits(profile);
+  return profile;
+}
+
+function renderAuctionValueCurveCard(position, rows) {
+  return `
+    <article class="position-card">
+      <div class="position-card__heading">
+        <h3>${escapeHtml(position)} value curve</h3>
+        <small>Cost tier return from drafted-player season points</small>
+      </div>
+      <div class="position-table">
+        <div class="position-table__row position-table__row--value-curve position-table__row--heading">
+          <span>Tier</span>
+          <span>Avg $</span>
+          <span>Avg pts</span>
+          <span>Pts/$</span>
+          <span>N</span>
+        </div>
+        ${rows.map((row) => `
+          <div class="position-table__row position-table__row--value-curve">
+            <span>${escapeHtml(row.label)}</span>
+            <strong>${formatDollars(row.averageBid)}</strong>
+            <span>${formatNumber(row.averagePoints)}</span>
+            <span>${formatNumber(row.pointsPerDollar, 2)}</span>
+            <span>${escapeHtml(row.count)}</span>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `;
+}
+
+function renderAuctionReplacementCard(position, rows) {
+  return `
+    <article class="position-card">
+      <div class="position-card__heading">
+        <h3>${escapeHtml(position)} replacement</h3>
+        <small>Replacement = ${escapeHtml(position)}${escapeHtml(POSITION_STARTER_HIT_TARGETS[position])}</small>
+      </div>
+      <div class="position-table">
+        <div class="position-table__row position-table__row--replacement position-table__row--heading">
+          <span>Rank</span>
+          <span>Avg $</span>
+          <span>Avg pts</span>
+          <span>Drop</span>
+        </div>
+        ${rows.map((row) => `
+          <div class="position-table__row position-table__row--replacement ${row.isReplacement ? 'position-table__row--baseline' : ''}">
+            <span>${escapeHtml(row.label)}${row.isReplacement ? ' <small>replacement</small>' : ''}</span>
+            <strong>${formatDollars(row.averageBid)}</strong>
+            <span>${formatNumber(row.averagePoints)}</span>
+            <span>${formatNumber(row.dropFromTop)}</span>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `;
+}
+
+function renderAuctionVorTierCard(position, rows) {
+  return `
+    <article class="position-card">
+      <div class="position-card__heading">
+        <h3>${escapeHtml(position)} VOR tiers</h3>
+        <small>Baseline = ${escapeHtml(position)}${escapeHtml(POSITION_STARTER_HIT_TARGETS[position])} each season</small>
+      </div>
+      <div class="position-table">
+        <div class="position-table__row position-table__row--vor position-table__row--heading">
+          <span>Finish</span>
+          <span>Avg $</span>
+          <span>Avg VOR</span>
+          <span>VOR/$</span>
+          <span>Best</span>
+        </div>
+        ${rows.map((row) => `
+          <div class="position-table__row position-table__row--vor">
+            <span>${escapeHtml(row.label)} <small>${escapeHtml(row.count)} picks</small></span>
+            <strong>${formatDollars(row.averageBid)}</strong>
+            <span>${formatSignedNumber(row.averageVor)}</span>
+            <span>${formatSignedNumber(row.vorPerDollar, 2)}</span>
+            <span>${escapeHtml(formatPlayerShort(row.bestPlayer))}</span>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `;
+}
+
+function renderAuctionStarterCostCard(position, rows) {
+  return `
+    <article class="position-card">
+      <div class="position-card__heading">
+        <h3>${escapeHtml(position)} starter cost</h3>
+        <small>Average cost to buy finished production</small>
+      </div>
+      <div class="position-table">
+        <div class="position-table__row position-table__row--starter-cost position-table__row--heading">
+          <span>Level</span>
+          <span>Avg $</span>
+          <span>Avg pts</span>
+          <span>Avg finish</span>
+        </div>
+        ${rows.map((row) => `
+          <div class="position-table__row position-table__row--starter-cost">
+            <span>${escapeHtml(row.label)} <small>${escapeHtml(row.count)} picks</small></span>
+            <strong>${formatDollars(row.averageBid)}</strong>
+            <span>${formatNumber(row.averagePoints)}</span>
+            <span>${formatPositionFinish(position, row.averageFinish)}</span>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `;
+}
+
+function getReplacementPointsByYearPosition(picks) {
+  const groups = groupBy(picks, (pick) => `${pick.year}-${pick.position}`);
+  return Object.fromEntries(Object.entries(groups).map(([key, group]) => {
+    const position = key.split('-')[1];
+    const replacementRank = POSITION_STARTER_HIT_TARGETS[position];
+    const replacementPick = group.find((pick) => pick.positionRank === replacementRank);
+    return [key, replacementPick?.fantasyPoints ?? null];
+  }));
+}
+
+function formatPlayerShort(pick) {
+  if (!pick) {
+    return '—';
+  }
+
+  return `${pick.playerName} (${pick.year})`;
+}
+
+function getAuctionManagerTraits(profile) {
+  const traits = [];
+  if (profile.starsSpendShare >= 0.45) {
+    traits.push('Star-heavy build');
+  } else if (profile.starsSpendShare <= 0.25) {
+    traits.push('Avoids premium bids');
+  } else {
+    traits.push('Balanced premium spend');
+  }
+
+  if (profile.cheapPickShare >= 0.58) {
+    traits.push('Bench-volume drafter');
+  } else if (profile.cheapPickShare <= 0.38) {
+    traits.push('Concentrated roster spend');
+  }
+
+  if (profile.favorite?.spendShare >= 0.34) {
+    traits.push(`${profile.favorite.position}-leaning market`);
+  }
+
+  if (profile.bestValue?.position) {
+    traits.push(`Best return at ${profile.bestValue.position}`);
+  }
+
+  return traits.slice(0, 4);
+}
+
+function renderAuctionManagerIdentityCard(profile) {
+  return `
+    <article class="profile-draft-card">
+      <div class="profile-draft-card__summary">
+        <div>
+          <p class="eyebrow">2022-2025 auction identity</p>
+          <h3>${escapeHtml(profile.traits[0] || 'Draft identity')}</h3>
+          <small>${escapeHtml(profile.draftCount)} drafts · ${escapeHtml(profile.pickCount)} QB/RB/WR/TE picks · years ${escapeHtml(profile.years.join(', '))}</small>
+        </div>
+        <div class="profile-draft-card__stats">
+          <div><span>Avg pick</span><strong>${formatDollars(profile.averageSpend)}</strong></div>
+          <div><span>$40+ spend</span><strong>${formatPercent(profile.starsSpendShare)}</strong></div>
+          <div><span>$1-9 picks</span><strong>${formatPercent(profile.cheapPickShare)}</strong></div>
+          <div><span>Best return</span><strong>${escapeHtml(profile.bestValue?.position || '—')} ${formatNumber(profile.bestValue?.pointsPerDollar, 2)}</strong></div>
+        </div>
+      </div>
+      <div class="profile-draft-traits">
+        ${profile.traits.map((trait) => `<span>${escapeHtml(trait)}</span>`).join('')}
+      </div>
+      <div class="profile-position-bars">
+        ${profile.positionSpend.map((row) => `
+          <div class="profile-position-bar">
+            <div>
+              <strong>${escapeHtml(row.position)}</strong>
+              <span>${formatPercent(row.spendShare)} spend · ${escapeHtml(row.count)} picks · ${formatNumber(row.pointsPerDollar, 2)} pts/$</span>
+            </div>
+            <div class="profile-position-bar__track">
+              <span style="width: ${escapeHtml(Math.round((row.spendShare || 0) * 100))}%"></span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `;
+}
+
+function getAuctionBaselineRow(rows) {
+  return rows.find((row) => row.count >= AUCTION_BASELINE_MIN_SAMPLE)
+    || rows.find((row) => row.count > AUCTION_THIN_SAMPLE_MAX)
+    || rows[0]
+    || null;
+}
+
+function getAuctionDiscountZones(rows) {
+  return rows
+    .filter((row) => !row.isThinSample && !row.isBaseline && row.costDelta < 0 && row.pointDelta !== null && row.pointDeltaPerDollarDelta !== null)
+    .sort((first, second) => second.pointDeltaPerDollarDelta - first.pointDeltaPerDollarDelta || second.pointDelta - first.pointDelta || Math.abs(second.costDelta) - Math.abs(first.costDelta));
+}
+
+function getAuctionDangerZones(rows) {
+  return rows
+    .filter((row) => !row.isThinSample && row.averageBid >= 10 && row.impactHitRate !== null)
+    .sort((first, second) => first.impactHitRate - second.impactHitRate || first.averagePoints - second.averagePoints);
+}
+
+function renderAuctionZoneRow(row) {
+  return `
+    <article class="draft-roi-row draft-roi-row--wide">
+      <div>
+        <strong>${escapeHtml(row.position)} ${escapeHtml(row.label)}</strong>
+        <small>${escapeHtml(row.count)} picks · ${formatPercent(row.budgetShare)} of budget</small>
+      </div>
+      <span>${formatDollars(row.averageBid)} avg</span>
+      <span>${formatNumber(row.averagePoints)} pts</span>
+      <small>${formatSignedDollars(row.costDelta)} vs base · ${formatSignedNumber(row.pointDelta)} pts vs base · impact ${formatPercent(row.impactHitRate)}</small>
+    </article>
+  `;
+}
+
+function getPositionLabPicks(draftHistory) {
+  const picks = [];
+  (draftHistory?.seasons || [])
+    .filter((season) => Number(season.year) >= DRAFT_ANALYTICS_START_YEAR && Number(season.year) <= DRAFT_ANALYTICS_END_YEAR)
+    .forEach((season) => {
+      (season.picks || []).forEach((pick) => {
+        const position = normalizePosition(pick.position);
+        const points = Number(pick.fantasyPoints);
+        if (!POSITION_LAB_POSITIONS.includes(position) || !Number.isFinite(points)) {
+          return;
+        }
+
+        const bidAmount = pick.bidAmount === null || pick.bidAmount === undefined ? null : Number(pick.bidAmount);
+        picks.push({
+          year: Number(season.year),
+          position,
+          playerName: pick.playerName || 'Unknown player',
+          manager: pick.profileManagers?.join(' / ') || pick.manager || 'Unknown',
+          managers: pick.profileManagers?.length ? pick.profileManagers : [pick.manager || 'Unknown'],
+          bidAmount,
+          fantasyPoints: points,
+          keeper: Boolean(pick.keeper),
+          priceEligible: !pick.keeper && Number.isFinite(bidAmount),
+        });
+      });
+    });
+
+  const groups = groupBy(picks, (pick) => `${pick.year}-${pick.position}`);
+  Object.values(groups).forEach((group) => {
+    group
+      .sort((first, second) => second.fantasyPoints - first.fantasyPoints)
+      .forEach((pick, index) => {
+        pick.positionRank = index + 1;
+      });
+  });
+
+  return picks;
+}
+
+function normalizePosition(position) {
+  return position === 'OP' ? 'QB' : position;
+}
+
+function buildPositionPriceCurves(picks) {
+  return Object.fromEntries(POSITION_LAB_POSITIONS.map((position) => {
+    const positionPicks = picks.filter((pick) => pick.position === position);
+    const rows = POSITION_FINISH_TIERS[position].map((tier) => {
+      const tierPicks = positionPicks.filter((pick) => pick.positionRank >= tier.min && pick.positionRank <= tier.max);
+      return {
+        label: tier.label,
+        count: tierPicks.length,
+        averageBid: average(tierPicks.map((pick) => pick.bidAmount)),
+        averagePoints: average(tierPicks.map((pick) => pick.fantasyPoints)),
+      };
+    });
+    return [position, rows];
+  }));
+}
+
+function buildPositionHitRates(picks) {
+  return Object.fromEntries(POSITION_LAB_POSITIONS.map((position) => {
+    const starterRank = POSITION_STARTER_HIT_TARGETS[position];
+    const impactRank = POSITION_IMPACT_HIT_TARGETS[position];
+    const positionPicks = picks.filter((pick) => pick.position === position);
+    const rows = POSITION_SPEND_TIERS.map((tier) => {
+      const tierPicks = positionPicks.filter((pick) => pick.bidAmount >= tier.min && pick.bidAmount <= tier.max);
+      const starterHits = tierPicks.filter((pick) => pick.positionRank <= starterRank);
+      const starterMisses = tierPicks.filter((pick) => pick.positionRank > starterRank);
+      const impactHits = tierPicks.filter((pick) => pick.positionRank <= impactRank);
+      return {
+        label: tier.label,
+        count: tierPicks.length,
+        starterHitCount: starterHits.length,
+        starterHitRate: tierPicks.length ? starterHits.length / tierPicks.length : null,
+        impactHitCount: impactHits.length,
+        impactHitRate: tierPicks.length ? impactHits.length / tierPicks.length : null,
+        hitAverageFinish: average(starterHits.map((pick) => pick.positionRank)),
+        missAverageFinish: average(starterMisses.map((pick) => pick.positionRank)),
+      };
+    }).filter((row) => row.count);
+
+    return [position, rows];
+  }));
+}
+
+function buildPositionScarcity(picks) {
+  return Object.fromEntries(POSITION_LAB_POSITIONS.map((position) => {
+    const positionPicks = picks.filter((pick) => pick.position === position);
+    const byYear = groupBy(positionPicks, (pick) => pick.year);
+    const rows = POSITION_SCARCITY_RANKS[position].map((rank) => {
+      const rankPicks = Object.values(byYear)
+        .map((yearPicks) => yearPicks.find((pick) => pick.positionRank === rank))
+        .filter(Boolean);
+      return {
+        label: `${position}${rank}`,
+        rank,
+        averagePoints: average(rankPicks.map((pick) => pick.fantasyPoints)),
+      };
+    });
+    const topAverage = rows[0]?.averagePoints || 0;
+    rows.forEach((row) => {
+      row.drop = row.averagePoints === null ? null : topAverage - row.averagePoints;
+    });
+    return [position, rows];
+  }));
+}
+
+function renderPositionPriceCard(position, rows) {
+  return `
+    <article class="position-card">
+      <h3>${escapeHtml(position)}</h3>
+      <div class="position-table">
+        <div class="position-table__row position-table__row--heading">
+          <span>Finish</span>
+          <span>Avg $</span>
+          <span>Avg pts</span>
+          <span>N</span>
+        </div>
+        ${rows.map((row) => `
+          <div class="position-table__row">
+            <span>${escapeHtml(row.label)}</span>
+            <strong>${formatDollars(row.averageBid)}</strong>
+            <span>${formatNumber(row.averagePoints)}</span>
+            <span>${escapeHtml(row.count)}</span>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `;
+}
+
+function renderPositionHitRateCard(position, rows) {
+  const starterTarget = `${position}${POSITION_STARTER_HIT_TARGETS[position]}`;
+  const impactTarget = `${position}${POSITION_IMPACT_HIT_TARGETS[position]}`;
+  return `
+    <article class="position-card">
+      <div class="position-card__heading">
+        <h3>${escapeHtml(position)} hit rate</h3>
+        <small>Starter = ${escapeHtml(starterTarget)} · Impact = ${escapeHtml(impactTarget)}</small>
+      </div>
+      <div class="position-table">
+        <div class="position-table__row position-table__row--heading position-table__row--hit-rate">
+          <span>Spend</span>
+          <span>Starter</span>
+          <span>Impact</span>
+          <span>H avg</span>
+          <span>M avg</span>
+        </div>
+        ${rows.map((row) => `
+          <div class="position-table__row position-table__row--hit-rate">
+            <span>${escapeHtml(row.label)}</span>
+            <strong>${formatPercent(row.starterHitRate)} <small>${escapeHtml(row.starterHitCount)} / ${escapeHtml(row.count)}</small></strong>
+            <strong>${formatPercent(row.impactHitRate)} <small>${escapeHtml(row.impactHitCount)} / ${escapeHtml(row.count)}</small></strong>
+            <span>${formatPositionFinish(position, row.hitAverageFinish)}</span>
+            <span>${formatPositionFinish(position, row.missAverageFinish)}</span>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `;
+}
+
+function renderPositionScarcityCard(position, rows) {
+  return `
+    <article class="position-card position-card--scarcity">
+      <h3>${escapeHtml(position)} scarcity</h3>
+      <div class="position-table">
+        <div class="position-table__row position-table__row--heading position-table__row--scarcity">
+          <span>Rank</span>
+          <span>Avg pts</span>
+          <span>Drop</span>
+        </div>
+        ${rows.map((row) => `
+          <div class="position-table__row position-table__row--scarcity">
+            <span>${escapeHtml(row.label)}</span>
+            <strong>${formatNumber(row.averagePoints)}</strong>
+            <span>${row.drop === null ? '—' : formatNumber(row.drop)}</span>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `;
+}
+
+function getBestMarketTier(priceCurves) {
+  return POSITION_LAB_POSITIONS
+    .map((position) => ({ position, ...(priceCurves[position]?.[0] || {}) }))
+    .filter((row) => row.count)
+    .sort((first, second) => first.averageBid - second.averageBid)[0] || null;
+}
+
+function getBiggestScarcityDrop(scarcity) {
+  return POSITION_LAB_POSITIONS
+    .map((position) => {
+      const rows = scarcity[position] || [];
+      const targetRow = rows[rows.length - 2] || rows[rows.length - 1];
+      return targetRow ? { position, ...targetRow } : null;
+    })
+    .filter(Boolean)
+    .sort((first, second) => second.drop - first.drop)[0] || null;
+}
+
+function groupBy(items, keyGetter) {
+  return items.reduce((groups, item) => {
+    const key = keyGetter(item);
+    groups[key] = groups[key] || [];
+    groups[key].push(item);
+    return groups;
+  }, {});
+}
+
+function average(values) {
+  const finiteValues = values.filter((value) => Number.isFinite(Number(value))).map(Number);
+  if (!finiteValues.length) {
+    return null;
+  }
+
+  return finiteValues.reduce((sum, value) => sum + value, 0) / finiteValues.length;
+}
+
+function sum(values) {
+  return values
+    .filter((value) => Number.isFinite(Number(value)))
+    .map(Number)
+    .reduce((total, value) => total + value, 0);
+}
+
+function formatDollars(value) {
+  return value === null || value === undefined ? '—' : `$${Math.round(Number(value))}`;
+}
+
+function formatSignedDollars(value) {
+  if (value === null || value === undefined) {
+    return '—';
+  }
+
+  const number = Math.round(Number(value));
+  return `${number > 0 ? '+' : ''}$${number}`;
+}
+
+function formatPositionFinish(position, value) {
+  return value === null || value === undefined ? '—' : `${position}${formatNumber(value, 1)}`;
+}
+
 function renderDraftRoiRows(rows, renderer) {
   return rows.length ? rows.map(renderer).join('') : '<p class="empty-state">No matching draft value data.</p>';
 }
@@ -966,6 +1854,7 @@ function renderOwnerProfile(profiles, ownerName) {
   if (!profile) {
     profileOwnerName.textContent = 'Owner history';
     profileSummary.innerHTML = '<p class="empty-state">Select a champion to view their full history.</p>';
+    if (profileDraftIdentity) profileDraftIdentity.innerHTML = '';
     profileSeasons.innerHTML = '';
     return;
   }
@@ -994,6 +1883,7 @@ function renderOwnerProfile(profiles, ownerName) {
       <strong>${profile.averageFinish ?? '—'}</strong>
     </article>
   `;
+  renderProfileDraftIdentity(profile.owner);
   profileSeasons.innerHTML = profile.seasons
     .map(
       (season) => `
@@ -1009,6 +1899,18 @@ function renderOwnerProfile(profiles, ownerName) {
       `
     )
     .join('');
+}
+
+function renderProfileDraftIdentity(ownerName) {
+  if (!profileDraftIdentity) {
+    return;
+  }
+
+  const picks = getPositionLabPicks(currentData?.draftHistory).filter((pick) => pick.priceEligible);
+  const identity = buildAuctionManagerIdentity(picks, ownerName);
+  profileDraftIdentity.innerHTML = identity
+    ? renderAuctionManagerIdentityCard(identity)
+    : '<p class="empty-state">No 2022-2025 auction draft identity data for this manager yet.</p>';
 }
 
 function getComparisonManagers(profiles) {

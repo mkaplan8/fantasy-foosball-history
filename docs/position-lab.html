@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Position Lab | Fantasy Foosball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="managers.html">Managers</a>
+        <a href="seasons.html">Seasons</a>
+        <a href="history.html">History</a>
+        <a href="drafts.html">Drafts</a>
+        <a href="draft-analytics.html">Draft Analytics</a>
+        <a class="is-active" href="position-lab.html">Position Lab</a>
+        <a href="auction-tiers.html">Auction Tiers</a>
+        <a href="records.html">Records</a>
+      </nav>
+
+      <header class="page-header">
+        <p class="eyebrow">2022-2025 draft market</p>
+        <h1>Position Lab</h1>
+      </header>
+
+      <main>
+        <section class="panel" id="position-lab-section">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Historical scoring</p>
+              <h2>Positional Analytics</h2>
+            </div>
+          </div>
+          <div id="position-summary" class="season-stat-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Auction price by result</p>
+              <h2>Market Price By Finish</h2>
+            </div>
+          </div>
+          <div id="position-price-curves" class="position-grid position-grid--wide"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Spend risk</p>
+              <h2>Starter And Impact Hit Rates</h2>
+            </div>
+          </div>
+          <div id="position-hit-rates" class="position-grid position-grid--stacked"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Point drop-offs</p>
+              <h2>Scoring Scarcity</h2>
+            </div>
+          </div>
+          <div id="position-scarcity" class="position-grid position-grid--wide"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
