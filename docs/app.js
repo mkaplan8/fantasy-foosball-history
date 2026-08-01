@@ -42,10 +42,10 @@ const tradeImpactSummary = document.querySelector('#trade-impact-summary');
 const tradeManagerLedger = document.querySelector('#trade-manager-ledger');
 const tradeImpactful = document.querySelector('#trade-impactful');
 const refreshButton = document.querySelector('#refresh-button');
-const apiBases = [
-  'http://127.0.0.1:8002',
-  'http://127.0.0.1:8001',
-];
+const localApiBases = ['http://127.0.0.1:8002', 'http://127.0.0.1:8001'];
+const apiBases = window.location.protocol === 'file:'
+  ? localApiBases
+  : ['', ...localApiBases];
 const DRAFT_ANALYTICS_START_YEAR = 2022;
 const DRAFT_ANALYTICS_END_YEAR = 2025;
 const routeParams = new URLSearchParams(window.location.search);
@@ -92,9 +92,9 @@ async function loadData() {
   let data;
 
   try {
-    data = await fetchStaticHistory();
-  } catch (error) {
     data = await fetchLeagueHistory();
+  } catch (error) {
+    data = await fetchStaticHistory();
   }
   currentData = data;
   selectedOwner = selectedOwner || data.champions?.[0]?.owner || data.ownerProfiles?.[0]?.owner || null;

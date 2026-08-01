@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fantasy Foosball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="is-active" href="index.html">Overview</a>
+        <a href="managers.html">Managers</a>
+        <a href="seasons.html">Seasons</a>
+        <a href="history.html">History</a>
+        <a href="drafts.html">Drafts</a>
+        <a href="draft-analytics.html">Draft Analytics</a>
+        <a href="records.html">Records</a>
+      </nav>
+
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">13-year fantasy league archive</p>
+          <h1>Fantasy Foosball</h1>
+          <p class="hero__text">
+            A fun, nostalgic homepage for your league’s champions, rivalries,
+            and the seasons that defined the rivalry.
+          </p>
+          <div class="hero__actions">
+            <a href="seasons.html" class="button button--primary">View seasons</a>
+            <a href="managers.html" class="button button--ghost">Manager index</a>
+            <a href="history.html" class="button button--ghost">Full history</a>
+            <a href="drafts.html" class="button button--ghost">Draft board</a>
+            <a href="draft-analytics.html" class="button button--ghost">Draft analytics</a>
+            <a href="records.html" class="button button--ghost">All-time records</a>
+            <button id="refresh-button" class="button button--ghost" type="button">Refresh history cache</button>
+          </div>
+        </div>
+
+        <aside class="hero__card">
+          <div class="stat-card stat-card--featured">
+            <span class="stat-card__label">League legacy</span>
+            <strong id="league-years">13 seasons</strong>
+            <small id="league-summary">Champions, heartbreaks, and unforgettable moments.</small>
+          </div>
+        </aside>
+      </header>
+
+      <main>
+        <section class="metrics" id="summary">
+          <article class="metric-card">
+            <span class="metric-card__label">Champions</span>
+            <strong id="champion-count">—</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__label">Most decorated team</span>
+            <strong id="most-decorated">—</strong>
+          </article>
+        </section>
+
+        <section class="panel" id="records">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">League records</p>
+              <h2>All-time marks</h2>
+            </div>
+          </div>
+          <div id="record-grid" class="record-grid"></div>
+        </section>
+
+        <section class="panel" id="champions">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Titles by team</p>
+              <h2>All-time champions</h2>
+            </div>
+          </div>
+          <div id="champion-grid" class="champion-grid"></div>
+        </section>
+
+        <section class="panel" id="history">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Season by season</p>
+              <h2>League timeline</h2>
+            </div>
+          </div>
+          <div id="season-grid" class="season-grid"></div>
+        </section>
+
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -3,3 +3,5 @@
 __pycache__/
 *.pyc
 backend/*.db-journal
+
+.DS_Store

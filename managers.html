@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Managers | Fantasy Foosball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a class="is-active" href="managers.html">Managers</a>
+        <a href="seasons.html">Seasons</a>
+        <a href="history.html">History</a>
+        <a href="drafts.html">Drafts</a>
+        <a href="draft-analytics.html">Draft Analytics</a>
+        <a href="records.html">Records</a>
+      </nav>
+
+      <header class="page-header">
+        <p class="eyebrow">Manager archive</p>
+        <h1>Managers</h1>
+      </header>
+
+      <main>
+        <section class="panel" id="managers">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Every manager</p>
+              <h2>Manager index</h2>
+            </div>
+          </div>
+          <div id="manager-grid" class="manager-grid"></div>
+          <div class="chart-block">
+            <div class="chart-heading">
+              <h3 id="manager-chart-title">Average finish</h3>
+              <div class="chart-toggle" aria-label="Manager chart">
+                <button class="is-active" type="button" data-manager-chart="averageFinish">Average finish</button>
+                <button type="button" data-manager-chart="playoffVictories">Playoff wins</button>
+              </div>
+            </div>
+            <div id="finish-chart" class="finish-chart"></div>
+          </div>
+        </section>
+
+        <section class="panel" id="owner-profile">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Manager profile</p>
+              <h2 id="profile-owner-name">Owner history</h2>
+            </div>
+          </div>
+          <div id="profile-summary" class="profile-summary"></div>
+          <div id="profile-seasons" class="profile-season-list"></div>
+        </section>
+
+        <section class="panel" id="comparison">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Side by side</p>
+              <h2>Manager comparison</h2>
+            </div>
+          </div>
+          <div class="comparison-controls">
+            <label>
+              Manager A
+              <select id="compare-a"></select>
+            </label>
+            <label>
+              Manager B
+              <select id="compare-b"></select>
+            </label>
+          </div>
+          <div id="comparison-summary" class="comparison-summary"></div>
+          <div id="comparison-head-to-head" class="comparison-head-to-head"></div>
+          <div id="comparison-overlap" class="comparison-overlap"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

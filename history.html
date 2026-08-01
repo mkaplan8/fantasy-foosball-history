@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>History | Fantasy Foosball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="managers.html">Managers</a>
+        <a href="seasons.html">Seasons</a>
+        <a class="is-active" href="history.html">History</a>
+        <a href="drafts.html">Drafts</a>
+        <a href="draft-analytics.html">Draft Analytics</a>
+        <a href="records.html">Records</a>
+      </nav>
+
+      <header class="page-header">
+        <p class="eyebrow">League archive</p>
+        <h1>History</h1>
+      </header>
+
+      <main>
+        <div class="chart-toggle history-toggle" aria-label="History view">
+          <button class="is-active" type="button" data-history-view="championships">Trophy case</button>
+          <button type="button" data-history-view="sacko">Basement watch</button>
+        </div>
+
+        <section class="panel" id="championships" data-history-panel="championships">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Trophy case</p>
+              <h2>Championship history</h2>
+            </div>
+          </div>
+          <div id="championship-summary" class="championship-summary"></div>
+          <div id="championship-list" class="championship-list"></div>
+        </section>
+
+        <section class="panel" id="sacko" data-history-panel="sacko" hidden>
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">Basement watch</p>
+              <h2>Sacko history</h2>
+            </div>
+          </div>
+          <div id="sacko-summary" class="sacko-summary"></div>
+          <div id="sacko-list" class="sacko-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

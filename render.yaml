@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: league-history
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --http h11
+    healthCheckPath: /health
+    envVars:
+      - key: ESPN_S2
+        sync: false
+      - key: SWID
+        sync: false
+      - key: LEAGUE_ID
+        value: "232302"
+      - key: LEAGUE_START_YEAR
+        value: "2013"
+      - key: LEAGUE_END_YEAR
+        value: "2025"
+      - key: LEAGUE_CACHE_WORKERS
+        value: "4"
+      - key: LEAGUE_WARM_CACHE_ON_STARTUP
+        value: "false"
