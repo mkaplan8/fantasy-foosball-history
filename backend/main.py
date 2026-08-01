@@ -10,7 +10,7 @@ from functools import lru_cache
 from typing import Any, Optional
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from espn_api.football import League
@@ -2826,10 +2826,12 @@ def health() -> dict[str, str]:
 
 
 def serve_static_file(path: str) -> FileResponse:
-    return FileResponse(
-        os.path.join(FRONTEND_DIR, path),
-        headers={"Cache-Control": "no-store"},
-    )
+    static_path = os.path.abspath(os.path.join(FRONTEND_DIR, path))
+    frontend_root = os.path.abspath(FRONTEND_DIR)
+    if not static_path.startswith(frontend_root) or not os.path.exists(static_path):
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    return FileResponse(static_path, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/")
@@ -3023,3 +3025,19 @@ def get_latest_snapshot(year: Optional[int] = Query(default=None, description="S
     payload = json.loads(row["payload"])
     payload["cache"] = {"source": "database", "year": year or payload.get("seasons", [{}])[0].get("year")}
     return JSONResponse(content=payload)
+
+
+@app.get("/{path:path}", include_in_schema=False)
+def serve_frontend_fallback(path: str) -> FileResponse:
+    if path.startswith("api/"):
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    requested_path = path or "index.html"
+    requested_file = os.path.join(FRONTEND_DIR, requested_path)
+    if os.path.isfile(requested_file):
+        return serve_static_file(requested_path)
+
+    if "." in os.path.basename(requested_path):
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    return serve_static_file("index.html")
