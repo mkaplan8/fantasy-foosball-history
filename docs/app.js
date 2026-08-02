@@ -48,12 +48,10 @@ const positionHitRates = document.querySelector('#position-hit-rates');
 const positionScarcity = document.querySelector('#position-scarcity');
 const auctionTierSummary = document.querySelector('#auction-tier-summary');
 const auctionTierTradeoffs = document.querySelector('#auction-tier-tradeoffs');
-const auctionTierDiscounts = document.querySelector('#auction-tier-discounts');
-const auctionTierDanger = document.querySelector('#auction-tier-danger');
-const auctionValueCurves = document.querySelector('#auction-value-curves');
 const auctionReplacementLevels = document.querySelector('#auction-replacement-levels');
 const auctionVorTiers = document.querySelector('#auction-vor-tiers');
-const auctionStarterCosts = document.querySelector('#auction-starter-costs');
+const auctionTakeaways = document.querySelector('#auction-takeaways');
+const auctionStrategies = document.querySelector('#auction-strategies');
 const refreshButton = document.querySelector('#refresh-button');
 const apiBases = [
   'http://127.0.0.1:8002',
@@ -845,7 +843,7 @@ function renderPositionLab(draftHistory) {
 }
 
 function renderAuctionTiers(draftHistory) {
-  if (!auctionTierSummary || !auctionTierTradeoffs || !auctionTierDiscounts || !auctionTierDanger) {
+  if (!auctionTierSummary || !auctionTierTradeoffs) {
     return;
   }
 
@@ -853,48 +851,34 @@ function renderAuctionTiers(draftHistory) {
   if (!picks.length) {
     auctionTierSummary.innerHTML = '<p class="empty-state">Auction tier economics need 2022-2025 auction picks with prices and fantasy points.</p>';
     auctionTierTradeoffs.innerHTML = '';
-    auctionTierDiscounts.innerHTML = '';
-    auctionTierDanger.innerHTML = '';
-    if (auctionValueCurves) auctionValueCurves.innerHTML = '';
     if (auctionReplacementLevels) auctionReplacementLevels.innerHTML = '';
     if (auctionVorTiers) auctionVorTiers.innerHTML = '';
-    if (auctionStarterCosts) auctionStarterCosts.innerHTML = '';
+    if (auctionTakeaways) auctionTakeaways.innerHTML = '';
+    if (auctionStrategies) auctionStrategies.innerHTML = '';
     return;
   }
 
   const tiersByPosition = buildAuctionTierEconomics(picks);
-  const valueCurves = buildAuctionValueCurves(picks);
   const replacementLevels = buildAuctionReplacementLevels(picks);
   const vorTiers = buildAuctionVorTiers(picks);
-  const starterCosts = buildAuctionStarterCosts(picks);
   const allRows = POSITION_LAB_POSITIONS.flatMap((position) => tiersByPosition[position] || []);
   const discountZones = getAuctionDiscountZones(allRows);
   const dangerZones = getAuctionDangerZones(allRows);
+  const takeaways = buildAuctionTakeaways(discountZones, dangerZones, vorTiers);
+  const strategies = buildAuctionStrategies(tiersByPosition, vorTiers, discountZones, dangerZones);
   const bestDiscount = discountZones[0];
-  const worstDanger = dangerZones[0];
+  const bestVor = getBestVorTier(vorTiers);
 
   auctionTierSummary.innerHTML = `
     ${renderDraftStat('Budget', formatDollars(AUCTION_BUDGET), 'League auction cap', 'Every cost tier is shown as a share of a $200 budget.')}
     ${renderDraftStat('Sample', picks.length, 'QB/RB/WR/TE picks', '2022-2025 non-keeper auction picks with cached fantasy points.')}
-    ${renderDraftStat('Best discount', bestDiscount ? bestDiscount.position : '—', bestDiscount ? `${formatDollars(Math.abs(bestDiscount.costDelta))} cheaper · ${formatSignedNumber(bestDiscount.pointDelta)} pts` : '—', 'Largest money saved with the smallest point penalty versus the sample-safe baseline tier.')}
-    ${renderDraftStat('Danger zone', worstDanger ? worstDanger.position : '—', worstDanger ? `${formatDollars(worstDanger.averageBid)} avg · ${formatNumber(worstDanger.averagePoints)} pts` : '—', 'Real spend with low impact-hit rate and weak point return.')}
+    ${renderDraftStat('Best VOR tier', bestVor ? `${bestVor.position} ${bestVor.label}` : '—', bestVor ? `${formatSignedNumber(bestVor.averageVor)} avg VOR` : '—', 'Best average edge over that position’s replacement line.')}
+    ${renderDraftStat('Best tier down', bestDiscount ? `${bestDiscount.position} ${bestDiscount.label}` : '—', bestDiscount ? `${formatDollars(Math.abs(bestDiscount.costDelta))} cheaper · ${formatSignedNumber(bestDiscount.pointDelta)} pts` : '—', 'Largest money saved with the smallest point penalty versus the sample-safe baseline tier.')}
   `;
 
   auctionTierTradeoffs.innerHTML = POSITION_LAB_POSITIONS
     .map((position) => renderAuctionTierCard(position, tiersByPosition[position] || []))
     .join('');
-
-  if (auctionValueCurves) {
-    auctionValueCurves.innerHTML = POSITION_LAB_POSITIONS
-      .map((position) => renderAuctionValueCurveCard(position, valueCurves[position] || []))
-      .join('');
-  }
-
-  if (auctionReplacementLevels) {
-    auctionReplacementLevels.innerHTML = POSITION_LAB_POSITIONS
-      .map((position) => renderAuctionReplacementCard(position, replacementLevels[position] || []))
-      .join('');
-  }
 
   if (auctionVorTiers) {
     auctionVorTiers.innerHTML = POSITION_LAB_POSITIONS
@@ -902,21 +886,19 @@ function renderAuctionTiers(draftHistory) {
       .join('');
   }
 
-  if (auctionStarterCosts) {
-    auctionStarterCosts.innerHTML = POSITION_LAB_POSITIONS
-      .map((position) => renderAuctionStarterCostCard(position, starterCosts[position] || []))
-      .join('');
+  if (auctionTakeaways) {
+    auctionTakeaways.innerHTML = renderAuctionTakeaways(takeaways);
   }
 
-  auctionTierDiscounts.innerHTML = renderDraftRoiRows(
-    discountZones.slice(0, 8),
-    renderAuctionZoneRow
-  );
+  if (auctionStrategies) {
+    auctionStrategies.innerHTML = renderAuctionStrategies(strategies);
+  }
 
-  auctionTierDanger.innerHTML = renderDraftRoiRows(
-    dangerZones.slice(0, 8),
-    renderAuctionZoneRow
-  );
+  if (auctionReplacementLevels) {
+    auctionReplacementLevels.innerHTML = POSITION_LAB_POSITIONS
+      .map((position) => renderAuctionReplacementCard(position, replacementLevels[position] || []))
+      .join('');
+  }
 }
 
 function buildAuctionTierEconomics(picks) {
@@ -994,26 +976,6 @@ function renderAuctionTierCard(position, rows) {
   `;
 }
 
-function buildAuctionValueCurves(picks) {
-  return Object.fromEntries(POSITION_LAB_POSITIONS.map((position) => {
-    const positionPicks = picks.filter((pick) => pick.position === position);
-    const rows = AUCTION_COST_TIERS.map((tier) => {
-      const tierPicks = positionPicks.filter((pick) => pick.bidAmount >= tier.min && pick.bidAmount <= tier.max);
-      const averageBid = average(tierPicks.map((pick) => pick.bidAmount));
-      const averagePoints = average(tierPicks.map((pick) => pick.fantasyPoints));
-      return {
-        label: tier.label,
-        count: tierPicks.length,
-        averageBid,
-        averagePoints,
-        pointsPerDollar: averageBid && averagePoints !== null ? averagePoints / averageBid : null,
-      };
-    }).filter((row) => row.count);
-
-    return [position, rows];
-  }));
-}
-
 function buildAuctionReplacementLevels(picks) {
   return Object.fromEntries(POSITION_LAB_POSITIONS.map((position) => {
     const ranks = POSITION_SCARCITY_RANKS[position];
@@ -1078,32 +1040,6 @@ function buildAuctionVorTiers(picks) {
   }));
 }
 
-function buildAuctionStarterCosts(picks) {
-  return Object.fromEntries(POSITION_LAB_POSITIONS.map((position) => {
-    const starterRank = POSITION_STARTER_HIT_TARGETS[position];
-    const impactRank = POSITION_IMPACT_HIT_TARGETS[position];
-    const positionPicks = picks.filter((pick) => pick.position === position);
-    const groups = [
-      { label: `Impact (${position}${impactRank})`, maxRank: impactRank },
-      { label: `Starter (${position}${starterRank})`, maxRank: starterRank },
-      { label: `Depth (${position}${starterRank + 12})`, maxRank: starterRank + 12 },
-    ];
-
-    const rows = groups.map((group) => {
-      const groupPicks = positionPicks.filter((pick) => pick.positionRank <= group.maxRank);
-      return {
-        ...group,
-        count: groupPicks.length,
-        averageBid: average(groupPicks.map((pick) => pick.bidAmount)),
-        averagePoints: average(groupPicks.map((pick) => pick.fantasyPoints)),
-        averageFinish: average(groupPicks.map((pick) => pick.positionRank)),
-      };
-    });
-
-    return [position, rows];
-  }));
-}
-
 function buildAuctionManagerIdentity(picks, manager) {
   const managerPicks = picks.filter((pick) => (pick.managers || [pick.manager]).includes(manager));
   if (!managerPicks.length) {
@@ -1147,57 +1083,18 @@ function buildAuctionManagerIdentity(picks, manager) {
   return profile;
 }
 
-function renderAuctionValueCurveCard(position, rows) {
-  return `
-    <article class="position-card">
-      <div class="position-card__heading">
-        <h3>${escapeHtml(position)} value curve</h3>
-        <small>Cost tier return from drafted-player season points</small>
-      </div>
-      <div class="position-table">
-        <div class="position-table__row position-table__row--value-curve position-table__row--heading">
-          <span>Tier</span>
-          <span>Avg $</span>
-          <span>Avg pts</span>
-          <span>Pts/$</span>
-          <span>N</span>
-        </div>
-        ${rows.map((row) => `
-          <div class="position-table__row position-table__row--value-curve">
-            <span>${escapeHtml(row.label)}</span>
-            <strong>${formatDollars(row.averageBid)}</strong>
-            <span>${formatNumber(row.averagePoints)}</span>
-            <span>${formatNumber(row.pointsPerDollar, 2)}</span>
-            <span>${escapeHtml(row.count)}</span>
-          </div>
-        `).join('')}
-      </div>
-    </article>
-  `;
-}
-
 function renderAuctionReplacementCard(position, rows) {
+  const replacement = rows.find((row) => row.isReplacement);
   return `
-    <article class="position-card">
+    <article class="position-card auction-baseline-card">
       <div class="position-card__heading">
-        <h3>${escapeHtml(position)} replacement</h3>
-        <small>Replacement = ${escapeHtml(position)}${escapeHtml(POSITION_STARTER_HIT_TARGETS[position])}</small>
+        <h3>${escapeHtml(position)}${escapeHtml(POSITION_STARTER_HIT_TARGETS[position])}</h3>
+        <small>replacement line</small>
       </div>
-      <div class="position-table">
-        <div class="position-table__row position-table__row--replacement position-table__row--heading">
-          <span>Rank</span>
-          <span>Avg $</span>
-          <span>Avg pts</span>
-          <span>Drop</span>
-        </div>
-        ${rows.map((row) => `
-          <div class="position-table__row position-table__row--replacement ${row.isReplacement ? 'position-table__row--baseline' : ''}">
-            <span>${escapeHtml(row.label)}${row.isReplacement ? ' <small>replacement</small>' : ''}</span>
-            <strong>${formatDollars(row.averageBid)}</strong>
-            <span>${formatNumber(row.averagePoints)}</span>
-            <span>${formatNumber(row.dropFromTop)}</span>
-          </div>
-        `).join('')}
+      <strong>${formatNumber(replacement?.averagePoints)} pts</strong>
+      <div class="auction-baseline-card__meta">
+        <span>${formatDollars(replacement?.averageBid)} avg cost</span>
+        <span>${formatNumber(replacement?.dropFromTop)} pts from top</span>
       </div>
     </article>
   `;
@@ -1232,33 +1129,6 @@ function renderAuctionVorTierCard(position, rows) {
   `;
 }
 
-function renderAuctionStarterCostCard(position, rows) {
-  return `
-    <article class="position-card">
-      <div class="position-card__heading">
-        <h3>${escapeHtml(position)} starter cost</h3>
-        <small>Average cost to buy finished production</small>
-      </div>
-      <div class="position-table">
-        <div class="position-table__row position-table__row--starter-cost position-table__row--heading">
-          <span>Level</span>
-          <span>Avg $</span>
-          <span>Avg pts</span>
-          <span>Avg finish</span>
-        </div>
-        ${rows.map((row) => `
-          <div class="position-table__row position-table__row--starter-cost">
-            <span>${escapeHtml(row.label)} <small>${escapeHtml(row.count)} picks</small></span>
-            <strong>${formatDollars(row.averageBid)}</strong>
-            <span>${formatNumber(row.averagePoints)}</span>
-            <span>${formatPositionFinish(position, row.averageFinish)}</span>
-          </div>
-        `).join('')}
-      </div>
-    </article>
-  `;
-}
-
 function getReplacementPointsByYearPosition(picks) {
   const groups = groupBy(picks, (pick) => `${pick.year}-${pick.position}`);
   return Object.fromEntries(Object.entries(groups).map(([key, group]) => {
@@ -1275,6 +1145,142 @@ function formatPlayerShort(pick) {
   }
 
   return `${pick.playerName} (${pick.year})`;
+}
+
+function getBestVorTier(vorTiers) {
+  return POSITION_LAB_POSITIONS
+    .flatMap((position) => (vorTiers[position] || []).map((row) => ({ ...row, position })))
+    .filter((row) => row.count >= AUCTION_BASELINE_MIN_SAMPLE)
+    .sort((first, second) => second.averageVor - first.averageVor || second.vorPerDollar - first.vorPerDollar)[0] || null;
+}
+
+function buildAuctionTakeaways(discountZones, dangerZones, vorTiers) {
+  const allVorRows = POSITION_LAB_POSITIONS
+    .flatMap((position) => (vorTiers[position] || []).map((row) => ({ ...row, position })))
+    .filter((row) => row.count >= AUCTION_BASELINE_MIN_SAMPLE);
+  const bestEdge = getBestVorTier(vorTiers);
+  const bestEfficiency = allVorRows
+    .filter((row) => row.averageVor > 0 && Number.isFinite(row.vorPerDollar))
+    .sort((first, second) => second.vorPerDollar - first.vorPerDollar || second.averageVor - first.averageVor)[0];
+  const bestTierDown = discountZones[0];
+  const dangerZone = dangerZones[0];
+
+  return [
+    {
+      label: 'Best raw edge',
+      title: bestEdge ? `${bestEdge.position} ${bestEdge.label}` : '—',
+      detail: bestEdge ? `${formatSignedNumber(bestEdge.averageVor)} avg VOR · ${formatDollars(bestEdge.averageBid)} avg` : 'Not enough data yet',
+    },
+    {
+      label: 'Best efficiency',
+      title: bestEfficiency ? `${bestEfficiency.position} ${bestEfficiency.label}` : '—',
+      detail: bestEfficiency ? `${formatSignedNumber(bestEfficiency.vorPerDollar, 2)} VOR/$ · ${formatSignedNumber(bestEfficiency.averageVor)} avg VOR` : 'Not enough data yet',
+    },
+    {
+      label: 'Best tier down',
+      title: bestTierDown ? `${bestTierDown.position} ${bestTierDown.label}` : '—',
+      detail: bestTierDown ? `${formatDollars(Math.abs(bestTierDown.costDelta))} cheaper than base · ${formatSignedNumber(bestTierDown.pointDelta)} pts` : 'No clear discount tier',
+    },
+    {
+      label: 'Most fragile spend',
+      title: dangerZone ? `${dangerZone.position} ${dangerZone.label}` : '—',
+      detail: dangerZone ? `${formatPercent(dangerZone.impactHitRate)} impact rate · ${formatDollars(dangerZone.averageBid)} avg` : 'No clear danger tier',
+    },
+  ];
+}
+
+function renderAuctionTakeaways(takeaways) {
+  return takeaways.map((item) => `
+    <article class="auction-takeaway-card">
+      <span>${escapeHtml(item.label)}</span>
+      <strong>${escapeHtml(item.title)}</strong>
+      <small>${escapeHtml(item.detail)}</small>
+    </article>
+  `).join('');
+}
+
+function buildAuctionStrategies(tiersByPosition, vorTiers, discountZones, dangerZones) {
+  return POSITION_LAB_POSITIONS.map((position) => {
+    const positionVorRows = (vorTiers[position] || []).filter((row) => row.count >= AUCTION_BASELINE_MIN_SAMPLE);
+    const bestEdge = positionVorRows
+      .slice()
+      .sort((first, second) => second.averageVor - first.averageVor || second.vorPerDollar - first.vorPerDollar)[0];
+    const bestEfficiency = positionVorRows
+      .filter((row) => row.averageVor > 0 && Number.isFinite(row.vorPerDollar))
+      .slice()
+      .sort((first, second) => second.vorPerDollar - first.vorPerDollar || second.averageVor - first.averageVor)[0];
+    const discount = discountZones.find((row) => row.position === position);
+    const danger = dangerZones.find((row) => row.position === position);
+    const premium = (tiersByPosition[position] || [])
+      .filter((row) => row.averageBid >= 20 && !row.isThinSample)
+      .sort((first, second) => second.impactHitRate - first.impactHitRate || second.averagePoints - first.averagePoints)[0];
+
+    return {
+      position,
+      title: getAuctionStrategyTitle(position, bestEdge, bestEfficiency, danger),
+      plan: getAuctionStrategyPlan(position, bestEdge, bestEfficiency, discount, danger),
+      targets: [
+        bestEdge ? `Buy edge: ${position} ${bestEdge.label} around ${formatDollars(bestEdge.averageBid)}` : null,
+        bestEfficiency ? `Efficient tier: ${bestEfficiency.label} at ${formatSignedNumber(bestEfficiency.vorPerDollar, 2)} VOR/$` : null,
+        premium ? `Premium check: ${premium.label} has ${formatPercent(premium.impactHitRate)} impact rate` : null,
+      ].filter(Boolean),
+      avoid: danger ? `Avoid forcing ${danger.label}: ${formatPercent(danger.impactHitRate)} impact rate at ${formatDollars(danger.averageBid)} avg.` : 'No obvious avoid tier in the current sample.',
+      pivot: discount ? `Pivot point: ${discount.label} saved ${formatDollars(Math.abs(discount.costDelta))} vs baseline for ${formatSignedNumber(discount.pointDelta)} pts.` : 'No clean tier-down discount in this sample.',
+    };
+  });
+}
+
+function getAuctionStrategyTitle(position, bestEdge, bestEfficiency, danger) {
+  if (position === 'TE') {
+    return bestEdge?.label === 'TE1-3' ? 'Elite or cheap' : 'Keep TE flexible';
+  }
+
+  if (danger?.impactHitRate !== null && danger.impactHitRate < 0.15 && danger.averageBid >= 20) {
+    return `${position}: avoid the middle`;
+  }
+
+  if (bestEdge && bestEfficiency && bestEdge.label === bestEfficiency.label) {
+    return `${position}: pay for the clean tier`;
+  }
+
+  return `${position}: buy edge, then pivot`;
+}
+
+function getAuctionStrategyPlan(position, bestEdge, bestEfficiency, discount, danger) {
+  if (!bestEdge) {
+    return 'Treat this position as price-sensitive until more data fills in.';
+  }
+
+  if (position === 'WR') {
+    return `WR has enough depth to tier down when prices spike. Start with ${bestEdge.label} for ceiling, but use ${bestEfficiency?.label || discount?.label || 'later tiers'} as the value pool.`;
+  }
+
+  if (position === 'RB') {
+    return `RB edge is real at the top but falls off quickly. Pay only when the room gives you a path to ${bestEdge.label}; otherwise avoid chasing fragile tiers.`;
+  }
+
+  if (position === 'QB') {
+    return `QB creates replacement edge in superflex, but the price still matters. Target ${bestEdge.label}, then pivot if the room pushes past historical cost.`;
+  }
+
+  return `TE is thin. Buy ${bestEdge.label} only if the cost is controlled; otherwise keep the spend light and avoid replacement-level prices.`;
+}
+
+function renderAuctionStrategies(strategies) {
+  return strategies.map((strategy) => `
+    <article class="auction-strategy-card">
+      <div>
+        <span>${escapeHtml(strategy.position)}</span>
+        <h3>${escapeHtml(strategy.title)}</h3>
+      </div>
+      <p>${escapeHtml(strategy.plan)}</p>
+      <div class="auction-strategy-card__rules">
+        ${strategy.targets.map((target) => `<small>${escapeHtml(target)}</small>`).join('')}
+        <small>${escapeHtml(strategy.pivot)}</small>
+        <small>${escapeHtml(strategy.avoid)}</small>
+      </div>
+    </article>
+  `).join('');
 }
 
 function getAuctionManagerTraits(profile) {
@@ -1357,20 +1363,6 @@ function getAuctionDangerZones(rows) {
   return rows
     .filter((row) => !row.isThinSample && row.averageBid >= 10 && row.impactHitRate !== null)
     .sort((first, second) => first.impactHitRate - second.impactHitRate || first.averagePoints - second.averagePoints);
-}
-
-function renderAuctionZoneRow(row) {
-  return `
-    <article class="draft-roi-row draft-roi-row--wide">
-      <div>
-        <strong>${escapeHtml(row.position)} ${escapeHtml(row.label)}</strong>
-        <small>${escapeHtml(row.count)} picks · ${formatPercent(row.budgetShare)} of budget</small>
-      </div>
-      <span>${formatDollars(row.averageBid)} avg</span>
-      <span>${formatNumber(row.averagePoints)} pts</span>
-      <small>${formatSignedDollars(row.costDelta)} vs base · ${formatSignedNumber(row.pointDelta)} pts vs base · impact ${formatPercent(row.impactHitRate)}</small>
-    </article>
-  `;
 }
 
 function getPositionLabPicks(draftHistory) {

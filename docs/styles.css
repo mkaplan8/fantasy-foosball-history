@@ -879,6 +879,10 @@ button.season-card.is-selected {
   align-items: start;
 }
 
+.position-grid--compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .position-card {
   display: grid;
   gap: 12px;
@@ -940,17 +944,8 @@ button.season-card.is-selected {
   gap: 16px;
 }
 
-.position-table__row--value-curve {
-  grid-template-columns: minmax(78px, 1fr) repeat(4, minmax(58px, 0.7fr));
-}
-
 .position-table__row--vor {
   grid-template-columns: minmax(96px, 1fr) repeat(3, minmax(64px, 0.65fr)) minmax(118px, 0.9fr);
-}
-
-.position-table__row--replacement,
-.position-table__row--starter-cost {
-  grid-template-columns: minmax(112px, 1fr) repeat(3, minmax(70px, 0.75fr));
 }
 
 .position-table__row--hit-rate {
@@ -1006,6 +1001,103 @@ button.season-card.is-selected {
 .auction-tier-list {
   display: grid;
   gap: 16px;
+}
+
+.auction-takeaway-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.auction-takeaway-card {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: var(--shadow);
+}
+
+.auction-takeaway-card span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.auction-takeaway-card strong {
+  color: var(--accent-2);
+  font-size: 1.08rem;
+}
+
+.auction-takeaway-card small {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.auction-strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.auction-strategy-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: var(--shadow);
+}
+
+.auction-strategy-card span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.auction-strategy-card h3 {
+  margin: 4px 0 0;
+  color: var(--accent-2);
+}
+
+.auction-strategy-card p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.auction-strategy-card__rules {
+  display: grid;
+  gap: 8px;
+}
+
+.auction-strategy-card__rules small {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.auction-baseline-card {
+  gap: 10px;
+}
+
+.auction-baseline-card > strong {
+  color: var(--accent-2);
+  font-size: 1.45rem;
+}
+
+.auction-baseline-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-size: 0.86rem;
 }
 
 .auction-tier-card {
@@ -1597,11 +1689,15 @@ button.season-card.is-selected {
     grid-template-columns: minmax(86px, 1fr) repeat(2, minmax(92px, 0.85fr)) repeat(2, minmax(72px, 0.7fr));
   }
 
-  .position-table__row--value-curve,
   .position-table__row--vor,
-  .position-table__row--replacement,
-  .position-table__row--starter-cost {
+  .position-table__row--scarcity {
     gap: 8px;
+  }
+
+  .auction-takeaway-grid,
+  .auction-strategy-grid,
+  .position-grid--compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .auction-tier-table {
@@ -1702,20 +1798,15 @@ button.season-card.is-selected {
     font-size: 0.78rem;
   }
 
-  .position-table__row--value-curve {
-    grid-template-columns: minmax(62px, 1fr) repeat(4, minmax(44px, 0.7fr));
-    font-size: 0.8rem;
-  }
-
   .position-table__row--vor {
     grid-template-columns: minmax(78px, 1fr) repeat(3, minmax(46px, 0.65fr)) minmax(82px, 0.9fr);
     font-size: 0.78rem;
   }
 
-  .position-table__row--replacement,
-  .position-table__row--starter-cost {
-    grid-template-columns: minmax(82px, 1fr) repeat(3, minmax(48px, 0.75fr));
-    font-size: 0.8rem;
+  .auction-takeaway-grid,
+  .auction-strategy-grid,
+  .position-grid--compact {
+    grid-template-columns: 1fr;
   }
 
   .auction-tier-table {
