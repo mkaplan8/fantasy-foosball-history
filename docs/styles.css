@@ -865,6 +865,315 @@ button.season-card.is-selected {
   color: #ff8b8b;
 }
 
+.position-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+}
+
+.position-grid--stacked {
+  grid-template-columns: 1fr;
+}
+
+.position-grid--wide {
+  align-items: start;
+}
+
+.position-grid--compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.position-card {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+  box-shadow: var(--shadow);
+}
+
+.position-card h3 {
+  margin: 0;
+  color: var(--accent-2);
+}
+
+.position-card__heading {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.position-card small {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.position-card--scarcity {
+  gap: 14px;
+}
+
+.position-table {
+  display: grid;
+  gap: 0;
+}
+
+.position-table__row {
+  display: grid;
+  grid-template-columns: minmax(70px, 1fr) repeat(3, minmax(44px, auto));
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.position-table__row:first-child {
+  border-top: 0;
+}
+
+.position-table__row--heading {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.position-table__row--scarcity {
+  grid-template-columns: minmax(84px, 1fr) 92px 76px;
+  gap: 16px;
+}
+
+.position-table__row--vor {
+  grid-template-columns: minmax(96px, 1fr) repeat(3, minmax(64px, 0.65fr)) minmax(118px, 0.9fr);
+}
+
+.position-table__row--hit-rate {
+  grid-template-columns: minmax(110px, 1fr) repeat(2, minmax(118px, 0.85fr)) repeat(2, minmax(86px, 0.7fr));
+}
+
+.position-table__row strong {
+  color: var(--accent-2);
+}
+
+.position-table__row strong small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.position-table__row span,
+.position-table__row strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.position-table__row span:not(:first-child),
+.position-table__row strong {
+  text-align: right;
+}
+
+.position-table__row--scarcity span:first-child {
+  font-weight: 800;
+}
+
+.position-table__row--scarcity strong,
+.position-table__row--scarcity span:nth-child(2),
+.position-table__row--scarcity span:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+}
+
+.position-table__row--hit-rate span:first-child {
+  font-weight: 800;
+}
+
+.position-table__row--baseline {
+  background: rgba(94, 234, 212, 0.05);
+  margin: 0 -10px;
+  padding-right: 10px;
+  padding-left: 10px;
+  border-radius: 8px;
+}
+
+.auction-tier-list {
+  display: grid;
+  gap: 16px;
+}
+
+.auction-takeaway-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.auction-takeaway-card {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: var(--shadow);
+}
+
+.auction-takeaway-card span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.auction-takeaway-card strong {
+  color: var(--accent-2);
+  font-size: 1.08rem;
+}
+
+.auction-takeaway-card small {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.auction-strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.auction-strategy-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: var(--shadow);
+}
+
+.auction-strategy-card span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.auction-strategy-card h3 {
+  margin: 4px 0 0;
+  color: var(--accent-2);
+}
+
+.auction-strategy-card p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.auction-strategy-card__rules {
+  display: grid;
+  gap: 8px;
+}
+
+.auction-strategy-card__rules small {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.auction-baseline-card {
+  gap: 10px;
+}
+
+.auction-baseline-card > strong {
+  color: var(--accent-2);
+  font-size: 1.45rem;
+}
+
+.auction-baseline-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.auction-tier-card {
+  overflow-x: auto;
+}
+
+.auction-tier-table {
+  display: grid;
+  gap: 0;
+  min-width: 820px;
+}
+
+.auction-tier-table__row {
+  display: grid;
+  grid-template-columns: minmax(92px, 1fr) repeat(7, minmax(74px, 0.75fr));
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.auction-tier-table__row:first-child {
+  border-top: 0;
+}
+
+.auction-tier-table__row--heading {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.auction-tier-table__row span,
+.auction-tier-table__row strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.auction-tier-table__row span:first-child {
+  font-weight: 800;
+}
+
+.auction-tier-table__row span:first-child small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.auction-tier-table__row span:not(:first-child),
+.auction-tier-table__row strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.auction-tier-table__row strong {
+  color: var(--accent-2);
+}
+
+.auction-tier-table__row--baseline {
+  background: rgba(94, 234, 212, 0.05);
+  margin: 0 -10px;
+  padding-right: 10px;
+  padding-left: 10px;
+  border-radius: 8px;
+}
+
+.auction-tier-table__row--thin {
+  opacity: 0.72;
+}
+
+.auction-tier-table__row--thin span:first-child small {
+  color: #ffcf8b;
+}
+
 .draft-row {
   display: grid;
   grid-template-columns: 64px minmax(180px, 1.2fr) minmax(110px, 0.7fr) minmax(150px, 0.9fr) 64px 64px;
@@ -1078,6 +1387,108 @@ button.season-card.is-selected {
   margin-bottom: 16px;
 }
 
+.profile-draft-identity {
+  margin-bottom: 16px;
+}
+
+.profile-draft-card {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: var(--shadow);
+}
+
+.profile-draft-card__summary {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(320px, 1.2fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.profile-draft-card h3 {
+  margin: 4px 0 6px;
+  color: var(--accent-2);
+}
+
+.profile-draft-card small,
+.profile-draft-card span {
+  color: var(--muted);
+}
+
+.profile-draft-card__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.profile-draft-card__stats div {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.profile-draft-card__stats strong {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.profile-draft-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-draft-traits span {
+  padding: 6px 10px;
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  border-radius: 999px;
+  color: var(--accent-2);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.profile-position-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+.profile-position-bar {
+  display: grid;
+  gap: 8px;
+}
+
+.profile-position-bar > div:first-child {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.profile-position-bar strong {
+  color: var(--text);
+}
+
+.profile-position-bar__track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.profile-position-bar__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+}
+
 .profile-stat {
   display: grid;
   gap: 6px;
@@ -1167,6 +1578,10 @@ button.season-card.is-selected {
     grid-column: 1 / -1;
   }
 
+  .position-grid {
+    grid-template-columns: 1fr;
+  }
+
   .standing-row {
     grid-template-columns: 44px minmax(160px, 1fr) repeat(3, minmax(58px, auto));
   }
@@ -1219,6 +1634,15 @@ button.season-card.is-selected {
     white-space: nowrap;
   }
 
+  .profile-draft-card__summary,
+  .profile-position-bars {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-draft-card__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .draft-round-selector {
     display: grid;
     justify-content: stretch;
@@ -1255,6 +1679,29 @@ button.season-card.is-selected {
   .draft-roi-row--impactful-trade div,
   .draft-roi-row--impactful-trade > small {
     grid-column: auto;
+  }
+
+  .position-table__row {
+    gap: 8px;
+  }
+
+  .position-table__row--hit-rate {
+    grid-template-columns: minmax(86px, 1fr) repeat(2, minmax(92px, 0.85fr)) repeat(2, minmax(72px, 0.7fr));
+  }
+
+  .position-table__row--vor,
+  .position-table__row--scarcity {
+    gap: 8px;
+  }
+
+  .auction-takeaway-grid,
+  .auction-strategy-grid,
+  .position-grid--compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .auction-tier-table {
+    min-width: 760px;
   }
 
   .comparison-card div,
@@ -1313,6 +1760,57 @@ button.season-card.is-selected {
   .profile-season,
   .standing-row {
     padding: 16px;
+  }
+
+  .position-card {
+    padding: 16px;
+  }
+
+  .profile-draft-card {
+    padding: 16px;
+  }
+
+  .profile-draft-card__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-position-bar > div:first-child {
+    display: grid;
+    gap: 3px;
+  }
+
+  .position-table__row {
+    grid-template-columns: minmax(62px, 1fr) repeat(3, minmax(38px, auto));
+    font-size: 0.9rem;
+  }
+
+  .position-card__heading {
+    display: grid;
+    gap: 4px;
+  }
+
+  .position-table__row--scarcity {
+    grid-template-columns: minmax(70px, 1fr) 82px 66px;
+  }
+
+  .position-table__row--hit-rate {
+    grid-template-columns: minmax(68px, 1fr) repeat(2, minmax(66px, 0.85fr)) repeat(2, minmax(50px, 0.7fr));
+    font-size: 0.78rem;
+  }
+
+  .position-table__row--vor {
+    grid-template-columns: minmax(78px, 1fr) repeat(3, minmax(46px, 0.65fr)) minmax(82px, 0.9fr);
+    font-size: 0.78rem;
+  }
+
+  .auction-takeaway-grid,
+  .auction-strategy-grid,
+  .position-grid--compact {
+    grid-template-columns: 1fr;
+  }
+
+  .auction-tier-table {
+    min-width: 720px;
   }
 
   .panel {
