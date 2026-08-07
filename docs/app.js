@@ -81,6 +81,7 @@ function ensureNavLinks() {
   ensureNavLink(nav, 'draft-analytics.html', 'Draft Analytics', 'records.html');
   ensureNavLink(nav, 'position-lab.html', 'Position Lab', 'records.html');
   ensureNavLink(nav, 'auction-tiers.html', 'Auction Tiers', 'records.html');
+  ensureNavLink(nav, 'odds.html', 'Odds', 'records.html');
 }
 
 function ensureNavLink(nav, href, label, beforeHref) {

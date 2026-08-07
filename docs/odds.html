@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2026 Odds Board · Fantasy Foosball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #09111f;
+        --panel: #10192d;
+        --panel-alt: #132040;
+        --text: #eef2ff;
+        --muted: #a7b3d0;
+        --accent: #7c9cff;
+        --accent-2: #5eead4;
+        --warn: #fb7185;
+        --border: rgba(255, 255, 255, 0.08);
+        --shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Inter", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(124, 156, 255, 0.25), transparent 22%),
+          radial-gradient(circle at top right, rgba(94, 234, 212, 0.15), transparent 24%),
+          var(--bg);
+        color: var(--text);
+      }
+
+      .page-shell {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 56px;
+      }
+
+      .site-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .site-nav a {
+        flex: 0 1 auto;
+        padding: 9px 13px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--muted);
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .site-nav a.is-active {
+        background: rgba(94, 234, 212, 0.12);
+        border-color: rgba(94, 234, 212, 0.5);
+        color: var(--text);
+      }
+
+      .hero__copy,
+      .panel,
+      .metric-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero { margin-bottom: 24px; }
+      .hero__copy { padding: 32px; }
+
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2.25rem, 6vw, 4rem);
+        line-height: 0.95;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--accent-2);
+        font-size: 0.77rem;
+        font-weight: 700;
+      }
+
+      .hero__text {
+        max-width: 62ch;
+        font-size: 1.03rem;
+        line-height: 1.7;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 18px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .back-link:hover { text-decoration: underline; }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .metric-card { padding: 18px 20px; }
+      .metric-card__label {
+        display: block;
+        color: var(--muted);
+        font-size: 0.77rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .metric-card strong {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .panel { padding: 28px; margin-bottom: 24px; }
+
+      .panel__heading {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 22px;
+      }
+      .panel__heading h2 { margin: 0; font-size: 1.6rem; }
+      summary.panel__heading { align-items: center; }
+
+      .market-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+      .market-tab {
+        font-family: "Inter", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 9px 18px;
+        cursor: pointer;
+        transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      }
+      .market-tab:hover { color: var(--text); border-color: rgba(124, 156, 255, 0.45); }
+      .market-tab[aria-selected="true"] {
+        color: var(--bg);
+        background: var(--accent-2);
+        border-color: var(--accent-2);
+      }
+      .market-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+      .board { display: flex; flex-direction: column; gap: 8px; }
+
+      .board__labels {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 108px 96px;
+        gap: 14px;
+        padding: 0 18px 6px;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .board__labels span:nth-child(3),
+      .board__labels span:nth-child(4) { text-align: right; }
+
+      .odds-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 108px 96px;
+        gap: 14px;
+        align-items: center;
+        padding: 16px 18px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
+        overflow: hidden;
+      }
+
+      /* signature: probability rendered as a filled track behind the row */
+      .odds-row::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--fill, 0%);
+        background: linear-gradient(90deg, rgba(124, 156, 255, 0.22), rgba(124, 156, 255, 0.02));
+        pointer-events: none;
+      }
+      .odds-row--danger::before {
+        background: linear-gradient(90deg, rgba(251, 113, 133, 0.22), rgba(251, 113, 133, 0.02));
+      }
+      .odds-row > * { position: relative; }
+
+      .rank {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .team__name { font-weight: 700; font-size: 1rem; line-height: 1.3; }
+      .team__note {
+        display: block;
+        margin-top: 3px;
+        font-size: 0.79rem;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .tag {
+        display: inline-block;
+        margin-left: 8px;
+        vertical-align: middle;
+        font-size: 0.63rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(167, 179, 208, 0.35);
+        color: var(--muted);
+      }
+
+      .price {
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 1.22rem;
+        font-weight: 700;
+        text-align: right;
+        color: var(--accent-2);
+      }
+      .odds-row--danger .price { color: var(--warn); }
+
+      .prob {
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.95rem;
+        text-align: right;
+        color: var(--muted);
+      }
+
+      .method { display: grid; gap: 18px; }
+      .method p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 0.95rem; }
+      .method strong { color: var(--text); }
+
+      .method__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+      }
+      .band {
+        padding: 16px 18px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .band span {
+        display: block;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        font-weight: 700;
+        color: var(--accent-2);
+        margin-bottom: 7px;
+      }
+      .band strong {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.15rem;
+        display: block;
+        margin-bottom: 5px;
+      }
+      .band small { color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+
+      details.panel { padding: 0; }
+      details.panel > summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 28px;
+        margin-bottom: 0;
+        border-radius: 20px;
+        user-select: none;
+      }
+      details.panel > summary::-webkit-details-marker { display: none; }
+      details.panel > summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -4px;
+      }
+      details.panel > summary:hover .chev { border-color: var(--accent-2); color: var(--accent-2); }
+      details.panel > summary:hover h2 { color: var(--accent-2); }
+      details.panel h2 { transition: color 0.18s ease; }
+
+      .chev {
+        flex: none;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        color: var(--muted);
+        font-size: 0.7rem;
+        transition: transform 0.22s ease, color 0.18s ease, border-color 0.18s ease;
+      }
+      details[open] > summary .chev { transform: rotate(180deg); }
+
+      .panel__body { padding: 0 28px 28px; }
+
+      .facts { display: grid; gap: 26px; }
+      .facts__group h3 {
+        margin: 0 0 4px;
+        font-size: 1.12rem;
+      }
+      .facts__lede {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.55;
+        max-width: 64ch;
+      }
+      .facts__cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+        gap: 12px;
+      }
+      .fact {
+        position: relative;
+        padding: 18px 20px 18px 22px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.02);
+        overflow: hidden;
+      }
+      .fact::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 3px;
+        background: var(--tone, var(--accent));
+      }
+      .fact__top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 9px;
+      }
+      .fact__who {
+        font-weight: 700;
+        font-size: 0.97rem;
+        line-height: 1.25;
+      }
+      .fact__stat {
+        flex: none;
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--tone, var(--accent));
+        white-space: nowrap;
+      }
+      .fact p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+      .g-robbed { --tone: var(--warn); }
+      .g-lucky  { --tone: var(--accent-2); }
+      .g-receipt{ --tone: var(--accent); }
+      .facts__group.g-robbed h3 { color: var(--warn); }
+      .facts__group.g-lucky h3 { color: var(--accent-2); }
+      .facts__group.g-receipt h3 { color: var(--accent); }
+
+      .split { margin-bottom: 26px; }
+
+      .split__bar {
+        display: flex;
+        height: 54px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .split__skill,
+      .split__luck {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.82rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .split__skill {
+        background: linear-gradient(90deg, var(--accent-2), rgba(94, 234, 212, 0.55));
+        color: var(--bg);
+      }
+      .split__luck {
+        flex: 1;
+        background: repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.05) 0 8px,
+          rgba(255, 255, 255, 0.02) 8px 16px
+        );
+        color: var(--muted);
+      }
+      .split__caption {
+        margin: 10px 2px 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.6;
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+      }
+
+      .stat {
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .stat--feature {
+        border-color: rgba(94, 234, 212, 0.35);
+        background: rgba(94, 234, 212, 0.05);
+      }
+      .stat__figure {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        margin-bottom: 10px;
+      }
+      .stat strong {
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 1.95rem;
+        line-height: 1;
+      }
+      .stat__unit {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.02em;
+      }
+      .stat--feature strong { color: var(--accent-2); }
+      .stat span {
+        display: block;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.11em;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .stat small {
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.6;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.82rem;
+        padding-top: 8px;
+      }
+
+      @media (max-width: 720px) {
+        .site-nav a {
+          flex: 1 1 calc(50% - 8px);
+          text-align: center;
+        }
+
+        .board__labels { display: none; }
+        .odds-row {
+          grid-template-columns: 34px minmax(0, 1fr) auto;
+          row-gap: 6px;
+        }
+        .prob { grid-column: 3; }
+        .price { grid-column: 3; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="managers.html">Managers</a>
+        <a href="seasons.html">Seasons</a>
+        <a href="history.html">History</a>
+        <a href="drafts.html">Drafts</a>
+        <a href="draft-analytics.html">Draft Analytics</a>
+        <a href="position-lab.html">Position Lab</a>
+        <a href="auction-tiers.html">Auction Tiers</a>
+        <a class="is-active" href="odds.html">Odds</a>
+        <a href="records.html">Records</a>
+      </nav>
+
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">2026 season · opening lines</p>
+          <h1>The Odds Board</h1>
+          <p class="hero__text">
+            Twelve teams, one fast superflex auction, and 250,000 simulated
+            seasons. These are fair odds — no vig, every market adds up to
+            exactly 100%, nobody's skimming. Built on thirteen years of scoring
+            history rather than whoever talked the most trash in the group chat.
+          </p>
+        </div>
+      </header>
+
+      <section class="metrics">
+        <article class="metric-card">
+          <span class="metric-card__label">Seasons simulated</span>
+          <strong>250,000</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-card__label">Gap, best to worst manager</span>
+          <strong>5.7 <small style="font-size:.62em;color:var(--muted)">pts/wk</small></strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-card__label">Team-seasons analyzed</span>
+          <strong>146 <small style="font-size:.62em;color:var(--muted)">since 2013</small></strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-card__label">Best team's odds of winning</span>
+          <strong>12.1% <small style="font-size:.62em;color:var(--muted)">vs 8.3% at random</small></strong>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel__heading">
+          <div>
+            <p class="eyebrow">Pick your market</p>
+            <h2 id="market-title">Championship</h2>
+          </div>
+          <div class="market-tabs" role="tablist" aria-label="Betting markets">
+            <button class="market-tab" role="tab" aria-selected="true" data-market="champ">Championship</button>
+            <button class="market-tab" role="tab" aria-selected="false" data-market="playoffs">Make playoffs</button>
+            <button class="market-tab" role="tab" aria-selected="false" data-market="sacko">Sacko</button>
+          </div>
+        </div>
+
+        <div class="board__labels">
+          <span>#</span><span>Team</span><span>Odds</span><span>Win chance</span>
+        </div>
+        <div class="board" id="board"></div>
+      </section>
+
+      <details class="panel">
+        <summary class="panel__heading">
+          <div>
+            <p class="eyebrow">How these were built</p>
+            <h2>Method</h2>
+          </div>
+          <span class="chev" aria-hidden="true">▼</span>
+        </summary>
+        <div class="panel__body">
+        <div class="method">
+          <p>
+            We took every team-season back to 2013, boiled it down to
+            <strong>points per week</strong>, and graded it against that year's
+            league average — so 2015 and 2025 can sit side by side without one
+            era flattering the other. Win-loss records got thrown out on
+            purpose. You started handing out two wins a week in 2024, which
+            makes an old 9-4 and a new 18-10 impossible to compare. Points
+            don't have that problem.
+          </p>
+          <div class="method__grid">
+            <div class="band">
+              <span>2013–2017</span>
+              <strong>weight 0.12</strong>
+              <small>One quarterback, about 87 points a week. Basically a different sport.</small>
+            </div>
+            <div class="band">
+              <span>2018–2023</span>
+              <strong>weight 0.45</strong>
+              <small>Superflex shows up and scoring jumps to ~110 a week. Never goes back.</small>
+            </div>
+            <div class="band">
+              <span>2024–2025</span>
+              <strong>weight 1.00</strong>
+              <small>Two wins a week now — beat your opponent, and finish top six.</small>
+            </div>
+          </div>
+          <p>
+            Everyone's weighted average then gets pulled toward league average,
+            hard if they're short on seasons and gently if they've got a decade
+            behind them. From there we just play the year out, week by week,
+            250,000 times: fourteen weeks, top six make it, top two seeds get a
+            bye, and a toilet bowl where the <em>lower</em> score advances you
+            toward the Sacko.
+          </p>
+          <p>
+            <strong>The part nobody wants to hear:</strong> about 5.7 points a
+            week separates the best manager here from the worst. Random
+            week-to-week variance swings around 30. Luck outweighs skill roughly
+            five to one, which is why even the favorite only wins about one year
+            in eight. If you ever see a board with a 30% favorite on it,
+            somebody's selling you something.
+          </p>
+        </div>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary class="panel__heading">
+          <div>
+            <p class="eyebrow">Under the hood</p>
+            <h2>What thirteen years of data actually says</h2>
+          </div>
+          <span class="chev" aria-hidden="true">▼</span>
+        </summary>
+        <div class="panel__body">
+
+        <div class="split">
+          <div class="split__bar">
+            <div class="split__skill" style="width:22%"><span>Real skill · 22%</span></div>
+            <div class="split__luck"><span>Dumb luck · 78%</span></div>
+          </div>
+          <p class="split__caption">
+            Take every bit of variation in how much teams scored over a season,
+            and split it into the part that's real and the part that's noise.
+            About a fifth is genuine skill. The rest is whether your guys
+            happened to go off on the right weeks.
+          </p>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat">
+            <div class="stat__figure"><strong>0.15</strong><span class="stat__unit">correlation</span></div>
+            <span>Does last year tell you anything?</span>
+            <small>Almost nothing. Whoever torched the league last fall is barely more likely than anyone else to do it again. If this were the only number we had, we'd bin the model and flip a coin.</small>
+          </article>
+          <article class="stat stat--feature">
+            <div class="stat__figure"><strong>0.67</strong><span class="stat__unit">correlation</span></div>
+            <span>So is anyone actually good at this?</span>
+            <small>Yes — and here's the trick. One season is a lousy measuring stick, only about 22% signal. Account for that and skill turns out to be pretty sticky. Managers are consistent; it's single seasons that lie about it.</small>
+          </article>
+          <article class="stat">
+            <div class="stat__figure"><strong>−0.08</strong><span class="stat__unit">correlation</span></div>
+            <span>The "my schedule was brutal" defense</span>
+            <small>Somebody says this every single year. Once you adjust for era, how many points get hung on you has basically nothing to do with you. It's a coin flip. There are no cursed schedules — just unlucky ones.</small>
+          </article>
+          <article class="stat">
+            <div class="stat__figure"><strong>0.69</strong><span class="stat__unit">correlation</span></div>
+            <span>Points scored vs. where you finish</span>
+            <small>The tightest link in thirteen years of data. Score points, finish high. Not exactly a revelation, but it's why these lines ignore win-loss records completely and look only at what you put on the board.</small>
+          </article>
+          <article class="stat">
+            <div class="stat__figure"><strong>38</strong><span class="stat__unit">% of seasons</span></div>
+            <span>Top scorer actually wins it</span>
+            <small>Five times in thirteen years. That's huge next to the 1-in-12 you'd get from pure chance — and it still means the highest-scoring team goes home empty-handed most years. Welcome to fantasy football.</small>
+          </article>
+          <article class="stat">
+            <div class="stat__figure"><strong>6</strong><span class="stat__unit">winners in 13 yrs</span></div>
+            <span>Names on the trophy</span>
+            <small>Six different champs, with two repeat runs: Rouhin in 2014 and 2015, Dali Bros in 2021 and 2022. Not a dynasty, not a raffle — somewhere in between.</small>
+          </article>
+        </div>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary class="panel__heading">
+          <div>
+            <p class="eyebrow">Thirteen years of evidence</p>
+            <h2>Fun Facts</h2>
+          </div>
+          <span class="chev" aria-hidden="true">&#9660;</span>
+        </summary>
+        <div class="panel__body">
+          <div class="facts">
+
+            <div class="facts__group g-robbed">
+              <h3>Certified Cope</h3>
+              <p class="facts__lede">Complaints that turn out to be true. These managers really did finish worse than their scoring earned, so the whining is, regrettably, load-bearing.</p>
+              <div class="facts__cards">
+                <article class="fact g-robbed">
+                  <div class="fact__top"><span class="fact__who">Matt</span><span class="fact__stat">&minus;1.7 spots</span></div>
+                  <p>Highest career scoring average of any thirteen-season manager, Dali Bros included &mdash; and they have four rings to his one. He lands nearly two spots below what he earns, every year, like clockwork. At some point "unlucky" stops being a streak and starts being a personality.</p>
+                </article>
+                <article class="fact g-robbed">
+                  <div class="fact__top"><span class="fact__who">Jake</span><span class="fact__stat">1st of 12</span></div>
+                  <p>Led the entire league in scoring in 2022 and finished 8th. Not "missed the bye" 8th &mdash; missed the playoffs completely, while catching the second-nastiest schedule ever recorded. He has earned the right to bring this up unprompted. He does.</p>
+                </article>
+                <article class="fact g-robbed">
+                  <div class="fact__top"><span class="fact__who">Jason</span><span class="fact__stat">13 yrs, 0 titles</span></div>
+                  <p>Led the league in scoring in 2023 and finished 9th. Came back in 2025 with the third-biggest scoring season in league history and finished 4th. Thirteen years, no ring, no runner-up, nothing. He assembles a juggernaut every August and then hands out wins like a man running a charity. Genuinely elite at building a roster. Historically incapable of doing anything with it.</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="facts__group g-lucky">
+              <h3>Lucky, Not Good</h3>
+              <p class="facts__lede">Finished better than the scoreboard says they should have. Worth consulting before accepting any argument that opens with "check the trophy case."</p>
+              <div class="facts__cards">
+                <article class="fact g-lucky">
+                  <div class="fact__top"><span class="fact__who">Connor &amp; Brian</span><span class="fact__stat">+1.6 spots</span></div>
+                  <p>The luckiest managers in league history by roughly triple the next closest. They land a spot and a half above what their scoring earns, which means the standings have been quietly covering for them for seven straight years. They also own the single worst scoring season ever recorded. Nobody's asking for it back &mdash; just don't file it under "strategy."</p>
+                </article>
+                <article class="fact g-lucky">
+                  <div class="fact__top"><span class="fact__who">Chris</span><span class="fact__stat">7th of 12</span></div>
+                  <p>Won the 2023 title while scoring 7th in a twelve-team league &mdash; the lowest-scoring championship anybody has ever managed. He's also the most consistent manager on record, smallest swing of anyone. A man who reliably shows up to finish sixth, briefly forgetting to.</p>
+                </article>
+                <article class="fact g-lucky">
+                  <div class="fact__top"><span class="fact__who">Tron</span><span class="fact__stat">5th &amp; 5th</span></div>
+                  <p>Two rings, neither one won from the top of the scoring table. Took 2017 from 5th in scoring, then took 2025 from 5th again. Defending champs who have never once been the best team in the league. Either genius, or a very patient con.</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="facts__group g-receipt">
+              <h3>Records Nobody Wanted</h3>
+              <p class="facts__lede">Thirteen years of history, and somebody has to hold these.</p>
+              <div class="facts__cards">
+                <article class="fact g-receipt">
+                  <div class="fact__top"><span class="fact__who">T.J.</span><span class="fact__stat">3 Sackos</span></div>
+                  <p>Owns the second <em>and</em> third worst scoring seasons in thirteen years, 2020 and 2023. Both ended 12th. Both ended in a Sacko. He also has two runner-up finishes, so the range is real &mdash; he is playing for a trophy or a punishment, and never anything in between.</p>
+                </article>
+                <article class="fact g-receipt">
+                  <div class="fact__top"><span class="fact__who">Dali Bros</span><span class="fact__stat">4 titles</span></div>
+                  <p>The most volatile winning team on record, with the widest season-to-season swing of anyone above .500. Four rings built entirely on boom-or-bust. When it hits, nobody touches them. When it doesn't, they're down in the toilet bowl with the rest of us.</p>
+                </article>
+                <article class="fact g-receipt">
+                  <div class="fact__top"><span class="fact__who">Matt, 2021</span><span class="fact__stat">+2.3&sigma;</span></div>
+                  <p>Absorbed the highest points-against total ever recorded &mdash; more than two standard deviations above league average, the hardest schedule handed to anyone in thirteen years &mdash; and still dragged himself to 4th. This is the one he's allowed to keep mentioning.</p>
+                </article>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </details>
+
+      <footer>Fantasy Foosball · lines opened before the 2026 auction · no roster data included</footer>
+    </div>
+
+    <script>
+      const TEAMS = [
+        { name: "Mikey / Joey Dalisera", champ: [730, 12.1], playoffs: [-160, 61.3], sacko: [1830, 5.2],
+          note: "Four titles, best average finish in league history." },
+        { name: "Matt Brancato", champ: [745, 11.8], playoffs: [-155, 60.9], sacko: [1780, 5.3],
+          note: "One title, two runner-ups, consistently near the top of the scoring table." },
+        { name: "Jason Isaacs", champ: [875, 10.2], playoffs: [-130, 56.2], sacko: [1460, 6.4],
+          note: "Thirteen seasons, zero titles — but led the entire league in points in 2025." },
+        { name: "Aaron Schoenfield / Tyler Mccloskey", champ: [955, 9.5], playoffs: [-120, 54.5], sacko: [1370, 6.8],
+          note: "Defending champion. Won 2025 from the middle of the scoring pack." },
+        { name: "Chris Brancato / Jack Seney", champ: [1010, 9.0], playoffs: [-110, 52.7], sacko: [1280, 7.2],
+          note: "Two titles. Priced on Chris's record with a small bump for co-manager oversight." },
+        { name: "Dan Citardi / Louie Ragonisi", champ: [1075, 8.5], playoffs: [-105, 51.2], sacko: [1190, 7.7],
+          note: "Back together after running separate teams in 2025. Sixteen seasons pooled." },
+        { name: "Dylan Clark / Rouhin", champ: [1130, 8.1], playoffs: [-100, 50.1], sacko: [1165, 7.9],
+          note: "Three titles, all from the single-QB era the model discounts." },
+        { name: "Max Kaplan", champ: [1185, 7.8], playoffs: [105, 49.0], sacko: [1085, 8.4],
+          note: "2024 champion, but a middling thirteen-year scoring baseline." },
+        { name: "Jake Lewis", champ: [1325, 7.0], playoffs: [115, 46.4], sacko: [980, 9.3],
+          note: "Six seasons, best finish fifth, never truly bottomed out." },
+        { name: "John Brancato", champ: [1415, 6.6], playoffs: [115, 46.8], sacko: [1085, 8.4],
+          note: "First season in this league. No scoring history exists — priced at league average with a small first-auction adjustment.",
+          modeled: true },
+        { name: "TJ Russell", champ: [1565, 6.0], playoffs: [140, 42.0], sacko: [825, 10.8],
+          note: "Two runner-ups and three Sackos. The league's true swing manager." },
+        { name: "Connor Lynady / Brian Monahan", champ: [2960, 3.3], playoffs: [245, 28.9], sacko: [505, 16.5],
+          note: "Weakest weighted scoring on the board by a distance. Took the 2024 Sacko, went 7-21 in 2025." },
+      ];
+
+      const TITLES = { champ: "Championship", playoffs: "Make playoffs", sacko: "Sacko" };
+      const board = document.getElementById("board");
+      const title = document.getElementById("market-title");
+
+      function fmt(n) { return n > 0 ? "+" + n : String(n); }
+
+      function render(market) {
+        const danger = market === "sacko";
+        const rows = [...TEAMS].sort((a, b) => b[market][1] - a[market][1]);
+        const max = rows[0][market][1];
+
+        board.innerHTML = rows.map((t, i) => {
+          const [price, prob] = t[market];
+          const cls = ["odds-row"];
+          if (danger) cls.push("odds-row--danger");
+          const tags = t.modeled ? '<span class="tag">Modeled</span>' : "";
+          return `
+            <article class="${cls.join(" ")}" style="--fill:${(prob / max) * 100}%">
+              <div class="rank">${String(i + 1).padStart(2, "0")}</div>
+              <div>
+                <div class="team__name">${t.name}${tags}</div>
+                <small class="team__note">${t.note}</small>
+              </div>
+              <div class="price">${fmt(price)}</div>
+              <div class="prob">${prob.toFixed(1)}%</div>
+            </article>`;
+        }).join("");
+
+        title.textContent = TITLES[market];
+      }
+
+      document.querySelectorAll(".market-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".market-tab").forEach((t) =>
+            t.setAttribute("aria-selected", String(t === tab))
+          );
+          render(tab.dataset.market);
+        });
+      });
+
+      render("champ");
+    </script>
+  </body>
+</html>
