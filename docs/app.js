@@ -78,7 +78,6 @@ function ensureNavLinks() {
 
   ensureNavLink(nav, 'history.html', 'History', 'records.html');
   ensureNavLink(nav, 'drafts.html', 'Drafts', 'records.html');
-  ensureNavLink(nav, 'auction-tiers.html', 'Auction Tiers', 'records.html');
   ensureNavLink(nav, 'odds.html', 'Odds', 'records.html');
 }
 
